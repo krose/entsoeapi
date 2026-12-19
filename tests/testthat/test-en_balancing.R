@@ -1804,44 +1804,33 @@ testthat::test_that(
 testthat::test_that(
   desc = "sharing_of_rr_and_frr_capacity() validates inputs",
   code = {
-    # Note: [A26, A56, C22] combination is not available via the public API.
-    # The happy path for sharing_of_rr_and_frr_capacity() cannot be exercised
-    # without a mock.
     testthat::expect_error(
       object = sharing_of_rr_and_frr_capacity(
-        eic_acquiring = NULL,
-        eic_connecting = "10YAT-APG------L",
-        process_type = "A56",
+        eic = NULL,
+        process_type = "A51",
         period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
         period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
-      regexp = paste(
-        "Assertion on 'eic_acquiring' failed:",
-        "Must be of type 'string', not 'NULL'"
-      )
+      regexp = "Assertion on 'eic' failed: Must be of type 'string', not 'NULL'"
     )
     testthat::expect_error(
       object = sharing_of_rr_and_frr_capacity(
-        eic_acquiring = "10YCB-GERMANY--8",
-        eic_connecting = NULL,
-        process_type = "A56",
+        eic = c("10YAT-APG------L", "10YCB-GERMANY--8"),
+        process_type = "A51",
         period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
         period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
-      regexp = paste(
-        "Assertion on 'eic_connecting' failed:",
-        "Must be of type 'string', not 'NULL'"
-      )
+      regexp = "Assertion on 'eic' failed: Must have length 1"
     )
     testthat::expect_error(
       object = sharing_of_rr_and_frr_capacity(
+        eic = "10YAT-APG------L",
+        process_type = "A51",
         eic_acquiring = c("10YCB-GERMANY--8", "10YDE-VE-------2"),
-        eic_connecting = "10YAT-APG------L",
-        process_type = "A56",
         period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
         period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
         tidy_output = TRUE,
@@ -1851,9 +1840,8 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = sharing_of_rr_and_frr_capacity(
-        eic_acquiring = "10YCB-GERMANY--8",
-        eic_connecting = "10YAT-APG------L",
-        process_type = "INVALID",
+        eic = "10YAT-APG------L",
+        process_type = "A56",
         period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
         period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
         tidy_output = TRUE,
@@ -1861,14 +1849,13 @@ testthat::test_that(
       ),
       regexp = paste(
         "Assertion on 'process_type' failed:",
-        "Must be element of set \\{'A56','A46'\\}"
+        "Must be element of set \\{'A46','A47','A51'\\}"
       )
     )
     testthat::expect_error(
       object = sharing_of_rr_and_frr_capacity(
-        eic_acquiring = "10YCB-GERMANY--8",
-        eic_connecting = "10YAT-APG------L",
-        process_type = "A56",
+        eic = "10YAT-APG------L",
+        process_type = "A51",
         period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
         period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
         tidy_output = TRUE,
@@ -2043,10 +2030,108 @@ testthat::test_that(
 
 
 testthat::test_that(
-  desc = "sharing_of_rr_and_frr_capacity() covers happy path with mock",
+  desc = "sharing_of_rr_and_frr_capacity() works",
   code = {
+    testthat::skip_if_not(
+      condition = nchar(Sys.getenv("ENTSOE_PAT")) > 0L,
+      message = "No ENTSOE_PAT environment variable set"
+    )
+    testthat::skip_if_not(
+      condition = there_is_provider(),
+      message = "The Entso-e API cannot be reached"
+    )
+    for (pt in c("A46", "A47", "A51")) {
+      testthat::expect_no_error(
+        object = sharing_of_rr_and_frr_capacity(
+          eic = "10YAT-APG------L",
+          process_type = pt,
+          period_start = lubridate::ymd(x = "2021-01-01", tz = "CET"),
+          period_end = lubridate::ymd(x = "2021-12-31", tz = "CET"),
+          tidy_output = TRUE
+        ),
+        message = pt
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "sharing_of_rr_and_frr_capacity() sends the area domain",
+  code = {
+    captured_url <- NULL
     httr2::local_mocked_responses(
       mock = function(req) {
+        captured_url <<- req$url
+        httr2::response(
+          status_code = 503L,
+          url = req$url,
+          headers = list("content-type" = "application/xml"),
+          body = charToRaw(
+            paste0(
+              '<?xml version="1.0" encoding="utf-8"?>',
+              "<root><Reason>Service Unavailable</Reason></root>"
+            )
+          )
+        )
+      }
+    )
+    # area domain only: no acquiring or connecting domain is sent
+    testthat::expect_error(
+      object = sharing_of_rr_and_frr_capacity(
+        eic = "10YAT-APG------L",
+        process_type = "A51",
+        period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
+        period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
+        tidy_output = TRUE,
+        security_token = .test_token
+      ),
+      regexp = "HTTP 503"
+    )
+    testthat::expect_match(
+      object = captured_url,
+      regexp = "documentType=A26&BusinessType=C22&processType=A51",
+      fixed = TRUE
+    )
+    testthat::expect_match(
+      object = captured_url,
+      regexp = "&Area_Domain=10YAT-APG------L&periodStart=",
+      fixed = TRUE
+    )
+    # the optional acquiring and connecting domains are appended
+    testthat::expect_error(
+      object = sharing_of_rr_and_frr_capacity(
+        eic = "10YAT-APG------L",
+        process_type = "A46",
+        eic_acquiring = "10YAT-APG------L",
+        eic_connecting = "10YCB-GERMANY--8",
+        period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
+        period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
+        tidy_output = TRUE,
+        security_token = .test_token
+      ),
+      regexp = "HTTP 503"
+    )
+    testthat::expect_match(
+      object = captured_url,
+      regexp = paste0(
+        "&Area_Domain=10YAT-APG------L",
+        "&Acquiring_Domain=10YAT-APG------L",
+        "&Connecting_Domain=10YCB-GERMANY--8"
+      ),
+      fixed = TRUE
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "changes_to_bid_availability() sends the Domain parameter",
+  code = {
+    captured_url <- NULL
+    httr2::local_mocked_responses(
+      mock = function(req) {
+        captured_url <<- req$url
         httr2::response(
           status_code = 503L,
           url = req$url,
@@ -2061,16 +2146,83 @@ testthat::test_that(
       }
     )
     testthat::expect_error(
-      object = sharing_of_rr_and_frr_capacity(
-        eic_acquiring = "10YCB-GERMANY--8",
-        eic_connecting = "10YAT-APG------L",
-        process_type = "A56",
-        period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
+      object = changes_to_bid_availability(
+        eic = "10YCZ-CEPS-----N",
+        business_type = "C46",
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
       regexp = "HTTP 503"
+    )
+    testthat::expect_match(
+      object = captured_url,
+      regexp = "&businessType=C46&Domain=10YCZ-CEPS-----N&periodStart=",
+      fixed = TRUE
+    )
+    testthat::expect_no_match(
+      object = captured_url,
+      regexp = "ControlArea_Domain",
+      fixed = TRUE
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "activated_balancing_prices() keeps the activation price",
+  code = {
+    fixture <- testthat::test_path(
+      "fixtures", "activated_balancing_prices.xml"
+    )
+    httr2::local_mocked_responses(
+      mock = function(req) {
+        httr2::response(
+          status_code = 200L,
+          url = req$url,
+          headers = list("content-type" = "text/xml"),
+          body = readBin(con = fixture, what = "raw", n = file.size(fixture))
+        )
+      }
+    )
+    result <- activated_balancing_prices(
+      eic = "10YCZ-CEPS-----N",
+      period_start = lubridate::ymd(x = "2026-12-10", tz = "CET"),
+      period_end = lubridate::ymd(x = "2026-12-11", tz = "CET"),
+      tidy_output = TRUE,
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+
+    testthat::expect_true(
+      object = "ts_point_activation_price_amount" %in% names(result)
+    )
+    # the point level price category is kept under its renamed column
+    testthat::expect_true(
+      object = "imbalance_price_category" %in% names(result)
+    )
+    # the market product type tells apart the two upward series
+    testthat::expect_identical(
+      object = sort(unique(result$ts_standard_market_product_type)),
+      expected = "A01"
+    )
+    testthat::expect_identical(
+      object = sort(unique(result$ts_original_market_product_type)),
+      expected = "A02"
+    )
+    # the A03 curve is expanded to the full day of the 3 time series
+    testthat::expect_identical(object = nrow(result), expected = 3L * 96L)
+    nonzero <- result[result$ts_point_activation_price_amount != 0, ]
+    testthat::expect_identical(
+      object = format(
+        x = nonzero$ts_point_dt_start, format = "%H:%M", tz = "UTC"
+      ),
+      expected = c("09:30", "09:45", "12:30", "12:45", "13:00", "11:30")
+    )
+    testthat::expect_equal(
+      object = nonzero$ts_point_activation_price_amount,
+      expected = c(250, 222.72, 232.69, 232.69, 215.45, 157.42)
     )
   }
 )
@@ -2744,6 +2896,48 @@ testthat::test_that(
         security_token = .test_token
       ),
       regexp = "HTTP 503"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "aggregated_balancing_energy_bids() keeps the secondary quantity",
+  code = {
+    fixture <- testthat::test_path(
+      "fixtures", "aggregated_balancing_energy_bids.xml"
+    )
+    httr2::local_mocked_responses(
+      mock = function(req) {
+        httr2::response(
+          status_code = 200L,
+          url = req$url,
+          headers = list("content-type" = "text/xml"),
+          body = readBin(con = fixture, what = "raw", n = file.size(fixture))
+        )
+      }
+    )
+    result <- aggregated_balancing_energy_bids(
+      eic = "10YCZ-CEPS-----N",
+      process_type = "A51",
+      period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
+      period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+      tidy_output = TRUE,
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+
+    testthat::expect_equal(
+      object = result$ts_point_quantity,
+      expected = rep(x = 184, times = 4L)
+    )
+    testthat::expect_equal(
+      object = result$ts_point_secondary_quantity,
+      expected = c(7.44, 62.11, 0, 0.86)
+    )
+    testthat::expect_identical(
+      object = result$ts_standard_market_product_type,
+      expected = rep(x = "A01", times = 4L)
     )
   }
 )

@@ -607,7 +607,7 @@ changes_to_bid_availability <- function(
       "documentType=B45",
       "&processType=A47",
       "&businessType=", business_type,
-      "&ControlArea_Domain=", eic,
+      "&Domain=", eic,
       "&periodStart=", period$start,
       "&periodEnd=", period$end
     ),
@@ -1546,12 +1546,18 @@ rr_and_frr_actual_capacity <- function(
 #' @description
 #' Sharing of Replacement Reserve and Frequency Restoration Reserve capacity
 #' in the same Synchronous Area.
+#' The API requires the area domain; the acquiring and connecting domains
+#' can optionally narrow the result.
 #'
-#' @param eic_acquiring Energy Identification Code of the acquiring domain
-#' @param eic_connecting Energy Identification Code of the connecting domain
+#' @param eic Energy Identification Code of the area domain
 #' @param process_type type of reserve
-#'                     "A56" FRR
-#'                     "A46" RR
+#'                     "A46" RR (Replacement Reserve)
+#'                     "A47" mFRR (manual Frequency Restoration Reserve)
+#'                     "A51" aFRR (automatic Frequency Restoration Reserve)
+#' @param eic_acquiring Optional Energy Identification Code
+#'                      of the acquiring domain
+#' @param eic_connecting Optional Energy Identification Code
+#'                       of the connecting domain
 #' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
 #'                     One year range limit applies
 #' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
@@ -1570,41 +1576,31 @@ rr_and_frr_actual_capacity <- function(
 #'
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' \dontrun{
-#' df1 <- entsoeapi::sharing_of_rr_and_frr_capacity(
-#'   eic_acquiring = "10YCB-GERMANY--8",
-#'   eic_connecting = "10YAT-APG------L",
-#'   process_type = "A46",
-#'   period_start = lubridate::ymd(x = "2025-10-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2025-12-31", tz = "CET"),
+#' df <- entsoeapi::sharing_of_rr_and_frr_capacity(
+#'   eic = "10YAT-APG------L",
+#'   process_type = "A51",
+#'   period_start = lubridate::ymd(x = "2021-01-01", tz = "CET"),
+#'   period_end = lubridate::ymd(x = "2021-12-31", tz = "CET"),
 #'   tidy_output = TRUE
 #' )
 #'
-#' dplyr::glimpse(df1)
-#'
-#' df2 <- entsoeapi::sharing_of_rr_and_frr_capacity(
-#'   eic_acquiring = "10YCB-GERMANY--8",
-#'   eic_connecting = "10YAT-APG------L",
-#'   process_type = "A56",
-#'   period_start = lubridate::ymd(x = "2025-10-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2025-12-31", tz = "CET"),
-#'   tidy_output = TRUE
-#' )
-#'
-#' dplyr::glimpse(df2)
+#' dplyr::glimpse(df)
 #' }
 #'
 sharing_of_rr_and_frr_capacity <- function(
+  eic = NULL,
+  process_type = NULL,
   eic_acquiring = NULL,
   eic_connecting = NULL,
-  process_type = NULL,
   period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
   period_end = ymd(Sys.Date(), tz = "CET"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
-  assert_eic(eic = eic_acquiring, var_name = "eic_acquiring")
-  assert_eic(eic = eic_connecting, var_name = "eic_connecting")
-  assert_choice(x = process_type, choices = c("A56", "A46"))
+  assert_eic(eic = eic)
+  assert_choice(x = process_type, choices = c("A46", "A47", "A51"))
+  assert_eic(eic = eic_acquiring, var_name = "eic_acquiring", null_ok = TRUE)
+  assert_eic(eic = eic_connecting, var_name = "eic_connecting", null_ok = TRUE)
   check_sec_token(security_token = security_token)
   period <- check_period(
     period_start = period_start,
@@ -1618,8 +1614,11 @@ sharing_of_rr_and_frr_capacity <- function(
       "documentType=A26",
       "&BusinessType=C22",
       "&processType=", process_type,
-      "&Acquiring_Domain=", eic_acquiring,
-      "&Connecting_Domain=", eic_connecting,
+      "&Area_Domain=", eic,
+      if (!is.null(eic_acquiring)) paste0("&Acquiring_Domain=", eic_acquiring),
+      if (!is.null(eic_connecting)) {
+        paste0("&Connecting_Domain=", eic_connecting)
+      },
       "&periodStart=", period$start,
       "&periodEnd=", period$end
     ),

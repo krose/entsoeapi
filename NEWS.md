@@ -1,3 +1,21 @@
+# entsoeapi v1.3.2 (unreleased)
+
+## New functionality
+
+- None.
+
+## Changes
+
+- `activated_balancing_prices()` keeps the price (`ts_point_activation_price_amount`) in the tidy output. Previously only the metadata columns were returned.
+- The tidy output keeps the market product type (`ts_standard_market_product_type`, `ts_original_market_product_type`, `bid_ts_standard_market_product_type`). Without it, e.g. the standard and the specific (original) product series of `activated_balancing_prices()` could not be told apart.
+- `aggregated_balancing_energy_bids()` keeps the secondary quantity (`ts_point_secondary_quantity`) in the tidy output.
+- `changes_to_bid_availability()` sends the `Domain` parameter the API expects. Previously every request failed with "Mandatory parameter Domain is missing".
+- `sharing_of_rr_and_frr_capacity()` queries by area domain (`Area_Domain`), as the API requires. Previously every request failed with "Mandatory parameter Area_Domain is missing". The function has a new, mandatory `eic` argument for the area; `eic_acquiring` and `eic_connecting` are now optional. `process_type` accepts `"A46"` (RR), `"A47"` (mFRR) and `"A51"` (aFRR); `"A56"` was dropped, because the API rejects it for this data item.
+
+## Miscellaneous
+
+- None.
+
 # entsoeapi v1.3.1 (2026-10-20)
 
 ## New functionality
