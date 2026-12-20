@@ -66,7 +66,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Working with EIC Codes</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/vignettes/working-with-eic-codes.Rmd" class="external-link"><code>vignettes/working-with-eic-codes.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.2/vignettes/working-with-eic-codes.Rmd" class="external-link"><code>vignettes/working-with-eic-codes.Rmd</code></a></small>
       <div class="d-none name"><code>working-with-eic-codes.Rmd</code></div>
     </div>
 
@@ -187,10 +187,7 @@ weighted-modulo-37 algorithm. Invalid codes will produce an error:</p>
 <span>    contract_type <span class="op">=</span> <span class="st">"A07"</span>,</span>
 <span>    tidy_output <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Error in assert_eic(eic = eic) : </span></span>
-<span><span class="co">#&gt;   Invalid EIC checksum character in `eic`</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Expected <span style="color: #0000BB;">"G"</span>, got <span style="color: #0000BB;">"0"</span></span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -205,15 +202,9 @@ organized by entity type:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get all bidding zones</span></span>
 <span><span class="va">zones</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/area_eic.html">area_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading Y_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Bidding Zones"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Bidding Zones</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total zones: {nrow(zones)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total zones: 1845</span></span>
 <span></span>
 <span><span class="co"># Find specific countries</span></span>
 <span><span class="va">zones</span> <span class="op">|&gt;</span></span>
@@ -226,22 +217,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                                                   |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:---------------------------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |10Y1001A1001A68B |Italy North_Switzerland                                         |Y    |</span></span>
-<span><span class="co">#&gt; |10Y1001C--000069 |Border Area DE-TransnetBW-Switzerland                           |Y    |</span></span>
-<span><span class="co">#&gt; |10Y1001C--000085 |Border Area DE-Amprion-Switzerland                              |Y    |</span></span>
-<span><span class="co">#&gt; |10Y1001C--00037Z |European Single Market Area, EEA plus Switzerland               |Y    |</span></span>
-<span><span class="co">#&gt; |10Y1001C--00089G |Border Domain Swissgrid-TERRE Western Europe                    |Y    |</span></span>
-<span><span class="co">#&gt; |10YCB-SWITZERL-D |Control Block  Switzerland                                      |Y    |</span></span>
-<span><span class="co">#&gt; |10YCH-SWISSGRIDZ |Switzerland                                                     |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1001A0060 |Border area Switzerland Italy                                   |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1001A061T |Border between Italy and France, Austria, Slovenia, Switzerland |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1010A009U |Border Area Switzerland Austria                                 |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1010A0124 |Border area Germany-Switzerland                                 |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM--CH-FR--W |Border area Switzerland  France                                 |Y    |</span></span>
-<span><span class="co">#&gt; |21Y000000000142C |Aggregated exit to Switzerland                                  |Y    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="party_eic---market-participants">party_eic() - Market Participants<a class="anchor" aria-label="anchor" href="#party_eic---market-participants"></a>
@@ -250,15 +226,9 @@ organized by entity type:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get market participants</span></span>
 <span><span class="va">parties</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/party_eic.html">party_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading X_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Market Participants"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Market Participants</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total parties: {nrow(parties)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total parties: 15660</span></span>
 <span></span>
 <span><span class="co"># Find German TSOs</span></span>
 <span><span class="va">parties</span> <span class="op">|&gt;</span></span>
@@ -271,49 +241,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                              |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |10XCH-SWISSGRIDC |Swissgrid AG                               |X    |</span></span>
-<span><span class="co">#&gt; |11XSBB---------H |Schweizerische Bundesbahnen SBB            |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001852-R |KTG Swiss SA                               |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001861-Q |Swissgrid AG                               |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001909-L |ENGELHART CTP (SWITZERLAND) SA             |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001959-1 |AOT Energy Switzerland AG                  |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001966-6 |Illumia Swiss SA                           |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000001998-P |Swisselectricity.com SA                    |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002005-Z |HYPER ENERGY SWITZERLAND AG                |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002017-P |SEFE Marketing &amp; Trading Switzerland AG    |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002026-O |Somos (Switzerland) Sàrl                   |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002032-W |Swissgas AG                                |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002060-Q |enSwiss Energy Trading AG                  |X    |</span></span>
-<span><span class="co">#&gt; |12X-0000002065-B |Energie Genossenschaft Schweiz             |X    |</span></span>
-<span><span class="co">#&gt; |12X-000000208Z-O |BEAUFORT ENERGY TRADING SWITZERLAND LP     |X    |</span></span>
-<span><span class="co">#&gt; |12X-000000209T-1 |STG Switzerland GmbH                       |X    |</span></span>
-<span><span class="co">#&gt; |12X-000000209W-T |COUNT Energy Trading Switzerland GmbH      |X    |</span></span>
-<span><span class="co">#&gt; |12X-00000020A3-1 |Weststream Switzerland AG                  |X    |</span></span>
-<span><span class="co">#&gt; |12X-00000020A5-W |Swisspower Green Gas AG                    |X    |</span></span>
-<span><span class="co">#&gt; |12XALSTOM-TURBOJ |ALSTOM (Schweiz) AG                        |X    |</span></span>
-<span><span class="co">#&gt; |12XCKW-HANDEL--K |Centralschweizerische Kraftwerke AG        |X    |</span></span>
-<span><span class="co">#&gt; |12XEFT-SWITZERLR |Energy Financing Team (Switzerland) AG     |X    |</span></span>
-<span><span class="co">#&gt; |12XKKW-BEZNAU--0 |Nordostschweizerische Kraftwerke AG        |X    |</span></span>
-<span><span class="co">#&gt; |12XNOK-HANDEL--Z |Nordostschweizerische Kraftwerke AG Handel |X    |</span></span>
-<span><span class="co">#&gt; |12XSBBKRAFTWERKU |Schweizerische Bundesbahnen SBB            |X    |</span></span>
-<span><span class="co">#&gt; |19XENERGYPOLSKAQ |Ergo Swiss Sp. z o. o.                     |X    |</span></span>
-<span><span class="co">#&gt; |21X0000000012582 |GAZPROM SCHWEIZ AG                         |X    |</span></span>
-<span><span class="co">#&gt; |21X-CH-A-A0A0A-Q |FluxSwiss Sagl                             |X    |</span></span>
-<span><span class="co">#&gt; |21X-CH-B-A0A0A-H |Swissgas                                   |X    |</span></span>
-<span><span class="co">#&gt; |23X--140203SSW-H |Shell Switzerland                          |X    |</span></span>
-<span><span class="co">#&gt; |23X--160205-S--7 |SET Swiss Energy Trading AG                |X    |</span></span>
-<span><span class="co">#&gt; |23X--160219-EZ-Z |Erdgas Zentralschweiz AG                   |X    |</span></span>
-<span><span class="co">#&gt; |27XSWISS-ENERGOB |SWISS ENERGO s.r.o.                        |X    |</span></span>
-<span><span class="co">#&gt; |34X-0000000014-L |Swiss KTG d.o.o.                           |X    |</span></span>
-<span><span class="co">#&gt; |59X000000000003K |SWISS GAS &amp; LIGHT GBMH                     |X    |</span></span>
-<span><span class="co">#&gt; |59X0000000000179 |KVK SWISS ITALIA S.R.L.                    |X    |</span></span>
-<span><span class="co">#&gt; |59X0000000000187 |KVK SWISS AG                               |X    |</span></span>
-<span><span class="co">#&gt; |54X-SW-101B-P01Y |Swiss Balancing Pool sh.pk                 |X    |</span></span>
-<span><span class="co">#&gt; |12X-00000020B2-0 |Onyx Commodities Switzerland AG            |X    |</span></span>
-<span><span class="co">#&gt; |23X--260107--S-L |Swiss Solar Park L.L.C                     |X    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="accounting_point_eic---accounting-points">accounting_point_eic() - Accounting Points<a class="anchor" aria-label="anchor" href="#accounting_point_eic---accounting-points"></a>
@@ -321,15 +249,9 @@ organized by entity type:</p>
 <p>Returns accounting point EICs:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">acc_points</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/accounting_point_eic.html">accounting_point_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading Z_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Accounting Points"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Accounting Points</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total accounting points: {nrow(acc_points)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total accounting points: 2551</span></span>
 <span></span>
 <span><span class="co"># Sample entries</span></span>
 <span><span class="va">acc_points</span> <span class="op">|&gt;</span></span>
@@ -342,12 +264,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                                                      |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:------------------------------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |21Z0000000004960 |VIP Germany-Switzerland                                            |Z    |</span></span>
-<span><span class="co">#&gt; |21Z987265839283C |RC Ostschweiz, temporary EIC to be used in the Incremental process |Z    |</span></span>
-<span><span class="co">#&gt; |10ZAT-CH-001A24Z |Virtual Gemeinschaftskraftwerk Inn IWA Anteil Schweiz              |Z    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="tie_line_eic---interconnectors">tie_line_eic() - Interconnectors<a class="anchor" aria-label="anchor" href="#tie_line_eic---interconnectors"></a>
@@ -355,15 +272,9 @@ organized by entity type:</p>
 <p>Returns transmission lines between bidding zones:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tie_lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tie_line_eic.html">tie_line_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading T_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Tie Lines (Interconnectors)"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Tie Lines (Interconnectors)</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total interconnectors: {nrow(tie_lines)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total interconnectors: 13378</span></span>
 <span></span>
 <span><span class="co"># Find German interconnectors</span></span>
 <span><span class="va">tie_lines</span> <span class="op">|&gt;</span></span>
@@ -376,11 +287,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                                         |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:-----------------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |14TAPG-RD-SWISS3 |Virtual Tieline APG-SWISSGRID                         |T    |</span></span>
-<span><span class="co">#&gt; |10TAT-CH-001A248 |Virtual Gemeinschaftskraftwerk Inn IWA Anteil Schweiz |T    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="location_eic---locations">location_eic() - Locations<a class="anchor" aria-label="anchor" href="#location_eic---locations"></a>
@@ -388,15 +295,9 @@ organized by entity type:</p>
 <p>Returns location EICs (V codes):</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">locations</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/location_eic.html">location_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading V_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Locations"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Locations</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total locations: {nrow(locations)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total locations: 1134</span></span>
 <span></span>
 <span><span class="va">locations</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
@@ -408,10 +309,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:-------------|:----|</span></span>
-<span><span class="co">#&gt; |12V-ECP-00009V-C |Swissgrid AG  |V    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="resource_object_eic---power-resources">resource_object_eic() - Power Resources<a class="anchor" aria-label="anchor" href="#resource_object_eic---power-resources"></a>
@@ -419,15 +317,9 @@ organized by entity type:</p>
 <p>Returns power system resources (generating units, loads):</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">resources</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/resource_object_eic.html">resource_object_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading W_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Power Resources"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Power Resources</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total resources: {nrow(resources)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total resources: 38638</span></span>
 <span></span>
 <span><span class="co"># Find German power plants</span></span>
 <span><span class="va">resources</span> <span class="op">|&gt;</span></span>
@@ -440,25 +332,7 @@ organized by entity type:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name               |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:---------------------------|:----|</span></span>
-<span><span class="co">#&gt; |11WD2GBRD0002415 |Braunau-Simbach-G1-DE-TU    |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GBRK000231Q |Braunau-Simbach-KW-DE       |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GEOD000253W |Egglfing-Obernberg-G1-DE-TU |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GEOK000237B |Egglfing-Obernberg-KW-DE    |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GERD0002519 |Ering-Frauenstein-G1-DE-TU  |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GERK000236N |Ering-Frauenstein-KW-DE     |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GJSD000249B |Jochenstein-G1-DE-TU        |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GJSK0002353 |Jochenstein-KW-DE           |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GNUD000238W |Nussdorf-G1-DE-TU           |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GNUK000230T |Nussdorf-KW-DE              |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GOED000245L |Oberaudorf-Ebbs-G1-DE-TU    |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GOEK0002339 |Oberaudorf-Ebbs-KW-DE       |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GPSD000247T |Passau-Ingling-G1-DE-TU     |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GPSK000234J |Passau-Ingling-KW-DE        |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GSDD000243V |Schaerding-Neuhaus-G1-DE-TU |W    |</span></span>
-<span><span class="co">#&gt; |11WD2GSDK000232H |Schaerding-Neuhaus-KW-DE    |W    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="substation_eic---substations">substation_eic() - Substations<a class="anchor" aria-label="anchor" href="#substation_eic---substations"></a>
@@ -466,36 +340,16 @@ organized by entity type:</p>
 <p>Returns substation EICs (A codes):</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">substations</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/substation_eic.html">substation_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading A_eicCodes.csv file ...</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Substations"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Substations</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total substations: {nrow(substations)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total substations: 2937</span></span>
 <span></span>
 <span><span class="co"># Sample entries</span></span>
 <span><span class="va">substations</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">12L</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name          |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:----------------------|:----|</span></span>
-<span><span class="co">#&gt; |11A0-0000-0001-W |USWKSDON00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0002-T |USWKLAGE00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0004-N |USWKHAND00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0005-K |USWKELWE00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0007-E |USWKSHUW00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0008-B |USWKWILW00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0017-A |USWKFEDD00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0018-7 |USWKMEHN00000000       |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0019-4 |UW-KLIXBUELL/S         |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0020-R |UW-CAPPELN/W           |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0021-O |UW-GARREL/O            |A    |</span></span>
-<span><span class="co">#&gt; |11A0-0000-0022-L |UW-HOLLANDSE KUST ZUID |A    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="all_approved_eic---all-approved-eics">all_approved_eic() - All Approved EICs<a class="anchor" aria-label="anchor" href="#all_approved_eic---all-approved-eics"></a>
@@ -503,49 +357,16 @@ organized by entity type:</p>
 <p>Combines all approved EICs into a single tibble:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all_eic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/all_approved_eic.html">all_approved_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling X_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling Y_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling Z_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling T_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling V_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling W_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling A_eicCodes.csv file from cache</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"All Approved EICs"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">All Approved EICs</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total EICs: {nrow(all_eic)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total EICs: 76143</span></span>
 <span></span>
 <span><span class="co"># Count by type</span></span>
 <span><span class="va">all_eic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">type</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>pct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, digits <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |type |     n|   pct|</span></span>
-<span><span class="co">#&gt; |:----|-----:|-----:|</span></span>
-<span><span class="co">#&gt; |W    | 38638| 50.74|</span></span>
-<span><span class="co">#&gt; |X    | 15660| 20.57|</span></span>
-<span><span class="co">#&gt; |T    | 13378| 17.57|</span></span>
-<span><span class="co">#&gt; |A    |  2937|  3.86|</span></span>
-<span><span class="co">#&gt; |Z    |  2551|  3.35|</span></span>
-<span><span class="co">#&gt; |Y    |  1845|  2.42|</span></span>
-<span><span class="co">#&gt; |V    |  1134|  1.49|</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -597,44 +418,8 @@ characteristics:</p>
 <p>Fast and efficient for most use cases:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"all_approved_eic() - Column Details"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">all_approved_eic() - Column Details</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="va">approved_eic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/all_approved_eic.html">all_approved_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling X_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling Y_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling Z_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling T_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling V_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling W_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling A_eicCodes.csv file from cache</span></span>
-<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">approved_eic</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 76,143</span></span>
-<span><span class="co">#&gt; Columns: 11</span></span>
-<span><span class="co">#&gt; $ eic_code                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "26X00000001515-Y"<span style="color: #949494;">, </span>"26X00000105734-O"<span style="color: #949494;">, </span>"26X00000105740-W"<span style="color: #949494;">, </span>"10X1001A1001A…</span></span>
-<span><span class="co">#&gt; $ eic_display_name                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "LA_220"<span style="color: #949494;">, </span>"IT-GEO____SPA"<span style="color: #949494;">, </span>"IT-BETA_ENERGYS"<span style="color: #949494;">, </span>"ELIA"<span style="color: #949494;">, </span>"ENERGINET-DK"<span style="color: #949494;">, </span>"FIN…</span></span>
-<span><span class="co">#&gt; $ eic_long_name                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "La 220 S.p.A."<span style="color: #949494;">, </span>"GEO"<span style="color: #949494;">, </span>"BETA ENERGY"<span style="color: #949494;">, </span>"Elia Transmission Belgium"<span style="color: #949494;">, </span>"Energ…</span></span>
-<span><span class="co">#&gt; $ eic_parent                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span>…</span></span>
-<span><span class="co">#&gt; $ eic_responsible_party               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span>…</span></span>
-<span><span class="co">#&gt; $ eic_status                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Act…</span></span>
-<span><span class="co">#&gt; $ market_participant_postal_code      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"1000"<span style="color: #949494;">, </span>"7000"<span style="color: #949494;">, </span>"FI-00101"<span style="color: #949494;">, </span>"1031"<span style="color: #949494;">, </span>"00138"<span style="color: #949494;">, </span>"53123"<span style="color: #949494;">, </span>"NL-6812…</span></span>
-<span><span class="co">#&gt; $ market_participant_iso_country_code <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"BE"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"FI"<span style="color: #949494;">, </span>"HU"<span style="color: #949494;">, </span>"IT"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"NL"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"EE"<span style="color: #949494;">, </span>"SE"<span style="color: #949494;">, </span>"BE"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span>…</span></span>
-<span><span class="co">#&gt; $ market_participant_vat_code         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "IT02633180985"<span style="color: #949494;">, </span>"IT03961820960"<span style="color: #949494;">, </span>"IT07672150963"<span style="color: #949494;">, </span>"BE0731852231"<span style="color: #949494;">, </span>"DK2898…</span></span>
-<span><span class="co">#&gt; $ eic_type_function_list              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Trade Responsible Party"<span style="color: #949494;">, </span>"Trade Responsible Party"<span style="color: #949494;">, </span>"Trade Responsible P…</span></span>
-<span><span class="co">#&gt; $ type                                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">, </span>"X"<span style="color: #949494;">,</span>…</span></span></code></pre></div>
+<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">approved_eic</span><span class="op">)</span></span></code></pre></div>
 <p>Use this function when you need:</p>
 <ul>
 <li>Quick lookups</li>
@@ -648,104 +433,27 @@ characteristics:</p>
 <p>Provides more detailed information but is slower:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"all_allocated_eic() - Column Details"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">all_allocated_eic() - Column Details</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_abort.html" class="external-link">cli_inform</a></span><span class="op">(</span><span class="st">"Note: This function is slow (downloads ~70MB XML)"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Note: This function is slow (downloads ~70MB XML)</span></span>
 <span></span>
 <span><span class="va">allocated_eic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/all_allocated_eic.html">all_allocated_eic</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading all_allocated_eic table ...</span></span>
-<span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Length</span>: 50444743</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: application/octet-stream</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-MD5</span>: xhz/pQ0xWlbS7Zw0CNgCeA==</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Last-Modified</span>: Sun, 20 Dec 2026 01:15:23 GMT</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">ETag</span>: 0x8DF5E36B945DB6D</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Vary</span>: Origin</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Server</span>: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-request-id</span>: 72631a47-c01e-00f4-21cc-90a01c000000</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-version</span>: 2009-09-19</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-lease-status</span>: unlocked</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-blob-type</span>: BlockBlob</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 21:50:45 GMT</span></span>
-<span><span class="co">#&gt; &lt;-</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> response has arrived</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■                          </span>  18% | ETA:  5s</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■            </span>  62% | ETA:  2s</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span></span>
-<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">allocated_eic</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 79,541</span></span>
-<span><span class="co">#&gt; Columns: 16</span></span>
-<span><span class="co">#&gt; $ revision_number                              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ created_date_time                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "2026-12-20T01:15:14Z"<span style="color: #949494;">, </span>"2026-12-20T01:15:14Z"<span style="color: #949494;">, </span>"2026-12-20T01:15…</span></span>
-<span><span class="co">#&gt; $ eic_code                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10T-1001-10010AS"<span style="color: #949494;">, </span>"10T1001A1001A012"<span style="color: #949494;">, </span>"10T1001A1001A020"<span style="color: #949494;">, </span>"10T1…</span></span>
-<span><span class="co">#&gt; $ doc_status_value                             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A…</span></span>
-<span><span class="co">#&gt; $ doc_status                                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Control block area schedule"<span style="color: #949494;">, </span>"Control block area schedule"<span style="color: #949494;">, </span>"Co…</span></span>
-<span><span class="co">#&gt; $ instance_component_attribute                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "International"<span style="color: #949494;">, </span>"International"<span style="color: #949494;">, </span>"International"<span style="color: #949494;">, </span>"International…</span></span>
-<span><span class="co">#&gt; $ long_name                                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Tie Line Koman-KosovoB"<span style="color: #949494;">, </span>"Urosevac_Skopje"<span style="color: #949494;">, </span>"Prizren_Fierza"<span style="color: #949494;">, </span>"P…</span></span>
-<span><span class="co">#&gt; $ display_name                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "L_KOM-KOSB"<span style="color: #949494;">, </span>"L_UROSEV_SKOPJE"<span style="color: #949494;">, </span>"L_PRIZRE_FIERZA"<span style="color: #949494;">, </span>"L_PEC_RIBARE…</span></span>
-<span><span class="co">#&gt; $ last_request_date                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "2018-10-31"<span style="color: #949494;">, </span>"2014-12-29"<span style="color: #949494;">, </span>"2014-12-29"<span style="color: #949494;">, </span>"2014-12-29"<span style="color: #949494;">, </span>"2014-12-…</span></span>
-<span><span class="co">#&gt; $ responsible_market_participant_mrid          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10XAL-KESH-----J"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ description                                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ function_names                               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">, </span>"Tieline"<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ deactivation_requested_date_and_or_time_date <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ market_participant_vat_code_name             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ market_participant_acer_code_name            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ parent_market_document_mrid                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span></code></pre></div>
+<span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">allocated_eic</span><span class="op">)</span></span></code></pre></div>
 <p>Column comparison between <code><a href="../reference/all_allocated_eic.html">all_allocated_eic()</a></code> and
 <code>all_approced_eic</code>:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"all_allocated_eic()"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">all_allocated_eic()</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="va">allocated_eic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">eic_code</span> <span class="op">==</span> <span class="st">"50WG00000001997X"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |                                             |                            |</span></span>
-<span><span class="co">#&gt; |:--------------------------------------------|:---------------------------|</span></span>
-<span><span class="co">#&gt; |revision_number                              |1                           |</span></span>
-<span><span class="co">#&gt; |created_date_time                            |2026-12-20T01:15:14Z        |</span></span>
-<span><span class="co">#&gt; |eic_code                                     |50WG00000001997X            |</span></span>
-<span><span class="co">#&gt; |doc_status_value                             |A05                         |</span></span>
-<span><span class="co">#&gt; |doc_status                                   |Control block area schedule |</span></span>
-<span><span class="co">#&gt; |instance_component_attribute                 |International               |</span></span>
-<span><span class="co">#&gt; |long_name                                    |USTA    G2      HYDRO       |</span></span>
-<span><span class="co">#&gt; |display_name                                 |NO-USTAG2                   |</span></span>
-<span><span class="co">#&gt; |last_request_date                            |2025-02-21                  |</span></span>
-<span><span class="co">#&gt; |responsible_market_participant_mrid          |10X1001A1001A38Y            |</span></span>
-<span><span class="co">#&gt; |description                                  |NA                          |</span></span>
-<span><span class="co">#&gt; |function_names                               |Generation Unit             |</span></span>
-<span><span class="co">#&gt; |deactivation_requested_date_and_or_time_date |NA                          |</span></span>
-<span><span class="co">#&gt; |market_participant_vat_code_name             |NA                          |</span></span>
-<span><span class="co">#&gt; |market_participant_acer_code_name            |NA                          |</span></span>
-<span><span class="co">#&gt; |parent_market_document_mrid                  |50WP000000016883            |</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"all_approved_eic()"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">all_approved_eic()</span> <span style="color: #00BBBB;">──────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span></span>
 <span><span class="va">approved_eic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">eic_code</span> <span class="op">==</span> <span class="st">"50WG00000001997X"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |                                    |                      |</span></span>
-<span><span class="co">#&gt; |:-----------------------------------|:---------------------|</span></span>
-<span><span class="co">#&gt; |eic_code                            |50WG00000001997X      |</span></span>
-<span><span class="co">#&gt; |eic_display_name                    |NO-USTAG2             |</span></span>
-<span><span class="co">#&gt; |eic_long_name                       |USTA    G2      HYDRO |</span></span>
-<span><span class="co">#&gt; |eic_parent                          |50WP000000016883      |</span></span>
-<span><span class="co">#&gt; |eic_responsible_party               |10X1001A1001A38Y      |</span></span>
-<span><span class="co">#&gt; |eic_status                          |Active                |</span></span>
-<span><span class="co">#&gt; |market_participant_postal_code      |NA                    |</span></span>
-<span><span class="co">#&gt; |market_participant_iso_country_code |NA                    |</span></span>
-<span><span class="co">#&gt; |market_participant_vat_code         |NA                    |</span></span>
-<span><span class="co">#&gt; |eic_type_function_list              |Generation Unit       |</span></span>
-<span><span class="co">#&gt; |type                                |W                     |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 <p>Use <code><a href="../reference/all_allocated_eic.html">all_allocated_eic()</a></code> function when you need:</p>
 <ul>
 <li>More detailed participant information</li>
@@ -762,8 +470,6 @@ characteristics:</p>
 </h3>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"German bidding zones"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">German bidding zones</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="va">all_eic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span></span>
@@ -775,22 +481,8 @@ characteristics:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                                    |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:------------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |10Y1001C--00029Y |Border Area Germany - Czech Republic             |Y    |</span></span>
-<span><span class="co">#&gt; |10Y1001C--000360 |Border Area Germany - Norway                     |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1001A092I |Border area Germany - Netherlands                |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1010A0124 |Border area Germany-Switzerland                  |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1010A016X |Border Area Austria–Germany                      |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-1010A018T |Border Area APG–TenneT (Germany)                 |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-CZ-DE-SKK |Border area Czech Repulbic Germany and Slovakia  |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM--DE-FR--8 |Border area Germany France                       |Y    |</span></span>
-<span><span class="co">#&gt; |10YDOM-EON-NL--2 |Border area Germany (TSO: TenneT DE) Netherlands |Y    |</span></span>
-<span><span class="co">#&gt; |22Y201903141---O |Border Area Germany-Belgium                      |Y    |</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"German TSOs"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">German TSOs</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="../reference/party_eic.html">party_eic</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span></span>
@@ -815,45 +507,26 @@ characteristics:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling X_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name             |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:-------------------------|:----|</span></span>
-<span><span class="co">#&gt; |10XDE-ENBW--TNGX |TransnetBW GmbH           |X    |</span></span>
-<span><span class="co">#&gt; |10XDE-EON-NETZ-C |TenneT TSO GmbH           |X    |</span></span>
-<span><span class="co">#&gt; |10XDE-RWENET---W |Amprion GmbH              |X    |</span></span>
-<span><span class="co">#&gt; |10XDE-VE-TRANSMK |50Hertz Transmission GmbH |X    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="finding-nordic-bidding-zones">Finding Nordic Bidding Zones<a class="anchor" aria-label="anchor" href="#finding-nordic-bidding-zones"></a>
 </h3>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Nordic Bidding Zones"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Nordic Bidding Zones</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span></span>
 <span><span class="va">nordic_countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sweden"</span>, <span class="st">"Norway"</span>, <span class="st">"Denmark"</span>, <span class="st">"Finland"</span><span class="op">)</span></span>
 <span><span class="va">zones</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">eic_long_name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">nordic_countries</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:-------------|:----|</span></span>
-<span><span class="co">#&gt; |10Y1001A1001A65H |Denmark       |Y    |</span></span>
-<span><span class="co">#&gt; |10YFI-1--------U |Finland       |Y    |</span></span>
-<span><span class="co">#&gt; |10YNO-0--------C |Norway        |Y    |</span></span>
-<span><span class="co">#&gt; |10YSE-1--------K |Sweden        |Y    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="finding-transmission-lines-between-countries">Finding Transmission Lines Between Countries<a class="anchor" aria-label="anchor" href="#finding-transmission-lines-between-countries"></a>
 </h3>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Cross-Border Transmission Lines"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Cross-Border Transmission Lines</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span></span>
 <span><span class="co"># Find Germany-France interconnector</span></span>
 <span><span class="fu"><a href="../reference/tie_line_eic.html">tie_line_eic</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -866,31 +539,7 @@ characteristics:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">eic_code</span>, <span class="va">eic_long_name</span>, <span class="va">type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling T_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; |eic_code         |eic_long_name                                       |type |</span></span>
-<span><span class="co">#&gt; |:----------------|:---------------------------------------------------|:----|</span></span>
-<span><span class="co">#&gt; |10T-DK-DK-00001Q |FRAUGDE-HERSLEV                                     |T    |</span></span>
-<span><span class="co">#&gt; |10T-ES-PT-000120 |Rosal de la Frontera-Vilaverde                      |T    |</span></span>
-<span><span class="co">#&gt; |11TD8L592------K |380-kV-line Dresden/Süd - Freiberg/Nord 592         |T    |</span></span>
-<span><span class="co">#&gt; |16TLCDRA1FRD---D |Canicada - Riba De Ave 1 - Frades 150               |T    |</span></span>
-<span><span class="co">#&gt; |45T000000000076E |400 Fraugde Kingstrup                               |T    |</span></span>
-<span><span class="co">#&gt; |45T000000000077C |400 Fraugde Landerupgård                            |T    |</span></span>
-<span><span class="co">#&gt; |45T000000000090K |400 kV Fraugde Busbar S1                            |T    |</span></span>
-<span><span class="co">#&gt; |45T000000000136M |400 kV Fraugde Busbar S2                            |T    |</span></span>
-<span><span class="co">#&gt; |49T000000000560N |Zwolle Frankhuis - Zwolle Weteringkade wit 110 kV   |T    |</span></span>
-<span><span class="co">#&gt; |49T000000000561L |Zwolle Frankhuis - Zwolle Weteringkade zwart 110 kV |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000001149G |N 33 Frydenlund-Nygård                              |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000001155L |N 33Narvik-Frydenlund1                              |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000001156J |N 33Narvik-Frydenlund2                              |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000001157H |N 33Narvik-Frydenlund3                              |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000001216R |N 420 Viklandet-Fræna                               |T    |</span></span>
-<span><span class="co">#&gt; |50TL000000017604 |N 66 Førde-Tefre                                    |T    |</span></span>
-<span><span class="co">#&gt; |50TL00000003124M |N 33Narvik-Frydenlund4                              |T    |</span></span>
-<span><span class="co">#&gt; |49T000000000730O |IJsselmuiden-Zwolle Frankhuis 110kV Zwart           |T    |</span></span>
-<span><span class="co">#&gt; |45T000000000199Z |400kV Fraugde Vest Fynsværket                       |T    |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="combining-eic-data-with-api-queries">Combining EIC Data with API Queries<a class="anchor" aria-label="anchor" href="#combining-eic-data-with-api-queries"></a>
@@ -898,8 +547,6 @@ characteristics:</p>
 <p>Use EIC lookups to construct queries:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_h1.html" class="external-link">cli_h1</a></span><span class="op">(</span><span class="st">"Using EICs in Queries"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Using EICs in Queries</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co"># Query intraday prices for Spain</span></span>
 <span><span class="va">from_ts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html" class="external-link">ymd</a></span><span class="op">(</span><span class="st">"2026-01-01"</span>, tz <span class="op">=</span> <span class="st">"Europe/Brussels"</span><span class="op">)</span></span>
 <span><span class="va">till_ts</span> <span class="op">&lt;-</span> <span class="va">from_ts</span> <span class="op">+</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/period.html" class="external-link">days</a></span><span class="op">(</span><span class="fl">3L</span><span class="op">)</span></span>
@@ -911,29 +558,8 @@ characteristics:</p>
 <span>  contract_type <span class="op">=</span> <span class="st">"A07"</span>,</span>
 <span>  tidy_output <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; → https://web-api.tp.entsoe.eu/api?documentType=A44&amp;in_Domain=10YES-REE------0&amp;out_Domain=10YES-REE------0&amp;periodStart=202512312300&amp;periodEnd=202601032300&amp;contract_MarketAgreement.type=A07&amp;securityToken=&lt;...&gt;</span></span>
-<span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 21:51:28 GMT</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Disposition</span>: inline; filename="Energy_Prices_202512312300-202601032300.xml"</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Encoding</span>: gzip</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Strict-Transport-Security</span>: max-age=31536000</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Vary</span>: accept-encoding</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">X-Content-Type-Options</span>: nosniff</span></span>
-<span><span class="co">#&gt; &lt;-</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> response has arrived</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Additional type names have been added!</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling Y_eicCodes.csv file from cache</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Additional eic names have been added!</span></span>
 <span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_alert.html" class="external-link">cli_alert_success</a></span><span class="op">(</span><span class="st">"Retrieved {nrow(es_prices)} intraday price points for Spain"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Retrieved 720 intraday price points for Spain</span></span>
 <span></span>
 <span><span class="co"># Show sample data</span></span>
 <span><span class="va">es_prices</span> <span class="op">|&gt;</span></span>
@@ -946,21 +572,7 @@ characteristics:</p>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/kableExtra/man/kbl.html" class="external-link">kbl</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"pipe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; |market_agreement_type_def |ts_point_dt_start   | ts_point_price_amount|ts_currency_unit_name |</span></span>
-<span><span class="co">#&gt; |:-------------------------|:-------------------|---------------------:|:---------------------|</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2025-12-31 23:00:00 |                 93.22|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2025-12-31 23:15:00 |                 92.83|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2025-12-31 23:30:00 |                 91.71|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2025-12-31 23:45:00 |                 91.25|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 00:00:00 |                 91.25|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 00:15:00 |                 90.64|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 00:30:00 |                 88.99|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 00:45:00 |                 87.08|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 01:00:00 |                 85.64|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 01:15:00 |                 86.00|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 01:30:00 |                 84.97|EUR                   |</span></span>
-<span><span class="co">#&gt; |Intraday contract         |2026-01-01 01:45:00 |                 84.12|EUR                   |</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

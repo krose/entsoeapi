@@ -78,8 +78,17 @@ df <- entsoeapi::countertrading(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A91&in_Domain=10Y1001A1001A82H&out_Domain=10YDK-1--------W&periodStart=202408312200&periodEnd=202409302200&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 22:00:25 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 6s for retry backoff ■■■■■■                          
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:14:36 GMT
+#> <- Date: Sun, 20 Dec 2026 22:00:58 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -109,7 +118,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "U…
 #> $ ts_business_type              <chr> "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B0…
 #> $ ts_business_type_def          <chr> "Counter trade", "Counter trade", "Counter trade", "Counter trade", "Counter tra…
-#> $ created_date_time             <dttm> 2026-12-20 21:14:36, 2026-12-20 21:14:36, 2026-12-20 21:14:36, 2026-12-20 21:14…
+#> $ created_date_time             <dttm> 2026-12-20 22:00:58, 2026-12-20 22:00:58, 2026-12-20 22:00:58, 2026-12-20 22:00…
 #> $ ts_reason_code                <chr> "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B2…
 #> $ ts_reason_text                <chr> "Load flow overload", "Load flow overload", "Load flow overload", "Load flow ove…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1

@@ -82,8 +82,27 @@ df <- entsoeapi::outages_fallbacks(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A53&biddingZone_Domain=10YBE----------2&processType=A51&businessType=C47&periodStart=202212312300&periodEnd=202312312300&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 22:29:55 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 7s for retry backoff ■■■■■                           
+#> Waiting 7s for retry backoff ■■■■■■                          
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■             
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 22:30:07 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 6s for retry backoff ■■■■■■                          
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■         
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:40:30 GMT
+#> <- Date: Sun, 20 Dec 2026 22:30:44 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -93,12 +112,12 @@ df <- entsoeapi::outages_fallbacks(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/001-FALL_BACKS_202305222200-202305232200.xml has been read in
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/002-FALL_BACKS_202306262200-202306270900.xml has been read in
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/003-FALL_BACKS_202307202200-202307211245.xml has been read in
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/004-FALL_BACKS_202308232200-202308232230.xml has been read in
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/005-FALL_BACKS_202308272200-202308280445.xml has been read in
-#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/006-FALL_BACKS_202309072200-202309080130.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/001-FALL_BACKS_202305222200-202305232200.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/002-FALL_BACKS_202306262200-202306270900.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/003-FALL_BACKS_202307202200-202307211245.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/004-FALL_BACKS_202308232200-202308232230.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/005-FALL_BACKS_202308272200-202308280445.xml has been read in
+#> ✔ /tmp/RtmppBDiZA/unzipped_190143bd898e/006-FALL_BACKS_202309072200-202309080130.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

@@ -79,20 +79,8 @@ df <- entsoeapi::continuous_offered_transfer_capacity(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A31&auction.Type=A08&contract_MarketAgreement.Type=A07&in_Domain=10YNL----------L&out_Domain=10YBE----------2&periodStart=202405152200&periodEnd=202405162200&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 21:12:39 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 14s for retry backoff ■■■                             
-#> Waiting 14s for retry backoff ■■■■                            
-#> Waiting 14s for retry backoff ■■■■■■■■■■■                     
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:13:17 GMT
+#> <- Date: Sun, 20 Dec 2026 21:59:30 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -121,7 +109,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_type_def           <chr> "Continuous", "Continuous", "Continuous", "Continuous", "Continuous", "Continuou…
 #> $ ts_business_type              <chr> "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A3…
 #> $ ts_business_type_def          <chr> "Offered Capacity", "Offered Capacity", "Offered Capacity", "Offered Capacity", …
-#> $ created_date_time             <dttm> 2026-12-20 21:13:17, 2026-12-20 21:13:17, 2026-12-20 21:13:17, 2026-12-20 21:13…
+#> $ created_date_time             <dttm> 2026-12-20 21:59:30, 2026-12-20 21:59:30, 2026-12-20 21:59:30, 2026-12-20 21:59…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M",…
 #> $ ts_time_interval_start        <dttm> 2024-05-15 22:00:00, 2024-05-15 22:00:00, 2024-05-15 22:00:00, 2024-05-15 22:00…

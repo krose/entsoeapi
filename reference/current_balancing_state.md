@@ -80,19 +80,8 @@ df <- entsoeapi::current_balancing_state(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A86&businessType=B33&Area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 21:15:26 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 12s for retry backoff ■■■                             
-#> Waiting 12s for retry backoff ■■■■■■■■■                       
-#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■               
-#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:16:03 GMT
+#> <- Date: Sun, 20 Dec 2026 22:02:19 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -120,7 +109,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "U…
 #> $ ts_business_type              <chr> "B33", "B33", "B33", "B33", "B33", "B33", "B33", "B33", "B33", "B33", "B33", "B3…
 #> $ ts_business_type_def          <chr> "Area Control error (ACE)", "Area Control error (ACE)", "Area Control error (ACE…
-#> $ created_date_time             <dttm> 2026-12-20 21:16:02, 2026-12-20 21:16:02, 2026-12-20 21:16:02, 2026-12-20 21:16…
+#> $ created_date_time             <dttm> 2026-12-20 22:02:19, 2026-12-20 22:02:19, 2026-12-20 22:02:19, 2026-12-20 22:02…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", …
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00…

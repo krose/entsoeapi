@@ -87,53 +87,36 @@ df1 <- entsoeapi::rr_and_frr_actual_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&processType=A46&businessType=C78&Area_Domain=10YFR-RTE------C&periodStart=202312312300&periodEnd=202403312200&securityToken=<...>
 #> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 21:45:09 GMT
+#> <- Date: Sun, 20 Dec 2026 22:35:17 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 10s for retry backoff ■■■■                            
+#> Waiting 10s for retry backoff ■■■■■■■■■■                      
+#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■            
+#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 22:35:32 GMT
 #> <- Content-Type: application/json
 #> <- Content-Length: 206
 #> <- Connection: keep-alive
 #> <- 
 #> Waiting 7s for retry backoff ■■■■■                           
-#> Waiting 7s for retry backoff ■■■■■■■■■                       
-#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■                
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
 #> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:45:46 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 22:35:44 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="FRR and RR Actual Capacity_202312312300-202403312200.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
 #> <- 
-#> ✔ response has arrived
-#> ✔ Additional type names have been added!
-#> ✔ Additional eic names have been added!
-#> ✔ Additional definitions have been added!
+#> Error in extract_response(content = en_cont_list, tidy_output = tidy_output): 599: Unable to access service within time limit.
 
 dplyr::glimpse(df1)
-#> Rows: 6
-#> Columns: 19
-#> $ area_domain_mrid              <chr> "10YFR-RTE------C", "10YFR-RTE------C", "10YFR-RTE------C", "10YFR-RTE------C", …
-#> $ area_domain_name              <chr> "France", "France", "France", "France", "France", "France"
-#> $ type                          <chr> "A26", "A26", "A26", "A26", "A26", "A26"
-#> $ type_def                      <chr> "Capacity document", "Capacity document", "Capacity document", "Capacity documen…
-#> $ process_type                  <chr> "A46", "A46", "A46", "A46", "A46", "A46"
-#> $ process_type_def              <chr> "Replacement reserve", "Replacement reserve", "Replacement reserve", "Replacemen…
-#> $ ts_flow_direction             <chr> "A02", "A02", "A01", "A02", "A01", "A01"
-#> $ ts_flow_direction_def         <chr> "DOWN", "DOWN", "UP", "DOWN", "UP", "UP"
-#> $ ts_business_type              <chr> "C77", "C79", "C78", "C78", "C77", "C79"
-#> $ ts_business_type_def          <chr> "Minimum available capacity", "Maximum available capacity", "Average available c…
-#> $ created_date_time             <dttm> 2026-12-20 21:45:46, 2026-12-20 21:45:46, 2026-12-20 21:45:46, 2026-12-20 21:45:…
-#> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1
-#> $ ts_resolution                 <chr> "P3M", "P3M", "P3M", "P3M", "P3M", "P3M"
-#> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…
-#> $ ts_time_interval_end          <dttm> 2024-03-31 22:00:00, 2024-03-31 22:00:00, 2024-03-31 22:00:00, 2024-03-31 22:00:…
-#> $ ts_mrid                       <dbl> 1, 2, 3, 4, 5, 6
-#> $ ts_point_dt_start             <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…
-#> $ ts_point_quantity             <dbl> 2462, 27827, 9967, 14423, 2776, 21779
-#> $ ts_quantity_measure_unit_name <chr> "MAW", "MAW", "MAW", "MAW", "MAW", "MAW"
+#> Error: object 'df1' not found
 
 df2 <- entsoeapi::rr_and_frr_actual_capacity(
   eic = "10YFR-RTE------C",
@@ -146,7 +129,7 @@ df2 <- entsoeapi::rr_and_frr_actual_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&processType=A56&businessType=C78&Area_Domain=10YFR-RTE------C&periodStart=202312312300&periodEnd=202403312200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:46:12 GMT
+#> <- Date: Sun, 20 Dec 2026 22:36:15 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -174,7 +157,7 @@ dplyr::glimpse(df2)
 #> $ ts_flow_direction_def         <chr> "DOWN", "DOWN", "UP", "DOWN", "UP", "UP"
 #> $ ts_business_type              <chr> "C77", "C79", "C78", "C78", "C77", "C79"
 #> $ ts_business_type_def          <chr> "Minimum available capacity", "Maximum available capacity", "Average available c…
-#> $ created_date_time             <dttm> 2026-12-20 21:46:12, 2026-12-20 21:46:12, 2026-12-20 21:46:12, 2026-12-20 21:46:…
+#> $ created_date_time             <dttm> 2026-12-20 22:36:15, 2026-12-20 22:36:15, 2026-12-20 22:36:15, 2026-12-20 22:36:…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "P3M", "P3M", "P3M", "P3M", "P3M", "P3M"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…
