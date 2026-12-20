@@ -17,7 +17,7 @@
 ## Miscellaneous
 
 - `expansion_and_dismantling_project()`: the API currently rejects every request for documentType A90, even the example of its own guide. The documentation says so, and the live test is skipped while the API reports this.
-- `there_is_provider()` waits up to 15 s (was 10 s) for the API to answer. The API sometimes takes 11-15 s to answer the probe, and then every example and live test was skipped as if the API could not be reached.
+- `there_is_provider()` waits up to 30 s (was 10 s) for the API to answer, and caches its result for the rest of the R session, so a run of examples or tests costs one probe instead of one per test. The API sometimes takes 11-17 s to answer the probe, and then every example and live test was skipped as if the API could not be reached. The new `use_cache` argument (default `TRUE`) can be set to `FALSE` to probe again.
 
 # entsoeapi v1.3.1 (2026-10-20)
 

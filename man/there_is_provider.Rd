@@ -7,7 +7,8 @@
 there_is_provider(
   api_scheme = .api_scheme,
   api_domain = .api_domain,
-  api_name = .api_name
+  api_name = .api_name,
+  use_cache = TRUE
 )
 }
 \arguments{
@@ -16,6 +17,10 @@ there_is_provider(
 \item{api_domain}{Character. API host, default \code{"web-api.tp.entsoe.eu/"}.}
 
 \item{api_name}{Character. API path prefix, default \code{"api?"}.}
+
+\item{use_cache}{Logical. If \code{TRUE} (default), reuse the result of an
+earlier probe of the same address in this session, and cache a new one.
+If \code{FALSE}, always probe and leave the cache unchanged.}
 }
 \value{
 A single logical value.
@@ -26,6 +31,10 @@ Sends a probe request to the ENTSO-E Transparency Platform API and returns
 endpoint is up but the dummy token was rejected). Returns \code{FALSE} when there
 is no internet connection or when the server is unreachable. Primarily
 intended as an \verb{@examplesIf} guard in package documentation.
+
+The probe waits up to 30 seconds for an answer. Its result is cached for
+the rest of the R session, per API address, so that many examples or tests
+in a row cost only one probe. Use \code{use_cache = FALSE} to probe again.
 }
 \examples{
 there_is_provider()

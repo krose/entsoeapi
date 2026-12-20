@@ -31,6 +31,13 @@ disk_caches <- new.env(parent = emptyenv())
 
 
 #' @title
+#' Results of there_is_provider() probes in this session, keyed by probe URL
+#'
+#' @noRd
+provider_cache <- new.env(parent = emptyenv())
+
+
+#' @title
 #' Select the cache used for downloaded reference tables
 #'
 #' @description
@@ -2992,9 +2999,16 @@ extract_response <- function(
 #' is no internet connection or when the server is unreachable. Primarily
 #' intended as an `@examplesIf` guard in package documentation.
 #'
+#' The probe waits up to 30 seconds for an answer. Its result is cached for
+#' the rest of the R session, per API address, so that many examples or tests
+#' in a row cost only one probe. Use `use_cache = FALSE` to probe again.
+#'
 #' @param api_scheme Character. URL scheme, default `"https://"`.
 #' @param api_domain Character. API host, default `"web-api.tp.entsoe.eu/"`.
 #' @param api_name   Character. API path prefix, default `"api?"`.
+#' @param use_cache  Logical. If `TRUE` (default), reuse the result of an
+#'   earlier probe of the same address in this session, and cache a new one.
+#'   If `FALSE`, always probe and leave the cache unchanged.
 #'
 #' @return A single logical value.
 #'
@@ -3008,15 +3022,25 @@ extract_response <- function(
 there_is_provider <- function(
   api_scheme = .api_scheme, # nolint: object_usage_linter.
   api_domain = .api_domain, # nolint: object_usage_linter.
-  api_name = .api_name # nolint: object_usage_linter.
+  api_name = .api_name, # nolint: object_usage_linter.
+  use_cache = TRUE
 ) {
-  req <- paste0(
+  url <- paste0(
     api_scheme, api_domain, api_name, "foo=bar&securityToken=baz"
-  ) |>
+  )
+  if (isTRUE(use_cache) && exists(x = url, envir = provider_cache)) {
+    return(get(x = url, envir = provider_cache))
+  }
+  req <- url |>
     request() |>
     req_user_agent(string = user_agent_string) |>
-    req_timeout(seconds = 15L) |>
+    req_timeout(seconds = 30L) |>
     req_retry(max_tries = 1L)
   resp <- req_perform_safe(req = req)
-  !is.null(resp$error$resp) && resp_status(resp$error$resp) == 401L
+  reachable <- !is.null(resp$error$resp) &&
+    resp_status(resp$error$resp) == 401L
+  if (isTRUE(use_cache)) {
+    assign(x = url, value = reachable, envir = provider_cache)
+  }
+  reachable
 }

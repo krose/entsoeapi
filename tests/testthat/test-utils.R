@@ -1557,7 +1557,7 @@ testthat::test_that(
       }
     )
     testthat::expect_true(
-      object = there_is_provider()
+      object = there_is_provider(use_cache = FALSE)
     )
   }
 )
@@ -1576,7 +1576,7 @@ testthat::test_that(
       }
     )
     testthat::expect_false(
-      object = there_is_provider()
+      object = there_is_provider(use_cache = FALSE)
     )
   }
 )
@@ -1598,7 +1598,7 @@ testthat::test_that(
       )
     )
     httr2::local_mocked_responses(mock = \(req) stop(httr2_err))
-    testthat::expect_false(object = there_is_provider())
+    testthat::expect_false(object = there_is_provider(use_cache = FALSE))
   }
 )
 
@@ -1621,7 +1621,8 @@ testthat::test_that(
       object = there_is_provider(
         api_scheme = .api_scheme,
         api_domain = "test.example.com/",
-        api_name = .api_name
+        api_name = .api_name,
+        use_cache = FALSE
       )
     )
     testthat::expect_match(
@@ -1650,7 +1651,108 @@ testthat::test_that(
       )
     )
     httr2::local_mocked_responses(mock = \(req) stop(connection_error))
+    testthat::expect_false(object = there_is_provider(use_cache = FALSE))
+  }
+)
+
+
+testthat::test_that(
+  desc = "there_is_provider() caches its result for the session",
+  code = {
+    rm(list = ls(envir = provider_cache), envir = provider_cache)
+    withr::defer(
+      rm(list = ls(envir = provider_cache), envir = provider_cache)
+    )
+    n_calls <- 0L
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        n_calls <<- n_calls + 1L
+        httr2::response(
+          status_code = 401L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw(x = "Unauthorized")
+        )
+      }
+    )
+    testthat::expect_true(object = there_is_provider())
+    testthat::expect_true(object = there_is_provider())
+    testthat::expect_identical(object = n_calls, expected = 1L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "there_is_provider() caches a FALSE result too",
+  code = {
+    rm(list = ls(envir = provider_cache), envir = provider_cache)
+    withr::defer(
+      rm(list = ls(envir = provider_cache), envir = provider_cache)
+    )
+    n_calls <- 0L
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        n_calls <<- n_calls + 1L
+        httr2::response(
+          status_code = 503L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw(x = "Service Unavailable")
+        )
+      }
+    )
     testthat::expect_false(object = there_is_provider())
+    testthat::expect_false(object = there_is_provider())
+    testthat::expect_identical(object = n_calls, expected = 1L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "there_is_provider(use_cache = FALSE) probes and leaves the cache",
+  code = {
+    rm(list = ls(envir = provider_cache), envir = provider_cache)
+    withr::defer(
+      rm(list = ls(envir = provider_cache), envir = provider_cache)
+    )
+    n_calls <- 0L
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        n_calls <<- n_calls + 1L
+        httr2::response(
+          status_code = 401L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw(x = "Unauthorized")
+        )
+      }
+    )
+    testthat::expect_true(object = there_is_provider(use_cache = FALSE))
+    testthat::expect_true(object = there_is_provider(use_cache = FALSE))
+    testthat::expect_identical(object = n_calls, expected = 2L)
+    testthat::expect_length(object = ls(envir = provider_cache), n = 0L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "there_is_provider() caches each API address separately",
+  code = {
+    rm(list = ls(envir = provider_cache), envir = provider_cache)
+    withr::defer(
+      rm(list = ls(envir = provider_cache), envir = provider_cache)
+    )
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        httr2::response(
+          status_code = if (grepl("down", req$url)) 503L else 401L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw(x = "x")
+        )
+      }
+    )
+    testthat::expect_true(object = there_is_provider())
+    testthat::expect_false(
+      object = there_is_provider(api_domain = "down.example.com/")
+    )
+    testthat::expect_true(object = there_is_provider())
   }
 )
 
