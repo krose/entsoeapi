@@ -2,14 +2,19 @@
 
 Query the interconnector network evolution or dismantling
 
+Note: since December 2026 the API rejects every request for this data
+item (documentType A90) as "not valid", including the example of its own
+guide, so the function returns an error until the platform serves it
+again.
+
 ## Usage
 
 ``` r
 expansion_and_dismantling_project(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   business_type = NULL,
   doc_status = NULL,
   tidy_output = TRUE,
@@ -83,8 +88,8 @@ if (FALSE) { # \dontrun{
 df <- entsoeapi::expansion_and_dismantling_project(
   eic_in = "10YSK-SEPS-----K",
   eic_out = "10YHU-MAVIR----U",
-  period_start = lubridate::ymd(x = "2023-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-01-02", tz = "Europe/Brussels"),
   business_type = "B01",
   doc_status = "A05",
   tidy_output = TRUE

@@ -7,13 +7,19 @@ returns `TRUE` if the server responds with HTTP 401 Unauthorized
 unreachable. Primarily intended as an `@examplesIf` guard in package
 documentation.
 
+The probe waits up to 30 seconds for an answer. Its result is cached for
+the rest of the R session, per API address, so that many examples or
+tests in a row cost only one probe. Use `use_cache = FALSE` to probe
+again.
+
 ## Usage
 
 ``` r
 there_is_provider(
   api_scheme = .api_scheme,
   api_domain = .api_domain,
-  api_name = .api_name
+  api_name = .api_name,
+  use_cache = TRUE
 )
 ```
 
@@ -30,6 +36,12 @@ there_is_provider(
 - api_name:
 
   Character. API path prefix, default `"api?"`.
+
+- use_cache:
+
+  Logical. If `TRUE` (default), reuse the result of an earlier probe of
+  the same address in this session, and cache a new one. If `FALSE`,
+  always probe and leave the cache unchanged.
 
 ## Value
 

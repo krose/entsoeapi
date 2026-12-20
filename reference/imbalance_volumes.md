@@ -7,8 +7,8 @@ Total imbalance volumes of the control area.
 ``` r
 imbalance_volumes(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -72,26 +72,48 @@ Other balancing endpoints:
 ``` r
 df <- entsoeapi::imbalance_volumes(
   eic = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A86&controlArea_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 21:30:17 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 13s for retry backoff ■■■                             
+#> Waiting 13s for retry backoff ■■■■■■■■■                       
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■                
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■         
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 21:30:34 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 13s for retry backoff ■■■                             
+#> Waiting 13s for retry backoff ■■■■■■■■■■                      
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■               
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■        
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:24:18 GMT
+#> <- Date: Sun, 20 Dec 2026 21:31:13 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: attachment; filename="Total_Imbalance_Volumes_r3_202312312300-202401012300.zip"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881465a1daf/001-TOTAL_IMBALANCE_VOLUMES_R3_202312312300-202401012300.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd7915a98f/001-TOTAL_IMBALANCE_VOLUMES_R3_202312312300-202401012300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -111,7 +133,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "U…
 #> $ ts_business_type              <chr> "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A1…
 #> $ ts_business_type_def          <chr> "Balance energy deviation", "Balance energy deviation", "Balance energy deviatio…
-#> $ created_date_time             <dttm> 2026-10-20 10:24:18, 2026-10-20 10:24:18, 2026-10-20 10:24:18, 2026-10-20 10:24…
+#> $ created_date_time             <dttm> 2026-12-20 21:31:13, 2026-12-20 21:31:13, 2026-12-20 21:31:13, 2026-12-20 21:31…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…

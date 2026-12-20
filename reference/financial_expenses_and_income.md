@@ -7,8 +7,8 @@ Financial expenses and income for balancing of the control area.
 ``` r
 financial_expenses_and_income(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -72,26 +72,25 @@ Other balancing endpoints:
 ``` r
 df <- entsoeapi::financial_expenses_and_income(
   eic = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2022-02-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2022-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-02-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2022-03-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A87&controlArea_Domain=10YCZ-CEPS-----N&periodStart=202201312300&periodEnd=202202282300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:23:03 GMT
+#> <- Date: Sun, 20 Dec 2026 21:22:46 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: attachment; filename="Financial_expenses_and_income_for_balancing_202201312300-202202282300.zip"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpAUwD2J/unzipped_188117e498f4/001-FINANCIAL_EXPENSES_AND_INCOME_FOR_BALANCING_R3202201312300-202202282300.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd100ccfe0/001-FINANCIAL_EXPENSES_AND_INCOME_FOR_BALANCING_R3202201312300-202202282300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -111,7 +110,7 @@ dplyr::glimpse(df)
 #> $ financial_price_direction_def <chr> "UP", "DOWN"
 #> $ ts_business_type              <chr> "A99", "A99"
 #> $ ts_business_type_def          <chr> "Financial information", "Financial information"
-#> $ created_date_time             <dttm> 2026-10-20 10:23:03, 2026-10-20 10:23:03
+#> $ created_date_time             <dttm> 2026-12-20 21:22:46, 2026-12-20 21:22:46
 #> $ revision_number               <dbl> 1, 1
 #> $ ts_resolution                 <chr> "P1M", "P1M"
 #> $ ts_time_interval_start        <dttm> 2022-01-31 23:00:00, 2022-01-31 23:00:00

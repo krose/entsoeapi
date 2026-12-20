@@ -12,8 +12,8 @@ column show the import value.
 exchanged_volumes(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -83,28 +83,67 @@ Other balancing endpoints:
 df <- entsoeapi::exchanged_volumes(
   eic = "10YCZ-CEPS-----N",
   process_type = "A51",
-  period_start = lubridate::ymd(x = "2022-08-16", tz = "CET"),
-  period_end = lubridate::ymd_hm(x = "2022-08-16 02:00", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd_hm(
+    x = "2022-08-16 02:00", tz = "Europe/Brussels"
+  ),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=B17&processType=A51&Acquiring_domain=10YCZ-CEPS-----N&Connecting_Domain=10YCZ-CEPS-----N&periodStart=202208152200&periodEnd=202208160000&securityToken=<...>
-#> <- HTTP/1.1 400 Bad Request
-#> <- Date: Tue, 20 Oct 2026 10:22:15 GMT
-#> <- Content-Type: text/xml
-#> <- Content-Length: 1115
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 21:19:25 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="acknowledgement.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- 
+#> Waiting 8s for retry backoff ■■■■                            
+#> Waiting 8s for retry backoff ■■■■■■                          
+#> Waiting 8s for retry backoff ■■■■■■■■■■■■■■■■■               
+#> Waiting 8s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
+#> Waiting 8s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Sun, 20 Dec 2026 21:20:04 GMT
+#> <- Content-Type: application/zip
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: attachment; filename="Netted and Exchanged Volumes [IFs IN 3.10, mFRR 3.17, aFRR 3.16]_202208152200-202208160000.zip"
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
-#> Error in extract_response(content = en_cont_list, tidy_output = tidy_output): 999 An unexpected error occurred: I/O error on POST request for
-#> "http://usy-tp-dipublicationg01-6a5735c98696d2beccfe3acb.uni-bt-tap.svc.cluster.local:8080/usy-tp-dipublicationg01/e0d6734b9e5f58c4b050df6fa88832c9/dataItemInstance/list":
-#> Timeout deadline: 5000 MILLISECONDS, actual: 5000 MILLISECONDS
+#> ✔ response has arrived
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd3862f724/001-NETTED_AND_EXCHANGED_VOLUMES_202208152200-202208160000.xml has been read in
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 
 dplyr::glimpse(df)
-#> function (x, df1, df2, ncp, log = FALSE)  
+#> Rows: 3,600
+#> Columns: 24
+#> $ area_domain_mrid                <chr> "10Y1001C--00090V", "10Y1001C--00090V", "10Y1001C--00090V", "10Y1001C--00090V"…
+#> $ area_domain_name                <chr> "aFRR Region", "aFRR Region", "aFRR Region", "aFRR Region", "aFRR Region", "aF…
+#> $ ts_connecting_domain_mrid       <chr> "10YCZ-CEPS-----N", "10YCZ-CEPS-----N", "10YCZ-CEPS-----N", "10YCZ-CEPS-----N"…
+#> $ ts_connecting_domain_name       <chr> "Czech Republic", "Czech Republic", "Czech Republic", "Czech Republic", "Czech…
+#> $ ts_acquiring_domain_mrid        <chr> "10Y1001C--00090V", "10Y1001C--00090V", "10Y1001C--00090V", "10Y1001C--00090V"…
+#> $ ts_acquiring_domain_name        <chr> "aFRR Region", "aFRR Region", "aFRR Region", "aFRR Region", "aFRR Region", "aF…
+#> $ doc_status_value                <chr> "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "…
+#> $ doc_status                      <chr> "Allocated capacity schedule", "Allocated capacity schedule", "Allocated capac…
+#> $ type                            <chr> "B17", "B17", "B17", "B17", "B17", "B17", "B17", "B17", "B17", "B17", "B17", "…
+#> $ type_def                        <chr> "Aggregated netted external TSO schedule document", "Aggregated netted externa…
+#> $ process_type                    <chr> "A51", "A51", "A51", "A51", "A51", "A51", "A51", "A51", "A51", "A51", "A51", "…
+#> $ process_type_def                <chr> "Automatic frequency restoration reserve", "Automatic frequency restoration re…
+#> $ ts_business_type                <chr> "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "…
+#> $ ts_business_type_def            <chr> "Net position", "Net position", "Net position", "Net position", "Net position"…
+#> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
+#> $ created_date_time               <dttm> 2026-12-20 21:20:04, 2026-12-20 21:20:04, 2026-12-20 21:20:04, 2026-12-20 21:…
+#> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
+#> $ ts_resolution                   <chr> "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S"…
+#> $ ts_time_interval_start          <dttm> 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:…
+#> $ ts_time_interval_end            <dttm> 2022-08-16, 2022-08-16, 2022-08-16, 2022-08-16, 2022-08-16, 2022-08-16, 2022-…
+#> $ ts_mrid                         <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
+#> $ ts_point_dt_start               <dttm> 2022-08-15 22:00:00, 2022-08-15 22:00:04, 2022-08-15 22:00:08, 2022-08-15 22:…
+#> $ ts_point_quantity               <dbl> 0.0011, 0.0011, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0040, 0.0098, 0.0105…
+#> $ ts_quantity_measure_unit_name   <chr> "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "MWH", "…
 ```

@@ -8,8 +8,8 @@ Explicit Allocations - Auction Revenue.
 auction_revenue(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -80,53 +80,26 @@ Other market endpoints:
 df <- entsoeapi::auction_revenue(
   eic_in = "10YBA-JPCC-----D",
   eic_out = "10YHR-HEP------M",
-  period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A25&businessType=B07&contract_MarketAgreement.Type=A01&in_Domain=10YBA-JPCC-----D&out_Domain=10YHR-HEP------M&periodStart=202308242200&periodEnd=202308252200&securityToken=<...>
-#> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:20:23 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 21:10:05 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Auction_Revenue_202308242200-202308252200.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
-#> ✔ response has arrived
-#> ✔ Additional type names have been added!
-#> ✔ Additional eic names have been added!
+#> Waiting 6s for retry backoff ■■■■■■                          
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■                   
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
+#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> Error in extract_response(content = en_cont_list, tidy_output = tidy_output): Timeout was reached [web-api.tp.entsoe.eu]: Operation timed out after 60002 milliseconds with 0 bytes received
 
 dplyr::glimpse(df)
-#> Rows: 24
-#> Columns: 22
-#> $ ts_in_domain_mrid         <chr> "10YBA-JPCC-----D", "10YBA-JPCC-----D", "10YBA-JPCC-----D", "10YBA-JPCC-----D", "10Y…
-#> $ ts_in_domain_name         <chr> "Bosnia and Herzegovina", "Bosnia and Herzegovina", "Bosnia and Herzegovina", "Bosni…
-#> $ ts_out_domain_mrid        <chr> "10YHR-HEP------M", "10YHR-HEP------M", "10YHR-HEP------M", "10YHR-HEP------M", "10Y…
-#> $ ts_out_domain_name        <chr> "Croatia", "Croatia", "Croatia", "Croatia", "Croatia", "Croatia", "Croatia", "Croati…
-#> $ type                      <chr> "A25", "A25", "A25", "A25", "A25", "A25", "A25", "A25", "A25", "A25", "A25", "A25", …
-#> $ type_def                  <chr> "Allocation result document", "Allocation result document", "Allocation result docum…
-#> $ market_agreement_type     <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", …
-#> $ market_agreement_type_def <chr> "Daily contract", "Daily contract", "Daily contract", "Daily contract", "Daily contr…
-#> $ ts_auction_mrid           <chr> "HRBA-DH-20230825-45403", "HRBA-DH-20230825-45403", "HRBA-DH-20230825-45403", "HRBA-…
-#> $ ts_auction_type           <chr> "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", "A02", …
-#> $ ts_auction_type_def       <chr> "Explicit", "Explicit", "Explicit", "Explicit", "Explicit", "Explicit", "Explicit", …
-#> $ ts_business_type          <chr> "B07", "B07", "B07", "B07", "B07", "B07", "B07", "B07", "B07", "B07", "B07", "B07", …
-#> $ ts_business_type_def      <chr> "Auction revenue", "Auction revenue", "Auction revenue", "Auction revenue", "Auction…
-#> $ created_date_time         <dttm> 2026-10-20 10:20:23, 2026-10-20 10:20:23, 2026-10-20 10:20:23, 2026-10-20 10:20:23,…
-#> $ revision_number           <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-#> $ ts_resolution             <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT…
-#> $ ts_time_interval_start    <dttm> 2023-08-24 22:00:00, 2023-08-24 22:00:00, 2023-08-24 22:00:00, 2023-08-24 22:00:00, …
-#> $ ts_time_interval_end      <dttm> 2023-08-25 22:00:00, 2023-08-25 22:00:00, 2023-08-25 22:00:00, 2023-08-25 22:00:00,…
-#> $ ts_mrid                   <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
-#> $ ts_point_dt_start         <dttm> 2023-08-24 22:00:00, 2023-08-24 23:00:00, 2023-08-25 00:00:00, 2023-08-25 01:00:00,…
-#> $ ts_point_price_amount     <dbl> 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 13.50, 33.75…
-#> $ ts_currency_unit_name     <chr> "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR", "EUR",…
+#> function (x, df1, df2, ncp, log = FALSE)  
 ```

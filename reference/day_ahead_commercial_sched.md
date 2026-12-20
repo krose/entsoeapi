@@ -9,8 +9,8 @@ per direction and market time unit.
 day_ahead_commercial_sched(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -68,24 +68,23 @@ Other transmission endpoints:
 df1 <- entsoeapi::day_ahead_commercial_sched(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10YSK-SEPS-----K",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A09&contract_MarketAgreement.Type=A01&in_Domain=10YCZ-CEPS-----N&out_Domain=10YSK-SEPS-----K&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:43 GMT
+#> <- Date: Sun, 20 Dec 2026 21:16:29 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Commercial schedules_201910312300-201911302300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -103,7 +102,7 @@ dplyr::glimpse(df1)
 #> $ market_agreement_type_def     <chr> "Daily contract", "Daily contract", "Daily contract", "Daily contract", "Daily c…
 #> $ ts_business_type              <chr> "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A0…
 #> $ ts_business_type_def          <chr> "External trade without explicit capacity", "External trade without explicit cap…
-#> $ created_date_time             <dttm> 2026-10-20 10:21:43, 2026-10-20 10:21:43, 2026-10-20 10:21:43, 2026-10-20 10:21…
+#> $ created_date_time             <dttm> 2026-12-20 21:16:29, 2026-12-20 21:16:29, 2026-12-20 21:16:29, 2026-12-20 21:16…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…
@@ -116,24 +115,23 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::day_ahead_commercial_sched(
   eic_in = "10YDK-1--------W",
   eic_out = "10Y1001A1001A82H",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A09&contract_MarketAgreement.Type=A01&in_Domain=10YDK-1--------W&out_Domain=10Y1001A1001A82H&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:48 GMT
+#> <- Date: Sun, 20 Dec 2026 21:16:53 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Commercial schedules_201910312300-201911302300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -151,7 +149,7 @@ dplyr::glimpse(df2)
 #> $ market_agreement_type_def     <chr> "Daily contract", "Daily contract", "Daily contract", "Daily contract", "Daily c…
 #> $ ts_business_type              <chr> "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A0…
 #> $ ts_business_type_def          <chr> "External trade without explicit capacity", "External trade without explicit cap…
-#> $ created_date_time             <dttm> 2026-10-20 10:21:45, 2026-10-20 10:21:45, 2026-10-20 10:21:45, 2026-10-20 10:21…
+#> $ created_date_time             <dttm> 2026-12-20 21:16:53, 2026-12-20 21:16:53, 2026-12-20 21:16:53, 2026-12-20 21:16…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…

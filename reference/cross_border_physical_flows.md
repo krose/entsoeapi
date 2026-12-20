@@ -9,8 +9,8 @@ the cross borders.
 cross_border_physical_flows(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -69,24 +69,23 @@ Other transmission endpoints:
 df1 <- entsoeapi::cross_border_physical_flows(
   eic_in = "10Y1001A1001A83F",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A11&in_Domain=10Y1001A1001A83F&out_Domain=10YCZ-CEPS-----N&periodStart=201912312300&periodEnd=202001012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:29 GMT
+#> <- Date: Sun, 20 Dec 2026 21:14:56 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Physical Flows_201912312300-202001012300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -103,7 +102,7 @@ dplyr::glimpse(df1)
 #> $ type_def                      <chr> "Aggregated energy data report", "Aggregated energy data report", "Aggregated en…
 #> $ ts_business_type              <chr> "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A6…
 #> $ ts_business_type_def          <chr> "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Ener…
-#> $ created_date_time             <dttm> 2026-10-20 10:21:29, 2026-10-20 10:21:29, 2026-10-20 10:21:29, 2026-10-20 10:21…
+#> $ created_date_time             <dttm> 2026-12-20 21:14:56, 2026-12-20 21:14:56, 2026-12-20 21:14:56, 2026-12-20 21:14…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:…
@@ -116,24 +115,23 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::cross_border_physical_flows(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10Y1001A1001A83F",
-  period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A11&in_Domain=10YCZ-CEPS-----N&out_Domain=10Y1001A1001A83F&periodStart=201912312300&periodEnd=202001012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:33 GMT
+#> <- Date: Sun, 20 Dec 2026 21:15:20 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Physical Flows_201912312300-202001012300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -150,7 +148,7 @@ dplyr::glimpse(df2)
 #> $ type_def                      <chr> "Aggregated energy data report", "Aggregated energy data report", "Aggregated en…
 #> $ ts_business_type              <chr> "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A6…
 #> $ ts_business_type_def          <chr> "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Ener…
-#> $ created_date_time             <dttm> 2026-10-20 10:21:33, 2026-10-20 10:21:33, 2026-10-20 10:21:33, 2026-10-20 10:21…
+#> $ created_date_time             <dttm> 2026-12-20 21:15:20, 2026-12-20 21:15:20, 2026-12-20 21:15:20, 2026-12-20 21:15…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:…

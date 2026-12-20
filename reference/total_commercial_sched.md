@@ -10,8 +10,8 @@ nomination process.
 total_commercial_sched(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -69,24 +69,23 @@ Other transmission endpoints:
 df1 <- entsoeapi::total_commercial_sched(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10YSK-SEPS-----K",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A09&contract_MarketAgreement.Type=A05&in_Domain=10YCZ-CEPS-----N&out_Domain=10YSK-SEPS-----K&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:27:43 GMT
+#> <- Date: Sun, 20 Dec 2026 21:47:11 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Commercial schedules_201910312300-201911302300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -105,7 +104,7 @@ dplyr::glimpse(df1)
 #> $ market_agreement_type_def     <chr> "Total contract", "Total contract", "Total contract", "Total contract", "Total c…
 #> $ ts_business_type              <chr> "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A0…
 #> $ ts_business_type_def          <chr> "External trade without explicit capacity", "External trade without explicit cap…
-#> $ created_date_time             <dttm> 2026-10-20 10:27:43, 2026-10-20 10:27:43, 2026-10-20 10:27:43, 2026-10-20 10:27…
+#> $ created_date_time             <dttm> 2026-12-20 21:47:11, 2026-12-20 21:47:11, 2026-12-20 21:47:11, 2026-12-20 21:47…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…
@@ -118,49 +117,21 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::total_commercial_sched(
   eic_in = "10YDK-1--------W",
   eic_out = "10Y1001A1001A82H",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A09&contract_MarketAgreement.Type=A05&in_Domain=10YDK-1--------W&out_Domain=10Y1001A1001A82H&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
-#> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:27:49 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
+#> <- HTTP/1.1 527 status code 527
+#> <- Date: Sun, 20 Dec 2026 21:47:29 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 215
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Commercial schedules_201910312300-201911302300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
-#> ✔ response has arrived
-#> ✔ Additional type names have been added!
-#> ✔ Additional eic names have been added!
+#> Error in extract_response(content = en_cont_list, tidy_output = tidy_output): 527: Unexpected interruption of server connection.
 
 dplyr::glimpse(df2)
-#> Rows: 720
-#> Columns: 19
-#> $ ts_in_domain_mrid             <chr> "10YDK-1--------W", "10YDK-1--------W", "10YDK-1--------W", "10YDK-1--------W", …
-#> $ ts_in_domain_name             <chr> "Denmark DK1", "Denmark DK1", "Denmark DK1", "Denmark DK1", "Denmark DK1", "Denm…
-#> $ ts_out_domain_mrid            <chr> "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A82H", …
-#> $ ts_out_domain_name            <chr> "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Luxembur…
-#> $ type                          <chr> "A09", "A09", "A09", "A09", "A09", "A09", "A09", "A09", "A09", "A09", "A09", "A0…
-#> $ type_def                      <chr> "Finalised schedule", "Finalised schedule", "Finalised schedule", "Finalised sch…
-#> $ market_agreement_type         <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A0…
-#> $ market_agreement_type_def     <chr> "Total contract", "Total contract", "Total contract", "Total contract", "Total c…
-#> $ ts_business_type              <chr> "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A0…
-#> $ ts_business_type_def          <chr> "External trade without explicit capacity", "External trade without explicit cap…
-#> $ created_date_time             <dttm> 2026-10-20 10:27:49, 2026-10-20 10:27:49, 2026-10-20 10:27:49, 2026-10-20 10:27…
-#> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
-#> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
-#> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…
-#> $ ts_time_interval_end          <dttm> 2019-11-30 23:00:00, 2019-11-30 23:00:00, 2019-11-30 23:00:00, 2019-11-30 23:00…
-#> $ ts_mrid                       <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
-#> $ ts_point_dt_start             <dttm> 2019-10-31 23:00:00, 2019-11-01 00:00:00, 2019-11-01 01:00:00, 2019-11-01 02:00…
-#> $ ts_point_quantity             <dbl> 777, 1275, 1183, 1197, 1177, 1195, 1300, 1300, 1211, 1300, 1300, 1284, 1050, 104…
-#> $ ts_quantity_measure_unit_name <chr> "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MA…
+#> Error: object 'df2' not found
 ```

@@ -12,8 +12,8 @@ net_transfer_capacities(
   eic_in = NULL,
   eic_out = NULL,
   contract_type = "A02",
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -77,23 +77,22 @@ df <- entsoeapi::net_transfer_capacities(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10YSK-SEPS-----K",
   contract_type = "A02",
-  period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-02-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-02-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A61&contract_MarketAgreement.Type=A02&in_Domain=10YCZ-CEPS-----N&out_Domain=10YSK-SEPS-----K&periodStart=202312312300&periodEnd=202401312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:25:45 GMT
+#> <- Date: Sun, 20 Dec 2026 21:37:53 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 987
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="acknowledgement.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional definitions have been added!
@@ -101,7 +100,7 @@ df <- entsoeapi::net_transfer_capacities(
 dplyr::glimpse(df)
 #> Rows: 1
 #> Columns: 3
-#> $ created_date_time <dttm> 2026-10-20 10:25:45
+#> $ created_date_time <dttm> 2026-12-20 21:37:53
 #> $ reason_code       <chr> "999"
 #> $ reason_text       <chr> "No matching data found for Data item FORECASTED_TRANSFER_CAPACITIES_EXPLICIT [11.1] (10YCZ…
 ```

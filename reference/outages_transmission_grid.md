@@ -11,8 +11,8 @@ including information about new net transfer capacity.
 outages_transmission_grid(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 3L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 3L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -95,31 +95,30 @@ df <- entsoeapi::outages_transmission_grid(
   eic_out = "10Y1001A1001A82H",
   period_start = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 1),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
   period_end = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 2),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
   period_start_update = lubridate::ymd(
     x = Sys.Date() - lubridate::days(x = 7),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
-  period_end_update = lubridate::ymd(x = Sys.Date(), tz = "CET")
+  period_end_update = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A78&in_Domain=10YFR-RTE------C&out_domain=10Y1001A1001A82H&periodStartUpdate=202610122200&periodEndUpdate=202610192200&periodStart=202610202200&periodEnd=202610212200&securityToken=<...>
+#> → https://web-api.tp.entsoe.eu/api?documentType=A78&in_Domain=10YFR-RTE------C&out_domain=10Y1001A1001A82H&periodStartUpdate=202612122300&periodEndUpdate=202612192300&periodStart=202612202300&periodEnd=202612212300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:26:40 GMT
+#> <- Date: Sun, 20 Dec 2026 21:42:20 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 993
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="acknowledgement.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional definitions have been added!
@@ -127,7 +126,7 @@ df <- entsoeapi::outages_transmission_grid(
 dplyr::glimpse(df)
 #> Rows: 1
 #> Columns: 3
-#> $ created_date_time <dttm> 2026-10-20 10:26:40
+#> $ created_date_time <dttm> 2026-12-20 21:42:20
 #> $ reason_code       <chr> "999"
 #> $ reason_text       <chr> "No matching data found for Data item UNAVAILABILITY_IN_TRANSMISSION_GRID [10.1.A, 10.1.B] …
 ```

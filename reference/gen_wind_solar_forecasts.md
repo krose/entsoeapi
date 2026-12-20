@@ -8,8 +8,8 @@ area and each market time unit of the following/current day.
 ``` r
 gen_wind_solar_forecasts(
   eic = NULL,
-  period_start = ymd(Sys.Date(), tz = "CET") - days(x = 1L),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date(), tz = "Europe/Brussels") - days(x = 1L),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A18",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -65,8 +65,8 @@ Other generation endpoints:
 ``` r
 df <- entsoeapi::gen_wind_solar_forecasts(
   eic          = "10YFR-RTE------C",
-  period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
   process_type = "A01",
   tidy_output  = TRUE
 )
@@ -74,16 +74,15 @@ df <- entsoeapi::gen_wind_solar_forecasts(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A69&processType=A01&in_Domain=10YFR-RTE------C&periodStart=202001312300&periodEnd=202002292300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:24:03 GMT
+#> <- Date: Sun, 20 Dec 2026 21:29:17 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Generation Forecasts Wind Solar_202001312300-202002292300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -105,8 +104,8 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Solar generation", "Solar generation", "Solar generation", "Solar generation"…
 #> $ ts_mkt_psr_type                 <chr> "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "…
 #> $ ts_mkt_psr_type_def             <chr> "Solar unspecified", "Solar unspecified", "Solar unspecified", "Solar unspecif…
-#> $ created_date_time               <dttm> 2026-10-20 10:24:03, 2026-10-20 10:24:03, 2026-10-20 10:24:03, 2026-10-20 10:…
-#> $ revision_number                 <dbl> 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, …
+#> $ created_date_time               <dttm> 2026-12-20 21:29:17, 2026-12-20 21:29:17, 2026-12-20 21:29:17, 2026-12-20 21:…
+#> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:…
 #> $ ts_resolution                   <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M…

@@ -76,7 +76,7 @@ With `tidy_output = TRUE`, each row represents a single data point:
 
 # Define parameters
 es_zone <- "10YES-REE------0"
-from_ts <- ymd(x = "2024-01-01", tz = "CET")
+from_ts <- ymd(x = "2024-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + days(1L)
 
 cli_h1("tidy_output = TRUE (Default)")
@@ -95,16 +95,15 @@ da_prices_tidy <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202312312300&periodEnd=202401012300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:29:26 GMT
+#> <- Date: Sun, 20 Dec 2026 21:49:31 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Energy_Prices_202312312300-202401012300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <-
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -121,7 +120,9 @@ cli_text("Columns: {ncol(da_prices_tidy)}")
 # Examine structure
 da_prices_tidy |>
   mutate(
-    ts_point_dt_start = with_tz(time = ts_point_dt_start, tzone = "CET")
+    ts_point_dt_start = with_tz(
+      time = ts_point_dt_start, tzone = "Europe/Brussels"
+    )
   ) |>
   select(
     ts_point_dt_start,
@@ -189,16 +190,15 @@ da_prices_nested <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202312312300&periodEnd=202401012300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:29:29 GMT
+#> <- Date: Sun, 20 Dec 2026 21:49:59 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Energy_Prices_202312312300-202401012300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <-
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -214,7 +214,7 @@ da_prices_nested |>
   mutate(
     ts_time_interval_start = with_tz(
       time = ts_time_interval_start,
-      tzone = "CET"
+      tzone = "Europe/Brussels"
     )
   ) |>
   select(
@@ -447,7 +447,7 @@ cli_h1("Aggregating to Daily Values")
 #> ── Aggregating to Daily Values ─────────────────────────────────────────────────────────────────────────────────────────
 
 da_prices_tidy |>
-  mutate(date = as.Date(x = ts_point_dt_start, tz = "CET")) |>
+  mutate(date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")) |>
   summarize(
     min_price = min(ts_point_price_amount),
     max_price = max(ts_point_price_amount),
@@ -526,7 +526,7 @@ cli_h1("Timezone Conversions")
 da_prices_tidy |>
   mutate(
     utc = ts_point_dt_start,
-    cet = with_tz(time = ts_point_dt_start, tzone = "CET"),
+    cet = with_tz(time = ts_point_dt_start, tzone = "Europe/Brussels"),
     est = with_tz(time = ts_point_dt_start, tzone = "America/New_York")
   ) |>
   select(utc, cet, est, ts_point_price_amount) |>

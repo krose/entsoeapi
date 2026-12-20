@@ -7,8 +7,8 @@ Flow based capacity allocated, for all time horizons.
 ``` r
 flow_based_allocations(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A43",
   archive = FALSE,
   tidy_output = FALSE,
@@ -78,8 +78,8 @@ Other market endpoints:
 ``` r
 df <- entsoeapi::flow_based_allocations(
   eic = "10YDOM-REGION-1V",
-  period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
   process_type = "A32",
   archive = TRUE,
   tidy_output = TRUE
@@ -88,18 +88,17 @@ df <- entsoeapi::flow_based_allocations(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=B09&processType=A32&StorageType=archive&in_Domain=10YDOM-REGION-1V&out_Domain=10YDOM-REGION-1V&periodStart=201812302300&periodEnd=201812312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:23:10 GMT
+#> <- Date: Sun, 20 Dec 2026 21:23:27 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: attachment; filename="DayAhead_CWE_20181230T2300Z_20181231T2300Z.zip"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881344989ba/DayAhead_CWE_20181230T2300Z_20181231T2300Z.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd8edc8f/DayAhead_CWE_20181230T2300Z_20181231T2300Z.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 

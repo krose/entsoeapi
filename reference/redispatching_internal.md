@@ -9,8 +9,8 @@ applies!!
 ``` r
 redispatching_internal(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -64,24 +64,23 @@ Other transmission endpoints:
 # Netherlands' internal redispatching.
 df <- entsoeapi::redispatching_internal(
   eic = "10YNL----------L",
-  period_start = lubridate::ymd(x = "2023-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A63&businessType=A85&in_Domain=10YNL----------L&out_Domain=10YNL----------L&periodStart=202310312300&periodEnd=202311302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:27:09 GMT
+#> <- Date: Sun, 20 Dec 2026 21:45:03 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Redispatching_Internal_202310312300-202311052300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -108,7 +107,7 @@ dplyr::glimpse(df)
 #> $ ts_mkt_psr_type               <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A0…
 #> $ ts_mkt_psr_type_def           <chr> "Load", "Load", "Load", "Load", "Load", "Load", "Load", "Load", "Load", "Load", …
 #> $ ts_psr_type                   <chr> "B21", "B21", "B21", "B21", "B21", "B21", "B21", "B21", "B21", "B21", "B21", "B2…
-#> $ created_date_time             <dttm> 2026-10-20 10:27:09, 2026-10-20 10:27:09, 2026-10-20 10:27:09, 2026-10-20 10:27…
+#> $ created_date_time             <dttm> 2026-12-20 21:45:03, 2026-12-20 21:45:03, 2026-12-20 21:45:03, 2026-12-20 21:45…
 #> $ ts_reason_code                <chr> "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B2…
 #> $ ts_reason_text                <chr> "Load flow overload", "Load flow overload", "Load flow overload", "Load flow ove…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…

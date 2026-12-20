@@ -10,8 +10,8 @@ balancing_border_cap_limit(
   eic_in = NULL,
   eic_out = NULL,
   process_type = "A51",
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -88,24 +88,23 @@ df <- entsoeapi::balancing_border_cap_limit(
   eic_in = "10YDE-RWENET---I",
   eic_out = "10YBE----------2",
   process_type = "A51",
-  period_start = lubridate::ymd(x = "2022-06-22", tz = "CET"),
-  period_end = lubridate::ymd(x = "2022-06-23", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-06-22", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2022-06-23", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A31&BusinessType=A26&processType=A51&In_Domain=10YDE-RWENET---I&Out_Domain=10YBE----------2&periodStart=202206212200&periodEnd=202206222200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:20:34 GMT
+#> <- Date: Sun, 20 Dec 2026 21:11:36 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Balancing Border Capacity Limitations_202206212200-202206222200.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -129,7 +128,7 @@ dplyr::glimpse(df)
 #> $ process_type_def       <chr> "Automatic frequency restoration reserve", "Automatic frequency restoration reserve", "…
 #> $ ts_business_type       <chr> "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A2…
 #> $ ts_business_type_def   <chr> "Available transfer capacity (ATC)", "Available transfer capacity (ATC)", "Available tr…
-#> $ created_date_time      <dttm> 2026-10-20 10:20:34, 2026-10-20 10:20:34, 2026-10-20 10:20:34, 2026-10-20 10:20:34, 20…
+#> $ created_date_time      <dttm> 2026-12-20 21:11:36, 2026-12-20 21:11:36, 2026-12-20 21:11:36, 2026-12-20 21:11:36, 20…
 #> $ ts_reason_code         <chr> "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B47", "B4…
 #> $ ts_reason_text         <chr> "Operational security constraints", "Operational security constraints", "Operational se…
 #> $ revision_number        <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …

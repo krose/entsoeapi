@@ -72,8 +72,8 @@ weighted-modulo-37 algorithm. Invalid codes will produce an error:
 try(
   expr = energy_prices(
     eic = "ABCDEF1234567890",
-    period_start = ymd("2026-01-01", tz = "CET"),
-    period_end = ymd("2026-01-02", tz = "CET"),
+    period_start = ymd("2026-01-01", tz = "Europe/Brussels"),
+    period_end = ymd("2026-01-02", tz = "Europe/Brussels"),
     contract_type = "A07",
     tidy_output = TRUE
   )
@@ -104,7 +104,7 @@ cli_h1("Bidding Zones")
 #> 
 #> ── Bidding Zones ───────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total zones: {nrow(zones)}")
-#> Total zones: 1829
+#> Total zones: 1845
 
 # Find specific countries
 zones |>
@@ -151,7 +151,7 @@ cli_h1("Market Participants")
 #> 
 #> ── Market Participants ─────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total parties: {nrow(parties)}")
-#> Total parties: 15446
+#> Total parties: 15660
 
 # Find German TSOs
 parties |>
@@ -206,7 +206,6 @@ parties |>
 #> |59X0000000000187 |KVK SWISS AG                               |X    |
 #> |54X-SW-101B-P01Y |Swiss Balancing Pool sh.pk                 |X    |
 #> |12X-00000020B2-0 |Onyx Commodities Switzerland AG            |X    |
-#> |12X-00000020BV-O |Swiss Statistical Design&Innovation Sàrl   |X    |
 #> |23X--260107--S-L |Swiss Solar Park L.L.C                     |X    |
 ```
 
@@ -225,7 +224,7 @@ cli_h1("Accounting Points")
 #> 
 #> ── Accounting Points ───────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total accounting points: {nrow(acc_points)}")
-#> Total accounting points: 2544
+#> Total accounting points: 2551
 
 # Sample entries
 acc_points |>
@@ -261,7 +260,7 @@ cli_h1("Tie Lines (Interconnectors)")
 #> 
 #> ── Tie Lines (Interconnectors) ─────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total interconnectors: {nrow(tie_lines)}")
-#> Total interconnectors: 13256
+#> Total interconnectors: 13378
 
 # Find German interconnectors
 tie_lines |>
@@ -296,7 +295,7 @@ cli_h1("Locations")
 #> 
 #> ── Locations ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total locations: {nrow(locations)}")
-#> Total locations: 1120
+#> Total locations: 1134
 
 locations |>
   filter(
@@ -329,7 +328,7 @@ cli_h1("Power Resources")
 #> 
 #> ── Power Resources ─────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total resources: {nrow(resources)}")
-#> Total resources: 37030
+#> Total resources: 38638
 
 # Find German power plants
 resources |>
@@ -378,7 +377,7 @@ cli_h1("Substations")
 #> 
 #> ── Substations ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total substations: {nrow(substations)}")
-#> Total substations: 2927
+#> Total substations: 2937
 
 # Sample entries
 substations |>
@@ -435,7 +434,7 @@ cli_h1("All Approved EICs")
 #> 
 #> ── All Approved EICs ───────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total EICs: {nrow(all_eic)}")
-#> Total EICs: 74152
+#> Total EICs: 76143
 
 # Count by type
 all_eic |>
@@ -445,13 +444,13 @@ all_eic |>
   cat(sep = "\n")
 #> |type |     n|   pct|
 #> |:----|-----:|-----:|
-#> |W    | 37030| 49.94|
-#> |X    | 15446| 20.83|
-#> |T    | 13256| 17.88|
-#> |A    |  2927|  3.95|
-#> |Z    |  2544|  3.43|
-#> |Y    |  1829|  2.47|
-#> |V    |  1120|  1.51|
+#> |W    | 38638| 50.74|
+#> |X    | 15660| 20.57|
+#> |T    | 13378| 17.57|
+#> |A    |  2937|  3.86|
+#> |Z    |  2551|  3.35|
+#> |Y    |  1845|  2.42|
+#> |V    |  1134|  1.49|
 ```
 
 ## all_approved_eic() vs all_allocated_eic()
@@ -501,7 +500,7 @@ approved_eic <- all_approved_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ pulling A_eicCodes.csv file from cache
 glimpse(approved_eic)
-#> Rows: 74,152
+#> Rows: 76,143
 #> Columns: 11
 #> $ eic_code                            <chr> "26X00000001515-Y", "26X00000105734-O", "26X00000105740-W", "10X1001A1001A…
 #> $ eic_display_name                    <chr> "LA_220", "IT-GEO____SPA", "IT-BETA_ENERGYS", "ELIA", "ENERGINET-DK", "FIN…
@@ -539,29 +538,28 @@ allocated_eic <- all_allocated_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ downloading all_allocated_eic table ...
 #> <- HTTP/1.1 200 OK
-#> <- Content-Length: 70354084
+#> <- Content-Length: 50444743
 #> <- Content-Type: application/octet-stream
-#> <- Content-MD5: 0en5Q17M/jEIvWMyOQSzUA==
-#> <- Last-Modified: Tue, 20 Oct 2026 01:15:14 GMT
-#> <- ETag: 0x8DF2E47987C866C
+#> <- Content-MD5: xhz/pQ0xWlbS7Zw0CNgCeA==
+#> <- Last-Modified: Sun, 20 Dec 2026 01:15:23 GMT
+#> <- ETag: 0x8DF5E36B945DB6D
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 05592597-b01e-008c-617d-6003e4000000
+#> <- x-ms-request-id: 72631a47-c01e-00f4-21cc-90a01c000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Tue, 20 Oct 2026 10:29:48 GMT
+#> <- Date: Sun, 20 Dec 2026 21:50:45 GMT
 #> <-
 #> ✔ response has arrived
-#> converting ■■■■■■■                           20% | ETA:  4s
-#> converting ■■■■■■■                           20% | ETA:  4s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■          76% | ETA:  1s
+#> converting ■■■■■■                            18% | ETA:  5s
+#> converting ■■■■■■■■■■■■■■■■■■■■              62% | ETA:  2s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 glimpse(allocated_eic)
-#> Rows: 77,538
-#> Columns: 17
+#> Rows: 79,541
+#> Columns: 16
 #> $ revision_number                              <chr> "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", …
-#> $ created_date_time                            <chr> "2026-10-20T01:15:13Z", "2026-10-20T01:15:13Z", "2026-10-20T01:15…
+#> $ created_date_time                            <chr> "2026-12-20T01:15:14Z", "2026-12-20T01:15:14Z", "2026-12-20T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
 #> $ doc_status                                   <chr> "Control block area schedule", "Control block area schedule", "Co…
@@ -569,13 +567,12 @@ glimpse(allocated_eic)
 #> $ long_name                                    <chr> "Tie Line Koman-KosovoB", "Urosevac_Skopje", "Prizren_Fierza", "P…
 #> $ display_name                                 <chr> "L_KOM-KOSB", "L_UROSEV_SKOPJE", "L_PRIZRE_FIERZA", "L_PEC_RIBARE…
 #> $ last_request_date                            <chr> "2018-10-31", "2014-12-29", "2014-12-29", "2014-12-29", "2014-12-…
+#> $ responsible_market_participant_mrid          <chr> "10XAL-KESH-----J", NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+#> $ description                                  <chr> "Tieline", "Tieline", "Tieline", "Tieline", "Tieline", "Tieline",…
+#> $ function_names                               <chr> "Tieline", "Tieline", "Tieline", "Tieline", "Tieline", "Tieline",…
 #> $ deactivation_requested_date_and_or_time_date <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
-#> $ eic_code_market_participant_street_address   <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
 #> $ market_participant_vat_code_name             <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
 #> $ market_participant_acer_code_name            <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
-#> $ description                                  <chr> "Tieline", "Tieline", "Tieline", "Tieline", "Tieline", "Tieline",…
-#> $ responsible_market_participant_mrid          <chr> "10XAL-KESH-----J", NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
-#> $ function_names                               <chr> "Tieline", "Tieline", "Tieline", "Tieline", "Tieline", "Tieline",…
 #> $ parent_market_document_mrid                  <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
 ```
 
@@ -596,7 +593,7 @@ allocated_eic |>
 #> |                                             |                            |
 #> |:--------------------------------------------|:---------------------------|
 #> |revision_number                              |1                           |
-#> |created_date_time                            |2026-10-20T01:15:13Z        |
+#> |created_date_time                            |2026-12-20T01:15:14Z        |
 #> |eic_code                                     |50WG00000001997X            |
 #> |doc_status_value                             |A05                         |
 #> |doc_status                                   |Control block area schedule |
@@ -604,13 +601,12 @@ allocated_eic |>
 #> |long_name                                    |USTA    G2      HYDRO       |
 #> |display_name                                 |NO-USTAG2                   |
 #> |last_request_date                            |2025-02-21                  |
+#> |responsible_market_participant_mrid          |10X1001A1001A38Y            |
+#> |description                                  |NA                          |
+#> |function_names                               |Generation Unit             |
 #> |deactivation_requested_date_and_or_time_date |NA                          |
-#> |eic_code_market_participant_street_address   |NA                          |
 #> |market_participant_vat_code_name             |NA                          |
 #> |market_participant_acer_code_name            |NA                          |
-#> |description                                  |NA                          |
-#> |responsible_market_participant_mrid          |10X1001A1001A38Y            |
-#> |function_names                               |Generation Unit             |
 #> |parent_market_document_mrid                  |50WP000000016883            |
 
 cli_h1("all_approved_eic()")
@@ -795,7 +791,7 @@ cli_h1("Using EICs in Queries")
 #> 
 #> ── Using EICs in Queries ───────────────────────────────────────────────────────────────────────────────────────────────
 # Query intraday prices for Spain
-from_ts <- ymd("2026-01-01", tz = "CET")
+from_ts <- ymd("2026-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + days(3L)
 
 es_prices <- energy_prices(
@@ -809,16 +805,15 @@ es_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202512312300&periodEnd=202601032300&contract_MarketAgreement.type=A07&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:30:14 GMT
+#> <- Date: Sun, 20 Dec 2026 21:51:28 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Energy_Prices_202512312300-202601032300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <-
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!

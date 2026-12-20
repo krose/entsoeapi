@@ -11,8 +11,8 @@ part of day to year, depending on the selected contract type. A
 allocated_transfer_capacities_3rd_countries(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   auction_category = "A04",
   position = 1L,
@@ -95,8 +95,8 @@ Other market endpoints:
 df <- entsoeapi::allocated_transfer_capacities_3rd_countries(
   eic_in = "10YSK-SEPS-----K",
   eic_out = "10YUA-WEPS-----0",
-  period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
   contract_type = "A01",
   auction_category = "A04",
   position = 1L,
@@ -106,15 +106,14 @@ df <- entsoeapi::allocated_transfer_capacities_3rd_countries(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A94&auction.Type=A02&contract_MarketAgreement.Type=A01&in_Domain=10YSK-SEPS-----K&out_Domain=10YUA-WEPS-----0&auction.Category=A04&classificationSequence_AttributeInstanceComponent.Position=1&periodStart=201512312300&periodEnd=201601012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:19:55 GMT
+#> <- Date: Sun, 20 Dec 2026 21:09:33 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1852
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Transfer_capacities_allocated_with_third_countries_201512312300-201601012300.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -139,7 +138,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_category_def             <chr> "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hou…
 #> $ ts_business_type                    <chr> "A34", "A34", "A34", "A34", "A34", "A34", "A34", "A34", "A34", "A34", "A34…
 #> $ ts_business_type_def                <chr> "Capacity rights", "Capacity rights", "Capacity rights", "Capacity rights"…
-#> $ created_date_time                   <dttm> 2026-10-20 10:19:55, 2026-10-20 10:19:55, 2026-10-20 10:19:55, 2026-10-20…
+#> $ created_date_time                   <dttm> 2026-12-20 21:09:32, 2026-12-20 21:09:32, 2026-12-20 21:09:32, 2026-12-20…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                       <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "P…
 #> $ ts_time_interval_start              <dttm> 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-31 …

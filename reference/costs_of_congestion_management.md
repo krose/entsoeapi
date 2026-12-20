@@ -9,8 +9,8 @@ transmission grid.
 ``` r
 costs_of_congestion_management(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 31L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 31L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   event_nature = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -70,24 +70,23 @@ Other transmission endpoints:
 # Belgium's Costs of Congestion Management
 df <- entsoeapi::costs_of_congestion_management(
   eic = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2016-12-31", tz = "CET"),
+  period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2016-12-31", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A92&in_Domain=10YBE----------2&out_Domain=10YBE----------2&periodStart=201512312300&periodEnd=201612302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:25 GMT
+#> <- Date: Sun, 20 Dec 2026 21:14:11 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Cost of Congestion Management_201512312300-201612302300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -104,9 +103,9 @@ dplyr::glimpse(df)
 #> $ type_def                              <chr> "Congestion costs", "Congestion costs", "Congestion costs", "Congestion …
 #> $ process_type                          <chr> "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A…
 #> $ process_type_def                      <chr> "Realised", "Realised", "Realised", "Realised", "Realised", "Realised", …
-#> $ ts_business_type                      <chr> "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B…
-#> $ ts_business_type_def                  <chr> "Counter trade", "Counter trade", "Counter trade", "Counter trade", "Cou…
-#> $ created_date_time                     <dttm> 2026-10-20 10:21:25, 2026-10-20 10:21:25, 2026-10-20 10:21:25, 2026-10-…
+#> $ ts_business_type                      <chr> "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B…
+#> $ ts_business_type_def                  <chr> "Congestion costs", "Congestion costs", "Congestion costs", "Congestion …
+#> $ created_date_time                     <dttm> 2026-12-20 21:14:11, 2026-12-20 21:14:11, 2026-12-20 21:14:11, 2026-12-…
 #> $ revision_number                       <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                         <chr> "P1M", "P1M", "P1M", "P1M", "P1M", "P1M", "P1M", "P1M", "P1M", "P1M", "P…
 #> $ ts_time_interval_start                <dttm> 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-…

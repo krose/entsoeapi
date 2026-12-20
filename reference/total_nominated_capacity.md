@@ -10,8 +10,8 @@ between the TSOs and confirmed to the market.
 total_nominated_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -74,24 +74,23 @@ Other market endpoints:
 df <- entsoeapi::total_nominated_capacity(
   eic_in = "10YDE-VE-------2",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=B08&in_Domain=10YDE-VE-------2&out_Domain=10YCZ-CEPS-----N&periodStart=201901312300&periodEnd=201902282300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:27:57 GMT
+#> <- Date: Sun, 20 Dec 2026 21:47:55 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Total Capacity Nominated_201901312300-201902282300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -110,7 +109,7 @@ dplyr::glimpse(df)
 #> $ market_agreement_type_def     <chr> "Daily contract", "Daily contract", "Daily contract", "Daily contract", "Daily c…
 #> $ ts_business_type              <chr> "B08", "B08", "B08", "B08", "B08", "B08", "B08", "B08", "B08", "B08", "B08", "B0…
 #> $ ts_business_type_def          <chr> "Total nominated capacity", "Total nominated capacity", "Total nominated capacit…
-#> $ created_date_time             <dttm> 2026-10-20 10:27:57, 2026-10-20 10:27:57, 2026-10-20 10:27:57, 2026-10-20 10:27…
+#> $ created_date_time             <dttm> 2026-12-20 21:47:55, 2026-12-20 21:47:55, 2026-12-20 21:47:55, 2026-12-20 21:47…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-01-31 23:00:00, 2019-01-31 23:00:00, 2019-01-31 23:00:00, 2019-01-31 23:00…

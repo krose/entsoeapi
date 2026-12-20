@@ -8,8 +8,8 @@ forecasted transfer capacities (MW) per direction between areas
 forecasted_transfer_capacities(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   market_agreement_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -73,8 +73,8 @@ Other transmission endpoints:
 df1 <- entsoeapi::forecasted_transfer_capacities(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10YSK-SEPS-----K",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   market_agreement_type = "A01",
   tidy_output = TRUE
 )
@@ -82,15 +82,14 @@ df1 <- entsoeapi::forecasted_transfer_capacities(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A61&contract_MarketAgreement.Type=A01&in_Domain=10YCZ-CEPS-----N&out_Domain=10YSK-SEPS-----K&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:23:12 GMT
+#> <- Date: Sun, 20 Dec 2026 21:23:54 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1580
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Forecasted Transfer Capacities_201910312300-201911302300.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -107,7 +106,7 @@ dplyr::glimpse(df1)
 #> $ type_def                      <chr> "Estimated Net Transfer Capacity", "Estimated Net Transfer Capacity", "Estimated…
 #> $ ts_business_type              <chr> "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A2…
 #> $ ts_business_type_def          <chr> "Net transfer capacity (NTC)", "Net transfer capacity (NTC)", "Net transfer capa…
-#> $ created_date_time             <dttm> 2026-10-20 10:23:12, 2026-10-20 10:23:12, 2026-10-20 10:23:12, 2026-10-20 10:23…
+#> $ created_date_time             <dttm> 2026-12-20 21:23:54, 2026-12-20 21:23:54, 2026-12-20 21:23:54, 2026-12-20 21:23…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…
@@ -120,8 +119,8 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::forecasted_transfer_capacities(
   eic_in = "10YDK-1--------W",
   eic_out = "10Y1001A1001A82H",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   market_agreement_type = "A02",
   tidy_output = TRUE
 )
@@ -129,15 +128,14 @@ df2 <- entsoeapi::forecasted_transfer_capacities(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A61&contract_MarketAgreement.Type=A02&in_Domain=10YDK-1--------W&out_Domain=10Y1001A1001A82H&periodStart=201910312300&periodEnd=201911302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:23:13 GMT
+#> <- Date: Sun, 20 Dec 2026 21:24:21 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1718
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Forecasted Transfer Capacities_201910312300-201911302300.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -154,7 +152,7 @@ dplyr::glimpse(df2)
 #> $ type_def                      <chr> "Estimated Net Transfer Capacity", "Estimated Net Transfer Capacity", "Estimated…
 #> $ ts_business_type              <chr> "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A27", "A2…
 #> $ ts_business_type_def          <chr> "Net transfer capacity (NTC)", "Net transfer capacity (NTC)", "Net transfer capa…
-#> $ created_date_time             <dttm> 2026-10-20 10:23:13, 2026-10-20 10:23:13, 2026-10-20 10:23:13, 2026-10-20 10:23…
+#> $ created_date_time             <dttm> 2026-12-20 21:24:21, 2026-12-20 21:24:21, 2026-12-20 21:24:21, 2026-12-20 21:24…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1D", "P1…
 #> $ ts_time_interval_start        <dttm> 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00:00, 2019-10-31 23:00…

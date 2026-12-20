@@ -9,8 +9,8 @@ time unit. The list of specific consumption units are not provided.
 ``` r
 outages_cons_units(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -90,23 +90,22 @@ Other outage endpoints:
 ``` r
 df <- entsoeapi::outages_cons_units(
   eic = "10YFI-1--------U",
-  period_start = lubridate::ymd(x = "2024-04-10", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-04-11", tz = "CET")
+  period_start = lubridate::ymd(x = "2024-04-10", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-04-11", tz = "Europe/Brussels")
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A76&biddingZone_Domain=10YFI-1--------U&periodStart=202404092200&periodEnd=202404102200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:26:17 GMT
+#> <- Date: Sun, 20 Dec 2026 21:39:59 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Unavailability_of_consumption_units_aggregated_202404100400-202404100900.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -124,7 +123,7 @@ dplyr::glimpse(df)
 #> $ process_type_def                   <chr> "Outage information"
 #> $ ts_business_type                   <chr> "A53"
 #> $ ts_business_type_def               <chr> "Planned maintenance"
-#> $ created_date_time                  <dttm> 2026-10-20 10:26:17
+#> $ created_date_time                  <dttm> 2026-12-20 21:39:59
 #> $ reason_code                        <chr> "A95"
 #> $ reason_text                        <chr> "  - Complementary information"
 #> $ revision_number                    <dbl> 1

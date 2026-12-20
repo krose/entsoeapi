@@ -10,8 +10,8 @@ hvdc_link_constrains(
   eic_out = NULL,
   eic_ic = NULL,
   process_type = "A63",
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -92,8 +92,8 @@ df <- entsoeapi::hvdc_link_constrains(
   eic_in = "10YAT-APG------L",
   eic_out = "10YDE-RWENET---I",
   process_type = "A63",
-  period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2022-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2022-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

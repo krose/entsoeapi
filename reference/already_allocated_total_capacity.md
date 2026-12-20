@@ -9,8 +9,8 @@ after each allocation process per market time unit.
 already_allocated_total_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   auction_category = "A04",
   contract_type = "A01",
   tidy_output = FALSE,
@@ -87,23 +87,22 @@ Other market endpoints:
 df <- entsoeapi::already_allocated_total_capacity(
   eic_in = "10YDE-VE-------2",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2025-02-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2025-02-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2025-02-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2025-02-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=A29&contract_MarketAgreement.Type=A01&auction.Category=A04&in_Domain=10YDE-VE-------2&out_Domain=10YCZ-CEPS-----N&periodStart=202501312300&periodEnd=202502012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:20:07 GMT
+#> <- Date: Sun, 20 Dec 2026 21:10:00 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1581
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="TOTAL_CAPACITY_ALLOCATED_202501312300-202502012300.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -127,7 +126,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_category_def       <chr> "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", …
 #> $ ts_business_type              <chr> "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A2…
 #> $ ts_business_type_def          <chr> "Already allocated capacity (AAC)", "Already allocated capacity (AAC)", "Already…
-#> $ created_date_time             <dttm> 2026-10-20 10:20:07, 2026-10-20 10:20:07, 2026-10-20 10:20:07, 2026-10-20 10:20…
+#> $ created_date_time             <dttm> 2026-12-20 21:10:00, 2026-12-20 21:10:00, 2026-12-20 21:10:00, 2026-12-20 21:10…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2025-01-31 23:00:00, 2025-01-31 23:00:00, 2025-01-31 23:00:00, 2025-01-31 23:00:…

@@ -8,8 +8,8 @@ Continuous offered transfer capacity values.
 continuous_offered_transfer_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -72,24 +72,35 @@ Other market endpoints:
 df <- entsoeapi::continuous_offered_transfer_capacity(
   eic_in = "10YNL----------L",
   eic_out = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A31&auction.Type=A08&contract_MarketAgreement.Type=A07&in_Domain=10YNL----------L&out_Domain=10YBE----------2&periodStart=202405152200&periodEnd=202405162200&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Sun, 20 Dec 2026 21:12:39 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 14s for retry backoff ■■■                             
+#> Waiting 14s for retry backoff ■■■■                            
+#> Waiting 14s for retry backoff ■■■■■■■■■■■                     
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■              
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:21:12 GMT
+#> <- Date: Sun, 20 Dec 2026 21:13:17 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Offered Transfer Capacities Continuous_202405152200-202405162200.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -110,7 +121,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_type_def           <chr> "Continuous", "Continuous", "Continuous", "Continuous", "Continuous", "Continuou…
 #> $ ts_business_type              <chr> "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A3…
 #> $ ts_business_type_def          <chr> "Offered Capacity", "Offered Capacity", "Offered Capacity", "Offered Capacity", …
-#> $ created_date_time             <dttm> 2026-10-20 10:21:12, 2026-10-20 10:21:12, 2026-10-20 10:21:12, 2026-10-20 10:21…
+#> $ created_date_time             <dttm> 2026-12-20 21:13:17, 2026-12-20 21:13:17, 2026-12-20 21:13:17, 2026-12-20 21:13…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                 <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M",…
 #> $ ts_time_interval_start        <dttm> 2024-05-15 22:00:00, 2024-05-15 22:00:00, 2024-05-15 22:00:00, 2024-05-15 22:00…

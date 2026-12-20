@@ -11,8 +11,8 @@ platform fails or does not find solution.
 ``` r
 outages_fallbacks(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A63",
   event_nature = "A53",
   tidy_output = TRUE,
@@ -75,31 +75,30 @@ Other outage endpoints:
 ``` r
 df <- entsoeapi::outages_fallbacks(
   eic = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2023-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-01-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
   process_type = "A51",
   event_nature = "C47")
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A53&biddingZone_Domain=10YBE----------2&processType=A51&businessType=C47&periodStart=202212312300&periodEnd=202312312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:26:27 GMT
+#> <- Date: Sun, 20 Dec 2026 21:40:30 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: attachment; filename="Fall-backs_202305222200-202309080130.zip"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/001-FALL_BACKS_202305222200-202305232200.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/002-FALL_BACKS_202306262200-202306270900.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/003-FALL_BACKS_202307202200-202307211245.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/004-FALL_BACKS_202308232200-202308232230.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/005-FALL_BACKS_202308272200-202308280445.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_1881370eabf0/006-FALL_BACKS_202309072200-202309080130.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/001-FALL_BACKS_202305222200-202305232200.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/002-FALL_BACKS_202306262200-202306270900.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/003-FALL_BACKS_202307202200-202307211245.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/004-FALL_BACKS_202308232200-202308232230.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/005-FALL_BACKS_202308272200-202308280445.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd49e82c54/006-FALL_BACKS_202309072200-202309080130.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

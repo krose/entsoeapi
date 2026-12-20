@@ -9,8 +9,8 @@ the change in the availability is provided.
 ``` r
 outages_offshore_grid(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -73,30 +73,73 @@ df <- entsoeapi::outages_offshore_grid(
   eic = "10Y1001A1001A82H",
   period_start = lubridate::ymd(
     x = Sys.Date() - lubridate::days(x = 30L),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
-  period_end = lubridate::ymd(x = Sys.Date(), tz = "CET")
+  period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A79&biddingZone_Domain=10Y1001A1001A82H&periodStart=202609192200&periodEnd=202610192200&securityToken=<...>
+#> → https://web-api.tp.entsoe.eu/api?documentType=A79&biddingZone_Domain=10Y1001A1001A82H&periodStart=202611192300&periodEnd=202612192300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:26:31 GMT
+#> <- Date: Sun, 20 Dec 2026 21:41:24 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: attachment; filename="Unavailability_of_offshore_grid_202610141629-202610141820.zip"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Content-Disposition: attachment; filename="Unavailability_of_offshore_grid_202611240654-202612151419.zip"
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpAUwD2J/unzipped_18816847061f/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202610141629-202610141820.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_18816847061f/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202610141629-202610141820.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_18816847061f/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202610141629-202610141820.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_18816847061f/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202610141630-202610141820.xml has been read in
-#> ✔ /tmp/RtmpAUwD2J/unzipped_18816847061f/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202610141630-202610141820.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202611240654-202611242341.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/006-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/007-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/008-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041058-202612051729.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/009-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041140-202612051737.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/010-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041144-202612051737.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/011-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041224-202612051737.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/012-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041225-202612051737.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/013-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/014-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/015-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/Rtmpu4VqDu/unzipped_18dd1fbef6ff/016-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -114,13 +157,13 @@ df <- entsoeapi::outages_offshore_grid(
 #> ✔ Additional definitions have been added!
 
 dplyr::glimpse(df)
-#> Rows: 553
+#> Rows: 15,699
 #> Columns: 27
 #> $ ts_bidding_zone_domain_mrid        <chr> "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A8…
 #> $ ts_bidding_zone_domain_name        <chr> "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Lux…
-#> $ ts_asset_location_name             <chr> "DOERPEN W-DOLWIN ALPHA", "DOERPEN W-DOLWIN ALPHA", "DOERPEN W-DOLWIN ALPHA…
-#> $ ts_asset_mrid                      <chr> "11TD2L0000003071", "11TD2L0000003071", "11TD2L0000003071", "11TD2L00000030…
-#> $ ts_asset_name                      <chr> "TTG/600/DOERPEN W-DOLWIN ALPHA/DC602", "TTG/600/DOERPEN W-DOLWIN ALPHA/DC6…
+#> $ ts_asset_location_name             <chr> "BORWIN EPSILON-GARREL KONVERTER 1", "BORWIN EPSILON-GARREL KONVERTER 1", "…
+#> $ ts_asset_mrid                      <chr> "11T0-0000-1566-T", "11T0-0000-1566-T", "11T0-0000-1566-T", "11T0-0000-1566…
+#> $ ts_asset_name                      <chr> "TTG/600/BORWIN EPSILON-GARREL KONVERTER 1/DC612", "TTG/600/BORWIN EPSILON-…
 #> $ type                               <chr> "A79", "A79", "A79", "A79", "A79", "A79", "A79", "A79", "A79", "A79", "A79"…
 #> $ type_def                           <chr> "Offshore grid infrastructure unavailability", "Offshore grid infrastructur…
 #> $ process_type                       <chr> "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26", "A26"…
@@ -129,18 +172,18 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def               <chr> "Unplanned outage", "Unplanned outage", "Unplanned outage", "Unplanned outa…
 #> $ ts_asset_psr_type                  <chr> "B22", "B22", "B22", "B22", "B22", "B22", "B22", "B22", "B22", "B22", "B22"…
 #> $ ts_asset_psr_type_def              <chr> "DC Link", "DC Link", "DC Link", "DC Link", "DC Link", "DC Link", "DC Link"…
-#> $ created_date_time                  <dttm> 2026-10-14 23:28:12, 2026-10-14 23:28:12, 2026-10-14 23:28:12, 2026-10-14 …
+#> $ created_date_time                  <dttm> 2026-11-25 05:06:20, 2026-11-25 05:06:20, 2026-11-25 05:06:20, 2026-11-25 …
 #> $ reason_code                        <chr> "B18", "B18", "B18", "B18", "B18", "B18", "B18", "B18", "B18", "B18", "B18"…
 #> $ reason_text                        <chr> " - Failure", " - Failure", " - Failure", " - Failure", " - Failure", " - F…
 #> $ revision_number                    <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
-#> $ unavailability_time_interval_start <dttm> 2026-10-14 16:29:00, 2026-10-14 16:29:00, 2026-10-14 16:29:00, 2026-10-14 …
-#> $ unavailability_time_interval_end   <dttm> 2026-10-14 18:20:00, 2026-10-14 18:20:00, 2026-10-14 18:20:00, 2026-10-14 …
+#> $ unavailability_time_interval_start <dttm> 2026-11-24 06:54:00, 2026-11-24 06:54:00, 2026-11-24 06:54:00, 2026-11-24 …
+#> $ unavailability_time_interval_end   <dttm> 2026-11-24 23:41:00, 2026-11-24 23:41:00, 2026-11-24 23:41:00, 2026-11-24 …
 #> $ ts_resolution                      <chr> "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT…
-#> $ ts_time_interval_start             <dttm> 2026-10-14 16:29:00, 2026-10-14 16:29:00, 2026-10-14 16:29:00, 2026-10-14 …
-#> $ ts_time_interval_end               <dttm> 2026-10-14 18:20:00, 2026-10-14 18:20:00, 2026-10-14 18:20:00, 2026-10-14 …
+#> $ ts_time_interval_start             <dttm> 2026-11-24 06:54:00, 2026-11-24 06:54:00, 2026-11-24 06:54:00, 2026-11-24 …
+#> $ ts_time_interval_end               <dttm> 2026-11-24 23:41:00, 2026-11-24 23:41:00, 2026-11-24 23:41:00, 2026-11-24 …
 #> $ ts_mrid                            <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
-#> $ ts_point_dt_start                  <dttm> 2026-10-14 16:29:00, 2026-10-14 16:30:00, 2026-10-14 16:31:00, 2026-10-14 …
-#> $ ts_production_psr_nominal_p        <dbl> 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800, …
-#> $ ts_point_quantity                  <dbl> 214.27, 214.27, 214.27, 214.27, 214.27, 214.27, 214.27, 214.27, 214.27, 214…
+#> $ ts_point_dt_start                  <dttm> 2026-11-24 06:54:00, 2026-11-24 06:55:00, 2026-11-24 06:56:00, 2026-11-24 …
+#> $ ts_production_psr_nominal_p        <dbl> 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, …
+#> $ ts_point_quantity                  <dbl> 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54,…
 #> $ ts_quantity_measure_unit_name      <chr> "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW"…
 ```

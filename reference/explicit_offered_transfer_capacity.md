@@ -8,8 +8,8 @@ Explicit offered transfer capacity values.
 explicit_offered_transfer_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -80,8 +80,8 @@ Other market endpoints:
 df <- entsoeapi::explicit_offered_transfer_capacity(
   eic_in = "10YBE----------2",
   eic_out = "10YGB----------A",
-  period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )
@@ -89,16 +89,15 @@ df <- entsoeapi::explicit_offered_transfer_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A31&auction.Type=A02&contract_MarketAgreement.Type=A01&in_Domain=10YBE----------2&out_Domain=10YGB----------A&periodStart=202308152200&periodEnd=202308162200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:22:49 GMT
+#> <- Date: Sun, 20 Dec 2026 21:21:53 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="OFFERED_TRANSFER_CAPACITIES_EXPLICIT_202308152200-202308162200.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -122,7 +121,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_category_def             <chr> "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hourly", "Hou…
 #> $ ts_business_type                    <chr> "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31", "A31…
 #> $ ts_business_type_def                <chr> "Offered Capacity", "Offered Capacity", "Offered Capacity", "Offered Capac…
-#> $ created_date_time                   <dttm> 2026-10-20 10:22:49, 2026-10-20 10:22:49, 2026-10-20 10:22:49, 2026-10-20…
+#> $ created_date_time                   <dttm> 2026-12-20 21:21:53, 2026-12-20 21:21:53, 2026-12-20 21:21:53, 2026-12-20…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                       <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "P…
 #> $ ts_time_interval_start              <dttm> 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 …

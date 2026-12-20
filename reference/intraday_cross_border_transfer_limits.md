@@ -8,8 +8,8 @@ intraday cross-border transfer limits of DC links
 intraday_cross_border_transfer_limits(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -69,23 +69,22 @@ Other transmission endpoints:
 df <- entsoeapi::intraday_cross_border_transfer_limits(
   eic_in = "10YFR-RTE------C",
   eic_out = "11Y0-0000-0265-K",
-  period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A93&in_Domain=10YFR-RTE------C&out_Domain=11Y0-0000-0265-K&periodStart=202308152200&periodEnd=202308162200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:24:53 GMT
+#> <- Date: Sun, 20 Dec 2026 21:33:43 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1452
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Cross-Border Capacity for DC Links Intraday_202308152200-202308162200.xml"
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -102,7 +101,7 @@ dplyr::glimpse(df)
 #> $ type_def                      <chr> "DC link capacity", "DC link capacity", "DC link capacity", "DC link capacity", …
 #> $ ts_business_type              <chr> "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B0…
 #> $ ts_business_type_def          <chr> "DC link constraint", "DC link constraint", "DC link constraint", "DC link const…
-#> $ created_date_time             <dttm> 2026-10-20 10:24:53, 2026-10-20 10:24:53, 2026-10-20 10:24:53, 2026-10-20 10:24…
+#> $ created_date_time             <dttm> 2026-12-20 21:33:43, 2026-12-20 21:33:43, 2026-12-20 21:33:43, 2026-12-20 21:33…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 22:00:…

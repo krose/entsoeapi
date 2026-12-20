@@ -8,8 +8,8 @@ and market time unit of the following day.
 ``` r
 gen_day_ahead_forecast(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -59,24 +59,23 @@ Other generation endpoints:
 ``` r
 df <- entsoeapi::gen_day_ahead_forecast(
   eic          = "10YFR-RTE------C",
-  period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
   tidy_output  = TRUE
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A71&processType=A01&in_Domain=10YFR-RTE------C&periodStart=202001312300&periodEnd=202002292300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 20 Oct 2026 10:23:18 GMT
+#> <- Date: Sun, 20 Dec 2026 21:24:46 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
 #> <- Content-Disposition: inline; filename="Day Ahead Aggregated Generation_202001312300-202002292300.xml"
 #> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=15724800
+#> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
-#> <- X-Xss-Protection: 0
 #> <- 
 #> ✔ response has arrived
 #> ✔ Additional type names have been added!
@@ -96,7 +95,7 @@ dplyr::glimpse(df)
 #> $ ts_object_aggregation_def       <chr> "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area"…
 #> $ ts_business_type                <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
 #> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
-#> $ created_date_time               <dttm> 2026-10-20 10:23:18, 2026-10-20 10:23:18, 2026-10-20 10:23:18, 2026-10-20 10:…
+#> $ created_date_time               <dttm> 2026-12-20 21:24:46, 2026-12-20 21:24:46, 2026-12-20 21:24:46, 2026-12-20 21:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:…
