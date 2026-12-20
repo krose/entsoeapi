@@ -7,8 +7,8 @@
 outages_transmission_grid(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 3L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 3L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -65,17 +65,17 @@ df <- entsoeapi::outages_transmission_grid(
   eic_out = "10Y1001A1001A82H",
   period_start = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 1),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
   period_end = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 2),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
   period_start_update = lubridate::ymd(
     x = Sys.Date() - lubridate::days(x = 7),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
-  period_end_update = lubridate::ymd(x = Sys.Date(), tz = "CET")
+  period_end_update = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 )
 
 dplyr::glimpse(df)

@@ -7,8 +7,8 @@
 intraday_cross_border_transfer_limits(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ intraday cross-border transfer limits of DC links
 df <- entsoeapi::intraday_cross_border_transfer_limits(
   eic_in = "10YFR-RTE------C",
   eic_out = "11Y0-0000-0265-K",
-  period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

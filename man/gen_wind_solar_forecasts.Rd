@@ -6,8 +6,8 @@
 \usage{
 gen_wind_solar_forecasts(
   eic = NULL,
-  period_start = ymd(Sys.Date(), tz = "CET") - days(x = 1L),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date(), tz = "Europe/Brussels") - days(x = 1L),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A18",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -46,8 +46,8 @@ of the following/current day.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::gen_wind_solar_forecasts(
   eic          = "10YFR-RTE------C",
-  period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
   process_type = "A01",
   tidy_output  = TRUE
 )

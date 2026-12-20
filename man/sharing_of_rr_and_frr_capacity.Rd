@@ -9,8 +9,8 @@ sharing_of_rr_and_frr_capacity(
   process_type = NULL,
   eic_acquiring = NULL,
   eic_connecting = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -54,8 +54,8 @@ can optionally narrow the result.
 df <- entsoeapi::sharing_of_rr_and_frr_capacity(
   eic = "10YAT-APG------L",
   process_type = "A51",
-  period_start = lubridate::ymd(x = "2021-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2021-12-31", tz = "CET"),
+  period_start = lubridate::ymd(x = "2021-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2021-12-31", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

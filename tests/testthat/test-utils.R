@@ -333,7 +333,7 @@ testthat::test_that(
       )
     )
     testthat::expect_match(
-      object = as.POSIXct("2026-03-25 12:00:00", tz = "CET") |>
+      object = as.POSIXct("2026-03-25 12:00:00", tz = "Europe/Brussels") |>
         url_posixct_format(),
       regexp = "[0-9]{12}",
       info = "The result of this functions should be 12 digit length string!"
@@ -643,7 +643,7 @@ testthat::test_that(
     # every month starts at local midnight on the 1st
     testthat::expect_identical(
       object = format(
-        x = b03$ts_point_dt_start, format = "%d %H:%M", tz = "CET"
+        x = b03$ts_point_dt_start, format = "%d %H:%M", tz = "Europe/Brussels"
       ),
       expected = rep(x = "01 00:00", times = 12L)
     )
@@ -1445,6 +1445,106 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "api_req() reports a JSON error message under any key",
+  code = {
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        httr2::response(
+          status_code = 500L,
+          url = req$url,
+          headers = list("content-type" = "application/json"),
+          body = charToRaw(
+            paste0(
+              '{"uuAppErrorMap": {"uu-app-server/requestTimeout": ',
+              '{"type": "error", "message": "Request timed out."}}}'
+            )
+          )
+        )
+      }
+    )
+    testthat::expect_error(
+      object = entsoeapi:::api_req(
+        query_string = "documentType=A73",
+        security_token = .test_token
+      ),
+      regexp = "500: Request timed out."
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "api_req() reports the HTTP status when the body has no reason",
+  code = {
+    # a JSON body without any message
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        httr2::response(
+          status_code = 500L,
+          url = req$url,
+          headers = list("content-type" = "application/json"),
+          body = charToRaw('{"status": "failed"}')
+        )
+      }
+    )
+    testthat::expect_error(
+      object = entsoeapi:::api_req(
+        query_string = "documentType=A73",
+        security_token = .test_token
+      ),
+      regexp = "500: Internal Server Error"
+    )
+    # a body of an unexpected content type
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        httr2::response(
+          status_code = 502L,
+          url = req$url,
+          headers = list("content-type" = "text/plain"),
+          body = charToRaw("upstream error")
+        )
+      }
+    )
+    testthat::expect_error(
+      object = entsoeapi:::api_req(
+        query_string = "documentType=A73",
+        security_token = .test_token
+      ),
+      regexp = "502: Bad Gateway"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "http_status_text() handles non-standard status codes",
+  code = {
+    testthat::expect_identical(
+      object = http_status_text(resp = httr2::response(status_code = 599L)),
+      expected = "HTTP 599"
+    )
+    testthat::expect_identical(
+      object = http_status_text(resp = httr2::response(status_code = 404L)),
+      expected = "404: Not Found"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "json_error_text() returns an empty string without a message",
+  code = {
+    resp <- httr2::response(
+      status_code = 500L,
+      headers = list("content-type" = "application/json"),
+      body = charToRaw("not json")
+    )
+    testthat::expect_identical(object = json_error_text(resp), expected = "")
+  }
+)
+
+
+testthat::test_that(
   desc = "there_is_provider() returns TRUE on 401 Unauthorized",
   code = {
     httr2::local_mocked_responses(
@@ -1746,8 +1846,8 @@ testthat::test_that(
   desc = "check_period() returns formatted start/end for a valid period",
   code = {
     result <- entsoeapi:::check_period(
-      period_start = lubridate::ymd("2023-01-01", tz = "CET"),
-      period_end = lubridate::ymd("2023-12-31", tz = "CET"),
+      period_start = lubridate::ymd("2023-01-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd("2023-12-31", tz = "Europe/Brussels"),
       period_length = "1 year"
     )
     testthat::expect_type(object = result, type = "list")
@@ -1763,8 +1863,8 @@ testthat::test_that(
   code = {
     testthat::expect_error(
       object = entsoeapi:::check_period(
-        period_start = lubridate::ymd("2023-01-01", tz = "CET"),
-        period_end = lubridate::ymd("2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd("2023-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd("2024-01-02", tz = "Europe/Brussels"),
         period_length = "1 year"
       ),
       regexp = "1 year range limit should be applied"
@@ -1777,8 +1877,8 @@ testthat::test_that(
   desc = "check_period() skips validation when period_length is NULL",
   code = {
     result <- entsoeapi:::check_period(
-      period_start = lubridate::ymd("2020-01-01", tz = "CET"),
-      period_end = lubridate::ymd("2025-01-01", tz = "CET"),
+      period_start = lubridate::ymd("2020-01-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd("2025-01-01", tz = "Europe/Brussels"),
       period_length = NULL
     )
     testthat::expect_type(object = result, type = "list")
@@ -1791,8 +1891,8 @@ testthat::test_that(
   desc = "check_period() passes when period is within day limit",
   code = {
     result <- entsoeapi:::check_period(
-      period_start = lubridate::ymd("2023-06-01", tz = "CET"),
-      period_end = lubridate::ymd("2023-06-02", tz = "CET"),
+      period_start = lubridate::ymd("2023-06-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd("2023-06-02", tz = "Europe/Brussels"),
       period_length = "1 day"
     )
     testthat::expect_type(object = result, type = "list")
@@ -1806,8 +1906,8 @@ testthat::test_that(
   code = {
     testthat::expect_error(
       object = entsoeapi:::check_period(
-        period_start = lubridate::ymd("2023-06-01", tz = "CET"),
-        period_end = lubridate::ymd("2023-06-03", tz = "CET"),
+        period_start = lubridate::ymd("2023-06-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd("2023-06-03", tz = "Europe/Brussels"),
         period_length = "1 day"
       ),
       regexp = "1 day range limit should be applied"
@@ -1821,8 +1921,8 @@ testthat::test_that(
   code = {
     testthat::expect_error(
       object = entsoeapi:::check_period(
-        period_start = lubridate::ymd("2023-01-01", tz = "CET"),
-        period_end = lubridate::ymd("2023-06-01", tz = "CET"),
+        period_start = lubridate::ymd("2023-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd("2023-06-01", tz = "Europe/Brussels"),
         period_length = "foo"
       ),
       regexp = "Assertion on 'period_length' failed: Must comply to pattern"
@@ -1837,13 +1937,13 @@ testthat::test_that(
     testthat::expect_error(
       object = entsoeapi:::check_period(
         period_start = NULL,
-        period_end = lubridate::ymd("2023-06-01", tz = "CET")
+        period_end = lubridate::ymd("2023-06-01", tz = "Europe/Brussels")
       ),
       regexp = "the period should have both start and end"
     )
     testthat::expect_error(
       object = entsoeapi:::check_period(
-        period_start = lubridate::ymd("2023-01-01", tz = "CET"),
+        period_start = lubridate::ymd("2023-01-01", tz = "Europe/Brussels"),
         period_end = NULL
       ),
       regexp = "the period should have both start and end"

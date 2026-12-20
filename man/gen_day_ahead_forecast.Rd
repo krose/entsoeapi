@@ -6,8 +6,8 @@
 \usage{
 gen_day_ahead_forecast(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -38,8 +38,8 @@ per area and market time unit of the following day.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::gen_day_ahead_forecast(
   eic          = "10YFR-RTE------C",
-  period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
   tidy_output  = TRUE
 )
 

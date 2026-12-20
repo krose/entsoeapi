@@ -499,8 +499,8 @@ Let’s get the demand of 2020-01-01 in Germany.
 if (!require("dplyr", quietly = TRUE)) install.packages("dplyr")
 entsoeapi::load_actual_total(
   eic = "10Y1001A1001A83F",
-  period_start = lubridate::ymd("2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd("2020-01-02", tz = "CET")
+  period_start = lubridate::ymd("2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd("2020-01-02", tz = "Europe/Brussels")
 ) |>
   dplyr::glimpse()
 #> 
@@ -555,8 +555,8 @@ production data too.
 if (!require("dplyr", quietly = TRUE)) install.packages("dplyr")
 entsoeapi::gen_per_prod_type(
   eic = "10Y1001A1001A83F",
-  period_start = lubridate::ymd("2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd("2020-01-02", tz = "CET"),
+  period_start = lubridate::ymd("2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd("2020-01-02", tz = "Europe/Brussels"),
   gen_type = NULL,
   tidy_output = TRUE
 ) |>

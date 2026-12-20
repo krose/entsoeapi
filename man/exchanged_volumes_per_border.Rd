@@ -8,8 +8,8 @@ exchanged_volumes_per_border(
   acquiring_eic = NULL,
   connecting_eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -47,8 +47,8 @@ df <- entsoeapi::exchanged_volumes_per_border(
   acquiring_eic = "10YBE----------2",
   connecting_eic = "10YFR-RTE------C",
   process_type = "A60",
-  period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2025-03-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2025-03-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

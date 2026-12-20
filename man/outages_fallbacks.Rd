@@ -6,8 +6,8 @@
 \usage{
 outages_fallbacks(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A63",
   event_nature = "A53",
   tidy_output = TRUE,
@@ -56,8 +56,8 @@ used on the platform fails or does not find solution.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::outages_fallbacks(
   eic = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2023-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-01-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
   process_type = "A51",
   event_nature = "C47")
 

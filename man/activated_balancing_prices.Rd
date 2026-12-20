@@ -8,8 +8,8 @@ activated_balancing_prices(
   eic = NULL,
   process_type = "A16",
   business_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ Prices of activated balancing energy and aFRR cross-border marginal prices.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::activated_balancing_prices(
   eic = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

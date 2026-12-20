@@ -153,7 +153,7 @@ queries the market data endpoint:
 
 ```{r first-api-call}
 # Define time range (one week of data)
-from_ts <- ymd("2026-01-01", tz = "CET")
+from_ts <- ymd("2026-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + weeks(1L)
 
 cli_h1("Querying Day-Ahead Energy Prices")
@@ -236,8 +236,8 @@ handles this transparently through automatic pagination:
 
 ```{r one-year-query, warning = FALSE}
 # Query close to the one-year limit
-year_start <- ymd("2024-01-01", tz = "CET")
-year_end <- ymd("2024-12-31", tz = "CET")
+year_start <- ymd("2024-01-01", tz = "Europe/Brussels")
+year_end <- ymd("2024-12-31", tz = "Europe/Brussels")
 
 # The package will handle pagination automatically if needed
 # This may take longer for large datasets
@@ -262,7 +262,9 @@ All timestamps are returned in UTC. Use lubridate to convert:
 # Convert timestamps to CET/CEST
 da_prices |>
   mutate(
-    ts_point_dt_start_cet = with_tz(time = ts_point_dt_start, tzone = "CET")
+    ts_point_dt_start_cet = with_tz(
+      time = ts_point_dt_start, tzone = "Europe/Brussels"
+    )
   ) |>
   select(ts_point_dt_start, ts_point_dt_start_cet, ts_point_price_amount) |>
   head(n = 5L) |>

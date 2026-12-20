@@ -7,8 +7,8 @@
 total_commercial_sched(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ explicit allocations after each nomination process.
 df1 <- entsoeapi::total_commercial_sched(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10YSK-SEPS-----K",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 
@@ -51,8 +51,8 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::total_commercial_sched(
   eic_in = "10YDK-1--------W",
   eic_out = "10Y1001A1001A82H",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

@@ -7,8 +7,8 @@
 already_allocated_total_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   auction_category = "A04",
   contract_type = "A01",
   tidy_output = FALSE,
@@ -63,8 +63,8 @@ per market time unit.
 df <- entsoeapi::already_allocated_total_capacity(
   eic_in = "10YDE-VE-------2",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2025-02-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2025-02-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2025-02-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2025-02-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

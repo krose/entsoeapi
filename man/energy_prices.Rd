@@ -6,8 +6,8 @@
 \usage{
 energy_prices(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -42,8 +42,8 @@ The data is delivered for each market time unit.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df1 <- entsoeapi::energy_prices(
   eic = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )
@@ -52,8 +52,8 @@ dplyr::glimpse(df1)
 
 df2 <- entsoeapi::energy_prices(
   eic = "10YES-REE------0",
-  period_start = lubridate::ymd(x = "2026-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2026-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2026-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2026-01-02", tz = "Europe/Brussels"),
   contract_type = "A07",
   tidy_output = TRUE
 )

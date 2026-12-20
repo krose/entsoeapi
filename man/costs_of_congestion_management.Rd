@@ -6,8 +6,8 @@
 \usage{
 costs_of_congestion_management(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 31L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 31L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   event_nature = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -44,8 +44,8 @@ congested lines in transmission grid.
 # Belgium's Costs of Congestion Management
 df <- entsoeapi::costs_of_congestion_management(
   eic = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2016-12-31", tz = "CET"),
+  period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2016-12-31", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

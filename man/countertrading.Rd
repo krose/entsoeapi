@@ -8,8 +8,8 @@ Get Countertrading (13.1.B)}
 countertrading(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -43,8 +43,8 @@ matching counter trades
 df <- entsoeapi::countertrading(
   eic_in = "10Y1001A1001A82H",
   eic_out = "10YDK-1--------W",
-  period_start = lubridate::ymd(x = "2024-09-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-10-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-09-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-10-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

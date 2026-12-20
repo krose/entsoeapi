@@ -6,8 +6,8 @@
 \usage{
 redispatching_internal(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -36,8 +36,8 @@ relieve internal congestion lines that exceeds its capacity.
 # Netherlands' internal redispatching.
 df <- entsoeapi::redispatching_internal(
   eic = "10YNL----------L",
-  period_start = lubridate::ymd(x = "2023-11-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-12-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-11-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-12-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

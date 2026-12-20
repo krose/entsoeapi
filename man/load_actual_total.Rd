@@ -6,8 +6,8 @@
 \usage{
 load_actual_total(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -44,8 +44,8 @@ between neighbouring bidding zones
 df <- entsoeapi::load_actual_total(
   eic = "10Y1001A1001A83F",
   period_start = lubridate::ymd(x = Sys.Date() -
-    lubridate::days(x = 30), tz = "CET"),
-  period_end = lubridate::ymd(x = Sys.Date(), tz = "CET"),
+    lubridate::days(x = 30), tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

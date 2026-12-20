@@ -6,8 +6,8 @@
 \usage{
 load_year_ahead_total_forecast(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -44,8 +44,8 @@ between neighbouring bidding zones
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::load_year_ahead_total_forecast(
   eic = "10Y1001A1001A82H",
-  period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2022-12-31", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2022-12-31", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

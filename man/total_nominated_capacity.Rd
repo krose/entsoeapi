@@ -7,8 +7,8 @@
 total_nominated_capacity(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -42,8 +42,8 @@ to the market.
 df <- entsoeapi::total_nominated_capacity(
   eic_in = "10YDE-VE-------2",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

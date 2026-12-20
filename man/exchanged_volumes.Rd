@@ -7,8 +7,8 @@
 exchanged_volumes(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -49,8 +49,10 @@ show the import value.
 df <- entsoeapi::exchanged_volumes(
   eic = "10YCZ-CEPS-----N",
   process_type = "A51",
-  period_start = lubridate::ymd(x = "2022-08-16", tz = "CET"),
-  period_end = lubridate::ymd_hm(x = "2022-08-16 02:00", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd_hm(
+    x = "2022-08-16 02:00", tz = "Europe/Brussels"
+  ),
   tidy_output = TRUE
 )
 

@@ -7,8 +7,8 @@
 elastic_demands(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ Elastic demands for scheduled activation of standard aFRR/mFRR product.
 df <- entsoeapi::elastic_demands(
   eic = "10YCZ-CEPS-----N",
   process_type = "A47",
-  period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-08-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-08-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

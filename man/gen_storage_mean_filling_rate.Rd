@@ -7,8 +7,8 @@ and Hydro Storage Plants (16.1.D)}
 \usage{
 gen_storage_mean_filling_rate(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -40,8 +40,8 @@ week value of the previous year.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::gen_storage_mean_filling_rate(
   eic          = "10YFR-RTE------C",
-  period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-01-31", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-01-31", tz = "Europe/Brussels"),
   tidy_output  = TRUE
 )
 

@@ -8,8 +8,8 @@ Get Redispatching Cross Border (13.1.A)}
 redispatching_cross_border(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ relieve congested internal lines that exceeds its capacity.
 df <- entsoeapi::redispatching_cross_border(
   eic_in = "10YDE-EON------1",
   eic_out = "10YDE-VE-------2",
-  period_start = lubridate::ymd(x = "2024-09-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-10-01", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-09-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-10-01", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

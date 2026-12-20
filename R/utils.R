@@ -1320,7 +1320,7 @@ build_api_req <- function(url, security_token) {
     ) |>
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) == 503L,
+      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
       backoff = \(x) runif(n = 1L, min = 5, max = 15)
     )
 }
@@ -1578,12 +1578,76 @@ handle_api_resp <- function(resp, query_string, security_token) {
     }
 
     if (rhct %in% expt_json) {
-      # extract reason from reason text
-      response_reason <- error_obj$resp |>
-        resp_body_json(encoding = "utf-8") |>
-        pluck("uuAppErrorMap", "URI_FORMAT_ERROR")
-      cli_abort(response_reason$message)
+      # extract the first error message of the JSON body
+      response_reason_text <- json_error_text(resp = error_obj$resp)
+      if (nzchar(response_reason_text)) {
+        sprintf(
+          "%s: %s", resp_status(error_obj$resp), response_reason_text
+        ) |>
+          cli_abort()
+      }
     }
+
+    # no readable reason in the body: report the HTTP status
+    cli_abort(http_status_text(resp = error_obj$resp))
+  }
+}
+
+
+#' @title
+#' Extract the first error message of a JSON error body
+#'
+#' @description
+#' The API sends JSON error bodies in different shapes, e.g.
+#' `{"uuAppErrorMap": {"<code>": {"message": "..."}}}`. The first non-empty
+#' `message` field found at any depth is returned.
+#'
+#' @param resp An `httr2_response` with a JSON body.
+#'
+#' @return A character scalar, `""` when the body has no message or cannot
+#'   be parsed.
+#'
+#' @importFrom httr2 resp_body_json
+#'
+#' @noRd
+json_error_text <- function(resp) {
+  body <- tryCatch(
+    expr = resp_body_json(resp = resp, encoding = "utf-8"),
+    error = function(e) NULL
+  )
+  find_message <- function(x) {
+    if (!is.list(x)) return(NULL)
+    msg <- x[["message"]]
+    if (is.character(msg) && length(msg) == 1L && nzchar(msg)) return(msg)
+    for (el in x) {
+      found <- find_message(el)
+      if (!is.null(found)) return(found)
+    }
+    NULL
+  }
+  msg <- find_message(body)
+  if (is.null(msg)) "" else msg
+}
+
+
+#' @title
+#' Describe the HTTP status of a response
+#'
+#' @param resp An `httr2_response`.
+#'
+#' @return A character scalar such as `"503: Service Unavailable"`, or just
+#'   `"HTTP 599"` when the status code has no standard description.
+#'
+#' @importFrom httr2 resp_status resp_status_desc
+#'
+#' @noRd
+http_status_text <- function(resp) {
+  status <- resp_status(resp = resp)
+  desc <- resp_status_desc(resp = resp)
+  if (length(desc) == 1L && !is.na(desc) && nzchar(desc)) {
+    sprintf("%s: %s", status, desc)
+  } else {
+    sprintf("HTTP %s", status)
   }
 }
 

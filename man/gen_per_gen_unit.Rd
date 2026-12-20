@@ -6,8 +6,8 @@
 \usage{
 gen_per_gen_unit(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   gen_type = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -41,8 +41,8 @@ or consumption.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::gen_per_gen_unit(
   eic          = "10YDE-VE-------2",
-  period_start = lubridate::ymd(x = "2020-01-31", tz = "CET"),
-  period_end   = lubridate::ymd(x = "2020-02-06", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-31", tz = "Europe/Brussels"),
+  period_end   = lubridate::ymd(x = "2020-02-06", tz = "Europe/Brussels"),
   gen_type     = c("B04", "B05"),
   tidy_output  = TRUE
 )

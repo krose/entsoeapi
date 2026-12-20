@@ -95,8 +95,8 @@ weighted-modulo-37 algorithm. Invalid codes will produce an error:
 try(
   expr = energy_prices(
     eic = "ABCDEF1234567890",
-    period_start = ymd("2026-01-01", tz = "CET"),
-    period_end = ymd("2026-01-02", tz = "CET"),
+    period_start = ymd("2026-01-01", tz = "Europe/Brussels"),
+    period_end = ymd("2026-01-02", tz = "Europe/Brussels"),
     contract_type = "A07",
     tidy_output = TRUE
   )
@@ -442,7 +442,7 @@ Use EIC lookups to construct queries:
 ```{r combine-with-query, warning = FALSE}
 cli_h1("Using EICs in Queries")
 # Query intraday prices for Spain
-from_ts <- ymd("2026-01-01", tz = "CET")
+from_ts <- ymd("2026-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + days(3L)
 
 es_prices <- energy_prices(

@@ -169,8 +169,8 @@ gen_installed_capacity_per_pu <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::gen_per_prod_type(
 #'   eic          = "10YFR-RTE------C",
-#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
 #'   gen_type     = NULL,
 #'   tidy_output  = TRUE
 #' )
@@ -179,8 +179,8 @@ gen_installed_capacity_per_pu <- function(
 #'
 gen_per_prod_type <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   gen_type = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -239,8 +239,8 @@ gen_per_prod_type <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::gen_storage_mean_filling_rate(
 #'   eic          = "10YFR-RTE------C",
-#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-#'   period_end   = lubridate::ymd(x = "2020-01-31", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+#'   period_end   = lubridate::ymd(x = "2020-01-31", tz = "Europe/Brussels"),
 #'   tidy_output  = TRUE
 #' )
 #'
@@ -248,8 +248,8 @@ gen_per_prod_type <- function(
 #'
 gen_storage_mean_filling_rate <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -306,8 +306,8 @@ gen_storage_mean_filling_rate <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::gen_per_gen_unit(
 #'   eic          = "10YDE-VE-------2",
-#'   period_start = lubridate::ymd(x = "2020-01-31", tz = "CET"),
-#'   period_end   = lubridate::ymd(x = "2020-02-06", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-01-31", tz = "Europe/Brussels"),
+#'   period_end   = lubridate::ymd(x = "2020-02-06", tz = "Europe/Brussels"),
 #'   gen_type     = c("B04", "B05"),
 #'   tidy_output  = TRUE
 #' )
@@ -316,8 +316,8 @@ gen_storage_mean_filling_rate <- function(
 #'
 gen_per_gen_unit <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   gen_type = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -432,8 +432,8 @@ gen_per_gen_unit <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::gen_day_ahead_forecast(
 #'   eic          = "10YFR-RTE------C",
-#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
 #'   tidy_output  = TRUE
 #' )
 #'
@@ -441,8 +441,8 @@ gen_per_gen_unit <- function(
 #'
 gen_day_ahead_forecast <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -504,8 +504,8 @@ gen_day_ahead_forecast <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::gen_wind_solar_forecasts(
 #'   eic          = "10YFR-RTE------C",
-#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "CET"),
-#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-02-01", tz = "Europe/Brussels"),
+#'   period_end   = lubridate::ymd(x = "2020-03-01", tz = "Europe/Brussels"),
 #'   process_type = "A01",
 #'   tidy_output  = TRUE
 #' )
@@ -514,8 +514,8 @@ gen_day_ahead_forecast <- function(
 #'
 gen_wind_solar_forecasts <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date(), tz = "CET") - days(x = 1L),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date(), tz = "Europe/Brussels") - days(x = 1L),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A18",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")

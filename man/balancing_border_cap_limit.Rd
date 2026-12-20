@@ -8,8 +8,8 @@ balancing_border_cap_limit(
   eic_in = NULL,
   eic_out = NULL,
   process_type = "A51",
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -49,8 +49,8 @@ df <- entsoeapi::balancing_border_cap_limit(
   eic_in = "10YDE-RWENET---I",
   eic_out = "10YBE----------2",
   process_type = "A51",
-  period_start = lubridate::ymd(x = "2022-06-22", tz = "CET"),
-  period_end = lubridate::ymd(x = "2022-06-23", tz = "CET"),
+  period_start = lubridate::ymd(x = "2022-06-22", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2022-06-23", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

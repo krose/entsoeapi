@@ -6,8 +6,8 @@
 \usage{
 outages_cons_units(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -63,8 +63,8 @@ specific consumption units are not provided.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::outages_cons_units(
   eic = "10YFI-1--------U",
-  period_start = lubridate::ymd(x = "2024-04-10", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-04-11", tz = "CET")
+  period_start = lubridate::ymd(x = "2024-04-10", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-04-11", tz = "Europe/Brussels")
 )
 
 dplyr::glimpse(df)

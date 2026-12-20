@@ -42,11 +42,11 @@
 #'   eic = "10YFR-RTE------C",
 #'   period_start = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 1L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
 #'   period_end = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 2L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   )
 #' )
 #'
@@ -54,8 +54,8 @@
 #'
 outages_both <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   event_nature = NULL,
   tidy_output = TRUE,
@@ -148,11 +148,11 @@ outages_both <- function(
 #'   eic = "10YFR-RTE------C",
 #'   period_start = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 1L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
 #'   period_end = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 2L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   )
 #' )
 #'
@@ -160,8 +160,8 @@ outages_both <- function(
 #'
 outages_gen_units <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   event_nature = NULL,
   tidy_output = TRUE,
@@ -245,12 +245,12 @@ outages_gen_units <- function(
 #'   period_start = lubridate::ymd(
 #'     x = Sys.Date() +
 #'       lubridate::days(x = 1L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
 #'   period_end = lubridate::ymd(
 #'     x = Sys.Date() +
 #'       lubridate::days(x = 2L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   )
 #' )
 #'
@@ -258,8 +258,8 @@ outages_gen_units <- function(
 #'
 outages_prod_units <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   event_nature = NULL,
   tidy_output = TRUE,
@@ -338,17 +338,17 @@ outages_prod_units <- function(
 #'   eic = "10Y1001A1001A82H",
 #'   period_start = lubridate::ymd(
 #'     x = Sys.Date() - lubridate::days(x = 30L),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
-#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "CET")
+#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 #' )
 #'
 #' dplyr::glimpse(df)
 #'
 outages_offshore_grid <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -426,16 +426,16 @@ outages_offshore_grid <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::outages_cons_units(
 #'   eic = "10YFI-1--------U",
-#'   period_start = lubridate::ymd(x = "2024-04-10", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-04-11", tz = "CET")
+#'   period_start = lubridate::ymd(x = "2024-04-10", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-04-11", tz = "Europe/Brussels")
 #' )
 #'
 #' dplyr::glimpse(df)
 #'
 outages_cons_units <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -531,17 +531,17 @@ outages_cons_units <- function(
 #'   eic_out = "10Y1001A1001A82H",
 #'   period_start = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 1),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
 #'   period_end = lubridate::ymd(
 #'     x = Sys.Date() + lubridate::days(x = 2),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
 #'   period_start_update = lubridate::ymd(
 #'     x = Sys.Date() - lubridate::days(x = 7),
-#'     tz = "CET"
+#'     tz = "Europe/Brussels"
 #'   ),
-#'   period_end_update = lubridate::ymd(x = Sys.Date(), tz = "CET")
+#'   period_end_update = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 #' )
 #'
 #' dplyr::glimpse(df)
@@ -549,8 +549,8 @@ outages_cons_units <- function(
 outages_transmission_grid <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 3L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 3L), tz = "Europe/Brussels"),
   period_start_update = NULL,
   period_end_update = NULL,
   doc_status = NULL,
@@ -645,8 +645,8 @@ outages_transmission_grid <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::outages_fallbacks(
 #'   eic = "10YBE----------2",
-#'   period_start = lubridate::ymd(x = "2023-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-01-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
 #'   process_type = "A51",
 #'   event_nature = "C47")
 #'
@@ -654,8 +654,8 @@ outages_transmission_grid <- function(
 #'
 outages_fallbacks <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A63",
   event_nature = "A53",
   tidy_output = TRUE,

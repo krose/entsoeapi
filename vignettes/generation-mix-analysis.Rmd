@@ -99,7 +99,7 @@ Use `gen_per_prod_type()` to get generation data:
 cli_h1("Fetching Generation Data")
 
 # Define time range
-from_ts <- ymd(x = "2024-06-01", tz = "CET")
+from_ts <- ymd(x = "2024-06-01", tz = "Europe/Brussels")
 till_ts <- from_ts + days(7)
 
 cli_inform("Period: {from_ts} to {till_ts}")
@@ -162,15 +162,18 @@ Visualize the composition of the generation mix over time:
 # Prepare data for visualization
 gen_plot_data <- de_generation |>
   mutate(
-    ts_point_dt_start = with_tz(ts_point_dt_start, tzone = "CET"),
-    date = as_date(x = ts_point_dt_start, tz = "CET"),
-    hour = with_tz(time = ts_point_dt_start, tzone = "CET") |> hour()
+    ts_point_dt_start = with_tz(ts_point_dt_start, tzone = "Europe/Brussels"),
+    date = as_date(x = ts_point_dt_start, tz = "Europe/Brussels"),
+    hour = with_tz(
+      time = ts_point_dt_start, tzone = "Europe/Brussels"
+    ) |>
+      hour()
   ) |>
   summarize(
     total_mwh = sum(ts_point_quantity, na.rm = TRUE),
     .by = c(date, hour, ts_mkt_psr_type_def)
   ) |>
-  mutate(datetime = ymd_h(paste(date, hour), tz = "CET"))
+  mutate(datetime = ymd_h(paste(date, hour), tz = "Europe/Brussels"))
 
 # Define colors for production types
 production_colors <- c(
@@ -225,7 +228,7 @@ Compare average daily generation by production type:
 ```{r daily-average}
 # Calculate daily averages
 daily_avg <- de_generation |>
-  mutate(date = as.Date(x = ts_point_dt_start, tz = "CET")) |>
+  mutate(date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")) |>
   summarize(
     avg_mw = mean(ts_point_quantity, na.rm = TRUE),
     .by = c(date, ts_mkt_psr_type_def)
@@ -278,7 +281,7 @@ renewable_types <- c(
 gen_summary <- de_generation |>
   mutate(
     is_renewable = ts_mkt_psr_type_def %in% renewable_types,
-    date = as.Date(x = ts_point_dt_start, tz = "CET")
+    date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")
   ) |>
   summarize(
     total_gen = sum(ts_point_quantity, na.rm = TRUE),
@@ -323,7 +326,7 @@ capacity_estimates <- de_generation |>
       "Solar unspecified", "Wind Onshore", "Wind Offshore"
     )
   ) |>
-  mutate(date = as.Date(x = ts_point_dt_start, tz = "CET")) |>
+  mutate(date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")) |>
   summarize(
     max_mw = max(ts_point_quantity, na.rm = TRUE),
     avg_mw = mean(ts_point_quantity, na.rm = TRUE),
@@ -363,16 +366,16 @@ Compare generation mix between different time periods:
 # Fetch data for two weeks
 week1 <- gen_per_prod_type(
   eic = de_zone,
-  period_start = lubridate::ymd(x = "2024-06-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-06-08", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-06-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-06-08", tz = "Europe/Brussels"),
   tidy_output = TRUE
 ) |>
   mutate(period = "Week 1")
 
 week2 <- gen_per_prod_type(
   eic = de_zone,
-  period_start = lubridate::ymd(x = "2024-06-15", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-06-22", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-06-15", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-06-22", tz = "Europe/Brussels"),
   tidy_output = TRUE
 ) |>
   mutate(period = "Week 3")

@@ -12,8 +12,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = outages_both(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -28,8 +28,8 @@ testthat::test_that(
     result <- withCallingHandlers(
       expr = outages_both(
         eic = "ABCDEFGHIJKLMNOP",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = TRUE
       ),
       message = \(m) {
@@ -63,8 +63,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "ABC",
         event_nature = "A54",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -75,8 +75,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A05",
         event_nature = "A33",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -87,8 +87,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A05",
         event_nature = "A54",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -97,8 +97,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_gen_units(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -107,8 +107,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_gen_units(
         eic = c("10YFR-RTE------C", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -116,8 +116,8 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_gen_units(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -143,8 +143,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A05",
         event_nature = "A54",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -153,8 +153,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A05",
         event_nature = "A54",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -170,8 +170,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "ABC",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -182,8 +182,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A09",
         event_nature = "ABC",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -194,8 +194,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -204,8 +204,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_prod_units(
         eic = c("10YFR-RTE------C", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -213,8 +213,8 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_prod_units(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -238,8 +238,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_prod_units(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -265,8 +265,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -275,8 +275,8 @@ testthat::test_that(
         eic = "10YFR-RTE------C",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -291,8 +291,8 @@ testthat::test_that(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
         doc_status = "ABC",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -302,8 +302,8 @@ testthat::test_that(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
         doc_status = "A05",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -312,8 +312,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_offshore_grid(
         eic = c("10Y1001A1001A82H", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -321,8 +321,8 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_offshore_grid(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -346,8 +346,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -372,8 +372,8 @@ testthat::test_that(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
         doc_status = "A05",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -381,8 +381,8 @@ testthat::test_that(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
         doc_status = "A05",
-        period_start = lubridate::ymd(x = "2025-01-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2025-01-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-01-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2025-01-30", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -398,10 +398,14 @@ testthat::test_that(
         eic = "10YFI-1--------U",
         doc_status = "ABC",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -412,10 +416,14 @@ testthat::test_that(
         eic = "10YFI-1--------U",
         doc_status = "A09",
         event_nature = "ABC",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -426,10 +434,14 @@ testthat::test_that(
         eic = "10YFI-1--------U",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -438,10 +450,14 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_cons_units(
         eic = c("10YFI-1--------U", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -449,10 +465,14 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_cons_units(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -476,10 +496,14 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_cons_units(
         eic = "10YFI-1--------U",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -505,10 +529,14 @@ testthat::test_that(
         eic = "10YFI-1--------U",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = TRUE
       )
     )
@@ -517,10 +545,14 @@ testthat::test_that(
         eic = "10YFI-1--------U",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE
       )
     )
@@ -537,10 +569,14 @@ testthat::test_that(
         eic_out = "10Y1001A1001A82H",
         doc_status = "ABC",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -552,10 +588,14 @@ testthat::test_that(
         eic_out = "10Y1001A1001A82H",
         doc_status = "A09",
         event_nature = "ABC",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -567,10 +607,14 @@ testthat::test_that(
         eic_out = NULL,
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -582,10 +626,14 @@ testthat::test_that(
         eic_out = "10Y1001A1001A82H",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -597,10 +645,14 @@ testthat::test_that(
         eic_out = "10Y1001A1001A82H",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -610,10 +662,14 @@ testthat::test_that(
       object = outages_transmission_grid(
         eic_in = c("10YFR-RTE------C", "45Y000000000001C"),
         eic_out = c("10Y1001A1001A82H"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -623,10 +679,14 @@ testthat::test_that(
       object = outages_transmission_grid(
         eic_in = c("10Y1001A1001A82H"),
         eic_out = c("10YFR-RTE------C", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -634,10 +694,14 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_transmission_grid(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -662,10 +726,14 @@ testthat::test_that(
       object = outages_transmission_grid(
         eic_in = "10YFR-RTE------C",
         eic_out = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -692,10 +760,14 @@ testthat::test_that(
         eic_out = "10Y1001A1001A82H",
         doc_status = "A09",
         event_nature = "A53",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-10-15", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-10-22", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-10-15", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-10-22", tz = "Europe/Brussels"
+        ),
         tidy_output = FALSE
       )
     )
@@ -711,8 +783,8 @@ testthat::test_that(
         eic = "10YBE----------2",
         process_type = "A63",
         event_nature = "C47",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -723,8 +795,8 @@ testthat::test_that(
         eic = "10YBE----------2",
         process_type = "A01",
         event_nature = "C47",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -735,8 +807,8 @@ testthat::test_that(
         eic = "10YBE----------2",
         process_type = "A63",
         event_nature = "C01",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -745,8 +817,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_fallbacks(
         eic = c("10YBE----------2", "45Y000000000001C"),
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -754,8 +826,8 @@ testthat::test_that(
     )
     testthat::expect_error(
       object = outages_fallbacks(
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -779,8 +851,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_fallbacks(
         eic = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-24", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-24", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -806,8 +878,8 @@ testthat::test_that(
         eic = "10YBE----------2",
         process_type = "A63",
         event_nature = "C47",
-        period_start = lubridate::ymd(x = "2024-10-23", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-10-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-10-23", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-10-30", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -836,8 +908,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = outages_both(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       )
     )
@@ -866,8 +938,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_gen_units(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -897,8 +969,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_prod_units(
         eic = "10YFR-RTE------C",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -928,8 +1000,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_offshore_grid(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -959,10 +1031,14 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_cons_units(
         eic = "10YFI-1--------U",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-01-01", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-01-02", tz = "Europe/Brussels"
+        ),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -993,10 +1069,14 @@ testthat::test_that(
       object = outages_transmission_grid(
         eic_in = "10YFR-RTE------C",
         eic_out = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
-        period_start_update = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end_update = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
+        period_start_update = lubridate::ymd(
+          x = "2024-01-01", tz = "Europe/Brussels"
+        ),
+        period_end_update = lubridate::ymd(
+          x = "2024-01-02", tz = "Europe/Brussels"
+        ),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1026,8 +1106,8 @@ testthat::test_that(
     testthat::expect_error(
       object = outages_fallbacks(
         eic = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"

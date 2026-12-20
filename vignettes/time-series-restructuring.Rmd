@@ -99,7 +99,7 @@ With `tidy_output = TRUE`, each row represents a single data point:
 ```{r tidy-output-true, warning = FALSE}
 # Define parameters
 es_zone <- "10YES-REE------0"
-from_ts <- ymd(x = "2024-01-01", tz = "CET")
+from_ts <- ymd(x = "2024-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + days(1L)
 
 cli_h1("tidy_output = TRUE (Default)")
@@ -119,7 +119,9 @@ cli_text("Columns: {ncol(da_prices_tidy)}")
 # Examine structure
 da_prices_tidy |>
   mutate(
-    ts_point_dt_start = with_tz(time = ts_point_dt_start, tzone = "CET")
+    ts_point_dt_start = with_tz(
+      time = ts_point_dt_start, tzone = "Europe/Brussels"
+    )
   ) |>
   select(
     ts_point_dt_start,
@@ -163,7 +165,7 @@ da_prices_nested |>
   mutate(
     ts_time_interval_start = with_tz(
       time = ts_time_interval_start,
-      tzone = "CET"
+      tzone = "Europe/Brussels"
     )
   ) |>
   select(
@@ -358,7 +360,7 @@ With tidy output, aggregation is straightforward:
 cli_h1("Aggregating to Daily Values")
 
 da_prices_tidy |>
-  mutate(date = as.Date(x = ts_point_dt_start, tz = "CET")) |>
+  mutate(date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")) |>
   summarize(
     min_price = min(ts_point_price_amount),
     max_price = max(ts_point_price_amount),
@@ -402,7 +404,7 @@ cli_h1("Timezone Conversions")
 da_prices_tidy |>
   mutate(
     utc = ts_point_dt_start,
-    cet = with_tz(time = ts_point_dt_start, tzone = "CET"),
+    cet = with_tz(time = ts_point_dt_start, tzone = "Europe/Brussels"),
     est = with_tz(time = ts_point_dt_start, tzone = "America/New_York")
   ) |>
   select(utc, cet, est, ts_point_price_amount) |>
