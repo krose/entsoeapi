@@ -3015,7 +3015,7 @@ there_is_provider <- function(
   ) |>
     request() |>
     req_user_agent(string = user_agent_string) |>
-    req_timeout(seconds = 10L) |>
+    req_timeout(seconds = 15L) |>
     req_retry(max_tries = 1L)
   resp <- req_perform_safe(req = req)
   !is.null(resp$error$resp) && resp_status(resp$error$resp) == 401L
