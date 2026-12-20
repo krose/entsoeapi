@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Balancing_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-6:balancingdocument:4:1">
+    <mRID>d0ee6ec0c0984d228afaed8f0a806672</mRID>
+    <revisionNumber>1</revisionNumber>
+    <type>A24</type>
+    <process.processType>A51</process.processType>
+    <sender_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</sender_MarketParticipant.mRID>
+    <sender_MarketParticipant.marketRole.type>A32</sender_MarketParticipant.marketRole.type>
+    <receiver_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</receiver_MarketParticipant.mRID>
+    <receiver_MarketParticipant.marketRole.type>A33</receiver_MarketParticipant.marketRole.type>
+    <createdDateTime>2026-12-19T19:59:37Z</createdDateTime>
+    <area_Domain.mRID codingScheme="A01">10YCZ-CEPS-----N</area_Domain.mRID>
+    <period.timeInterval>
+        <start>2023-12-31T23:00Z</start>
+        <end>2024-01-01T00:00Z</end>
+    </period.timeInterval>
+    <TimeSeries>
+        <mRID>1</mRID>
+        <businessType>A14</businessType>
+        <standard_MarketProduct.marketProductType>A01</standard_MarketProduct.marketProductType>
+        <flowDirection.direction>A02</flowDirection.direction>
+        <quantity_Measure_Unit.name>MAW</quantity_Measure_Unit.name>
+        <curveType>A03</curveType>
+        <Period>
+            <timeInterval>
+                <start>2023-12-31T23:00Z</start>
+                <end>2024-01-01T00:00Z</end>
+            </timeInterval>
+            <resolution>PT15M</resolution>
+            <Point>
+                <position>1</position>
+                <quantity>184</quantity>
+                <secondaryQuantity>7.44</secondaryQuantity>
+            </Point>
+            <Point>
+                <position>2</position>
+                <quantity>184</quantity>
+                <secondaryQuantity>62.11</secondaryQuantity>
+            </Point>
+            <Point>
+                <position>3</position>
+                <quantity>184</quantity>
+                <secondaryQuantity>0</secondaryQuantity>
+            </Point>
+            <Point>
+                <position>4</position>
+                <quantity>184</quantity>
+                <secondaryQuantity>0.86</secondaryQuantity>
+            </Point>
+        </Period>
+    </TimeSeries>
+</Balancing_MarketDocument>

@@ -33,8 +33,8 @@
 #' df <- entsoeapi::implicit_offered_transfer_capacity(
 #'   eic_in = "10Y1001A1001A82H",
 #'   eic_out = "10YDK-1--------W",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -44,8 +44,8 @@
 implicit_offered_transfer_capacity <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -118,8 +118,8 @@ implicit_offered_transfer_capacity <- function( # nolint: object_length_linter
 #' df <- entsoeapi::explicit_offered_transfer_capacity(
 #'   eic_in = "10YBE----------2",
 #'   eic_out = "10YGB----------A",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -129,8 +129,8 @@ implicit_offered_transfer_capacity <- function( # nolint: object_length_linter
 explicit_offered_transfer_capacity <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -195,8 +195,8 @@ explicit_offered_transfer_capacity <- function( # nolint: object_length_linter
 #' df <- entsoeapi::continuous_offered_transfer_capacity(
 #'   eic_in = "10YNL----------L",
 #'   eic_out = "10YBE----------2",
-#'   period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -205,8 +205,8 @@ explicit_offered_transfer_capacity <- function( # nolint: object_length_linter
 continuous_offered_transfer_capacity <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -272,8 +272,8 @@ continuous_offered_transfer_capacity <- function( # nolint: object_length_linter
 #' df1 <- entsoeapi::implicit_offered_transfer_capacities(
 #'   eic_in = "10Y1001A1001A82H",
 #'   eic_out = "10YDK-1--------W",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -283,8 +283,8 @@ continuous_offered_transfer_capacity <- function( # nolint: object_length_linter
 #' df2 <- entsoeapi::implicit_offered_transfer_capacities(
 #'   eic_in = "10YFR-RTE------C",
 #'   eic_out = "10YCH-SWISSGRIDZ",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   contract_type = "A07",
 #'   tidy_output = TRUE
 #' )
@@ -294,8 +294,8 @@ continuous_offered_transfer_capacity <- function( # nolint: object_length_linter
 implicit_offered_transfer_capacities <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(x = Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(x = Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -370,8 +370,8 @@ implicit_offered_transfer_capacities <- function( # nolint: object_length_linter
 #' df <- entsoeapi::explicit_offered_transfer_capacities(
 #'   eic_in = "10YBE----------2",
 #'   eic_out = "10YGB----------A",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -381,8 +381,8 @@ implicit_offered_transfer_capacities <- function( # nolint: object_length_linter
 explicit_offered_transfer_capacities <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -447,8 +447,8 @@ explicit_offered_transfer_capacities <- function( # nolint: object_length_linter
 #' df <- entsoeapi::continuous_offered_transfer_capacities(
 #'   eic_in = "10YNL----------L",
 #'   eic_out = "10YBE----------2",
-#'   period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -457,8 +457,8 @@ explicit_offered_transfer_capacities <- function( # nolint: object_length_linter
 continuous_offered_transfer_capacities <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -523,8 +523,8 @@ continuous_offered_transfer_capacities <- function( # nolint: object_length_lint
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::flow_based_allocations(
 #'   eic = "10YDOM-REGION-1V",
-#'   period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
 #'   process_type = "A32",
 #'   archive = TRUE,
 #'   tidy_output = TRUE
@@ -534,8 +534,8 @@ continuous_offered_transfer_capacities <- function( # nolint: object_length_lint
 #'
 flow_based_allocations <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   process_type = "A43",
   archive = FALSE,
   tidy_output = FALSE,
@@ -612,8 +612,8 @@ flow_based_allocations <- function(
 #' df <- entsoeapi::auction_revenue(
 #'   eic_in = "10YBA-JPCC-----D",
 #'   eic_out = "10YHR-HEP------M",
-#'   period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -623,8 +623,8 @@ flow_based_allocations <- function(
 auction_revenue <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -689,8 +689,8 @@ auction_revenue <- function(
 #' df <- entsoeapi::total_nominated_capacity(
 #'   eic_in = "10YDE-VE-------2",
 #'   eic_out = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -699,8 +699,8 @@ auction_revenue <- function(
 total_nominated_capacity <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -778,8 +778,8 @@ total_nominated_capacity <- function(
 #' df <- entsoeapi::already_allocated_total_capacity(
 #'   eic_in = "10YDE-VE-------2",
 #'   eic_out = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2025-02-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2025-02-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2025-02-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2025-02-02", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -788,8 +788,8 @@ total_nominated_capacity <- function(
 already_allocated_total_capacity <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   auction_category = "A04",
   contract_type = "A01",
   tidy_output = FALSE,
@@ -860,8 +860,8 @@ already_allocated_total_capacity <- function( # nolint: object_length_linter
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df1 <- entsoeapi::energy_prices(
 #'   eic = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -870,8 +870,8 @@ already_allocated_total_capacity <- function( # nolint: object_length_linter
 #'
 #' df2 <- entsoeapi::energy_prices(
 #'   eic = "10YES-REE------0",
-#'   period_start = lubridate::ymd(x = "2026-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2026-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2026-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2026-01-02", tz = "Europe/Brussels"),
 #'   contract_type = "A07",
 #'   tidy_output = TRUE
 #' )
@@ -880,8 +880,8 @@ already_allocated_total_capacity <- function( # nolint: object_length_linter
 #'
 energy_prices <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -942,8 +942,8 @@ energy_prices <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::net_positions(
 #'   eic = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -952,8 +952,8 @@ energy_prices <- function(
 #'
 net_positions <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -1023,8 +1023,8 @@ net_positions <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::congestion_income(
 #'   eic = "10YDOM-1001A083J",
-#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -1033,8 +1033,8 @@ net_positions <- function(
 #'
 congestion_income <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -1115,8 +1115,8 @@ congestion_income <- function(
 #' df <- entsoeapi::allocated_transfer_capacities_3rd_countries(
 #'   eic_in = "10YSK-SEPS-----K",
 #'   eic_out = "10YUA-WEPS-----0",
-#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
 #'   contract_type = "A01",
 #'   auction_category = "A04",
 #'   position = 1L,
@@ -1128,8 +1128,8 @@ congestion_income <- function(
 allocated_transfer_capacities_3rd_countries <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   auction_category = "A04",
   position = 1L,
@@ -1205,8 +1205,8 @@ allocated_transfer_capacities_3rd_countries <- function( # nolint: object_length
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::intraday_prices(
 #'   eic = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-02-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-02-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -1214,8 +1214,8 @@ allocated_transfer_capacities_3rd_countries <- function( # nolint: object_length
 #'
 intraday_prices <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -1279,8 +1279,8 @@ intraday_prices <- function(
 #' df <- entsoeapi::aggregated_bids(
 #'   eic = "10YCZ-CEPS-----N",
 #'   process_type = "A51",
-#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -1289,8 +1289,8 @@ intraday_prices <- function(
 aggregated_bids <- function(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {

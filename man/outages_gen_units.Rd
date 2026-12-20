@@ -6,8 +6,8 @@
 \usage{
 outages_gen_units(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   event_nature = NULL,
   tidy_output = TRUE,
@@ -61,11 +61,11 @@ df <- entsoeapi::outages_gen_units(
   eic = "10YFR-RTE------C",
   period_start = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 1L),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
   period_end = lubridate::ymd(
     x = Sys.Date() + lubridate::days(x = 2L),
-    tz = "CET"
+    tz = "Europe/Brussels"
   )
 )
 

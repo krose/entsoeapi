@@ -7,8 +7,8 @@
 implicit_offered_transfer_capacities(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(x = Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(x = Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -49,8 +49,8 @@ implicit offered transfer capacities.
 df1 <- entsoeapi::implicit_offered_transfer_capacities(
   eic_in = "10Y1001A1001A82H",
   eic_out = "10YDK-1--------W",
-  period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )
@@ -60,8 +60,8 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::implicit_offered_transfer_capacities(
   eic_in = "10YFR-RTE------C",
   eic_out = "10YCH-SWISSGRIDZ",
-  period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
   contract_type = "A07",
   tidy_output = TRUE
 )

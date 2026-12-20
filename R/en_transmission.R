@@ -5,6 +5,10 @@
 #' @description
 #' Query the interconnector network evolution or dismantling
 #'
+#' Note: since December 2026 the API rejects every request for this data
+#' item (documentType A90) as "not valid", including the example of its own
+#' guide, so the function returns an error until the platform serves it
+#' again.
 #'
 #' @param eic_in Energy Identification Code of in domain
 #' @param eic_out Energy Identification Code of out domain
@@ -38,8 +42,8 @@
 #' df <- entsoeapi::expansion_and_dismantling_project(
 #'   eic_in = "10YSK-SEPS-----K",
 #'   eic_out = "10YHU-MAVIR----U",
-#'   period_start = lubridate::ymd(x = "2023-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-01-02", tz = "Europe/Brussels"),
 #'   business_type = "B01",
 #'   doc_status = "A05",
 #'   tidy_output = TRUE
@@ -51,8 +55,8 @@
 expansion_and_dismantling_project <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   business_type = NULL,
   doc_status = NULL,
   tidy_output = TRUE,
@@ -121,8 +125,8 @@ expansion_and_dismantling_project <- function( # nolint: object_length_linter
 #' df <- entsoeapi::intraday_cross_border_transfer_limits(
 #'   eic_in = "10YFR-RTE------C",
 #'   eic_out = "11Y0-0000-0265-K",
-#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -131,8 +135,8 @@ expansion_and_dismantling_project <- function( # nolint: object_length_linter
 intraday_cross_border_transfer_limits <- function( # nolint: object_length_linter
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -193,8 +197,8 @@ intraday_cross_border_transfer_limits <- function( # nolint: object_length_linte
 #' df1 <- entsoeapi::forecasted_transfer_capacities(
 #'   eic_in = "10YCZ-CEPS-----N",
 #'   eic_out = "10YSK-SEPS-----K",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   market_agreement_type = "A01",
 #'   tidy_output = TRUE
 #' )
@@ -204,8 +208,8 @@ intraday_cross_border_transfer_limits <- function( # nolint: object_length_linte
 #' df2 <- entsoeapi::forecasted_transfer_capacities(
 #'   eic_in = "10YDK-1--------W",
 #'   eic_out = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   market_agreement_type = "A02",
 #'   tidy_output = TRUE
 #' )
@@ -215,8 +219,8 @@ intraday_cross_border_transfer_limits <- function( # nolint: object_length_linte
 forecasted_transfer_capacities <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   market_agreement_type = "A01",
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -278,8 +282,8 @@ forecasted_transfer_capacities <- function(
 #' df1 <- entsoeapi::day_ahead_commercial_sched(
 #'   eic_in = "10YCZ-CEPS-----N",
 #'   eic_out = "10YSK-SEPS-----K",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #' dplyr::glimpse(df1)
@@ -287,8 +291,8 @@ forecasted_transfer_capacities <- function(
 #' df2 <- entsoeapi::day_ahead_commercial_sched(
 #'   eic_in = "10YDK-1--------W",
 #'   eic_out = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #' dplyr::glimpse(df2)
@@ -296,8 +300,8 @@ forecasted_transfer_capacities <- function(
 day_ahead_commercial_sched <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -355,8 +359,8 @@ day_ahead_commercial_sched <- function(
 #' df1 <- entsoeapi::total_commercial_sched(
 #'   eic_in = "10YCZ-CEPS-----N",
 #'   eic_out = "10YSK-SEPS-----K",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -365,8 +369,8 @@ day_ahead_commercial_sched <- function(
 #' df2 <- entsoeapi::total_commercial_sched(
 #'   eic_in = "10YDK-1--------W",
 #'   eic_out = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -375,8 +379,8 @@ day_ahead_commercial_sched <- function(
 total_commercial_sched <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -434,8 +438,8 @@ total_commercial_sched <- function(
 #' df1 <- entsoeapi::cross_border_physical_flows(
 #'   eic_in = "10Y1001A1001A83F",
 #'   eic_out = "10YCZ-CEPS-----N",
-#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -444,8 +448,8 @@ total_commercial_sched <- function(
 #' df2 <- entsoeapi::cross_border_physical_flows(
 #'   eic_in = "10YCZ-CEPS-----N",
 #'   eic_out = "10Y1001A1001A83F",
-#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -454,8 +458,8 @@ total_commercial_sched <- function(
 cross_border_physical_flows <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -511,8 +515,8 @@ cross_border_physical_flows <- function(
 #' df <- entsoeapi::redispatching_cross_border(
 #'   eic_in = "10YDE-EON------1",
 #'   eic_out = "10YDE-VE-------2",
-#'   period_start = lubridate::ymd(x = "2024-09-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-10-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-09-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-10-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -521,8 +525,8 @@ cross_border_physical_flows <- function(
 redispatching_cross_border <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -576,8 +580,8 @@ redispatching_cross_border <- function(
 #' # Netherlands' internal redispatching.
 #' df <- entsoeapi::redispatching_internal(
 #'   eic = "10YNL----------L",
-#'   period_start = lubridate::ymd(x = "2023-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2023-12-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2023-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2023-12-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -585,8 +589,8 @@ redispatching_cross_border <- function(
 #'
 redispatching_internal <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -643,8 +647,8 @@ redispatching_internal <- function(
 #' df <- entsoeapi::countertrading(
 #'   eic_in = "10Y1001A1001A82H",
 #'   eic_out = "10YDK-1--------W",
-#'   period_start = lubridate::ymd(x = "2024-09-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-10-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-09-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-10-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -653,8 +657,8 @@ redispatching_internal <- function(
 countertrading <- function(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -714,8 +718,8 @@ countertrading <- function(
 #' # Belgium's Costs of Congestion Management
 #' df <- entsoeapi::costs_of_congestion_management(
 #'   eic = "10YBE----------2",
-#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2016-12-31", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2016-12-31", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -723,8 +727,8 @@ countertrading <- function(
 #'
 costs_of_congestion_management <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 31L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 31L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   event_nature = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -793,8 +797,8 @@ costs_of_congestion_management <- function(
 #'   eic_in = "10YCZ-CEPS-----N",
 #'   eic_out = "10YSK-SEPS-----K",
 #'   contract_type = "A02",
-#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2024-02-01", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2024-02-01", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -804,8 +808,8 @@ net_transfer_capacities <- function(
   eic_in = NULL,
   eic_out = NULL,
   contract_type = "A02",
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {

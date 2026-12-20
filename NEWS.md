@@ -1,3 +1,25 @@
+# entsoeapi v1.3.2 (2026-12-20)
+
+## New functionality
+
+- None.
+
+## Changes
+
+- `activated_balancing_prices()` keeps the price (`ts_point_activation_price_amount`) in the tidy output. Previously only the metadata columns were returned.
+- The tidy output keeps the market product type (`ts_standard_market_product_type`, `ts_original_market_product_type`, `bid_ts_standard_market_product_type`). Without it, e.g. the standard and the specific (original) product series of `activated_balancing_prices()` could not be told apart.
+- `aggregated_balancing_energy_bids()` keeps the secondary quantity (`ts_point_secondary_quantity`) in the tidy output.
+- `changes_to_bid_availability()` sends the `Domain` parameter the API expects. Previously every request failed with "Mandatory parameter Domain is missing".
+- API errors with a JSON body report their message whatever its key is, and errors with no readable reason report the HTTP status (e.g. "HTTP 599"). Previously such errors could end in an empty message ("Either `message` or `class` must be supplied"). HTTP 599 responses are now retried like 503.
+- `sharing_of_rr_and_frr_capacity()` queries by area domain (`Area_Domain`), as the API requires. Previously every request failed with "Mandatory parameter Area_Domain is missing". The function has a new, mandatory `eic` argument for the area; `eic_acquiring` and `eic_connecting` are now optional. `process_type` accepts `"A46"` (RR), `"A47"` (mFRR) and `"A51"` (aFRR); `"A56"` was dropped, because the API rejects it for this data item.
+- The time zone `"CET"` has been replaced by `"Europe/Brussels"` in the default `period_start` and `period_end` values, the examples, the vignettes and the tests. `"CET"` is a legacy zone name that recent Linux distributions (e.g. Ubuntu 26.04) no longer install by default; R then silently uses UTC, which shifted the default periods by one or two hours. `"Europe/Brussels"` keeps the same offsets and daylight saving rules.
+
+## Miscellaneous
+
+- `expansion_and_dismantling_project()`: the API currently rejects every request for documentType A90, even the example of its own guide. The documentation says so, and the live test is skipped while the API reports this.
+- The "Getting started" vignette builds even when the ENTSO-E news feed (`get_news()`) cannot be reached; the chunk then shows the error instead of failing the build.
+- `there_is_provider()` waits up to 30 s (was 10 s) for the API to answer, and caches its result for the rest of the R session, so a run of examples or tests costs one probe instead of one per test. The API sometimes takes 11-17 s to answer the probe, and then every example and live test was skipped as if the API could not be reached. The new `use_cache` argument (default `TRUE`) can be set to `FALSE` to probe again.
+
 # entsoeapi v1.3.1 (2026-10-20)
 
 ## New functionality

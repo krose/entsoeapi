@@ -7,8 +7,8 @@
 changes_to_bid_availability(
   eic = NULL,
   business_type = "C46",
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -49,8 +49,8 @@ Changes to bid availability for scheduled activation products.
 df <- entsoeapi::changes_to_bid_availability(
   eic = "10YCZ-CEPS-----N",
   business_type = "C46",
-  period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

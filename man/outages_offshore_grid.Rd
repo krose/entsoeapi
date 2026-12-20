@@ -6,8 +6,8 @@
 \usage{
 outages_offshore_grid(
   eic = NULL,
-  period_start = ymd(Sys.Date() + days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date() + days(x = 2L), tz = "CET"),
+  period_start = ymd(Sys.Date() + days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date() + days(x = 2L), tz = "Europe/Brussels"),
   doc_status = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -52,9 +52,9 @@ df <- entsoeapi::outages_offshore_grid(
   eic = "10Y1001A1001A82H",
   period_start = lubridate::ymd(
     x = Sys.Date() - lubridate::days(x = 30L),
-    tz = "CET"
+    tz = "Europe/Brussels"
   ),
-  period_end = lubridate::ymd(x = Sys.Date(), tz = "CET")
+  period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels")
 )
 
 dplyr::glimpse(df)

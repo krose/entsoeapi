@@ -31,8 +31,8 @@
 #' df <- entsoeapi::load_actual_total(
 #'   eic = "10Y1001A1001A83F",
 #'   period_start = lubridate::ymd(x = Sys.Date() -
-#'     lubridate::days(x = 30), tz = "CET"),
-#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "CET"),
+#'     lubridate::days(x = 30), tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -40,8 +40,8 @@
 #'
 load_actual_total <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -102,8 +102,8 @@ load_actual_total <- function(
 #' df <- entsoeapi::load_day_ahead_total_forecast(
 #'   eic = "10Y1001A1001A83F",
 #'   period_start = lubridate::ymd(x = Sys.Date() -
-#'     lubridate::days(x = 30), tz = "CET"),
-#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "CET"),
+#'     lubridate::days(x = 30), tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = Sys.Date(), tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -111,8 +111,8 @@ load_actual_total <- function(
 #'
 load_day_ahead_total_forecast <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -171,8 +171,8 @@ load_day_ahead_total_forecast <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::load_week_ahead_total_forecast(
 #'   eic = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -180,8 +180,8 @@ load_day_ahead_total_forecast <- function(
 #'
 load_week_ahead_total_forecast <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -240,8 +240,8 @@ load_week_ahead_total_forecast <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::load_month_ahead_total_forecast(
 #'   eic = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -249,8 +249,8 @@ load_week_ahead_total_forecast <- function(
 #'
 load_month_ahead_total_forecast <- function( # nolint: object_length_linter
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -309,8 +309,8 @@ load_month_ahead_total_forecast <- function( # nolint: object_length_linter
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::load_year_ahead_total_forecast(
 #'   eic = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2022-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2022-12-31", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2022-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2022-12-31", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -318,8 +318,8 @@ load_month_ahead_total_forecast <- function( # nolint: object_length_linter
 #'
 load_year_ahead_total_forecast <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -378,8 +378,8 @@ load_year_ahead_total_forecast <- function(
 #' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
 #' df <- entsoeapi::load_year_ahead_forecast_margin(
 #'   eic = "10Y1001A1001A82H",
-#'   period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-#'   period_end = lubridate::ymd(x = "2019-12-31", tz = "CET"),
+#'   period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2019-12-31", tz = "Europe/Brussels"),
 #'   tidy_output = TRUE
 #' )
 #'
@@ -387,8 +387,8 @@ load_year_ahead_total_forecast <- function(
 #'
 load_year_ahead_forecast_margin <- function( # nolint: object_length_linter
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {

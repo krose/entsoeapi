@@ -5,23 +5,29 @@
 \title{Get Sharing of RR and FRR Capacity (SO GL 190.1)}
 \usage{
 sharing_of_rr_and_frr_capacity(
+  eic = NULL,
+  process_type = NULL,
   eic_acquiring = NULL,
   eic_connecting = NULL,
-  process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
 }
 \arguments{
-\item{eic_acquiring}{Energy Identification Code of the acquiring domain}
-
-\item{eic_connecting}{Energy Identification Code of the connecting domain}
+\item{eic}{Energy Identification Code of the area domain}
 
 \item{process_type}{type of reserve
-"A56" FRR
-"A46" RR}
+"A46" RR (Replacement Reserve)
+"A47" mFRR (manual Frequency Restoration Reserve)
+"A51" aFRR (automatic Frequency Restoration Reserve)}
+
+\item{eic_acquiring}{Optional Energy Identification Code
+of the acquiring domain}
+
+\item{eic_connecting}{Optional Energy Identification Code
+of the connecting domain}
 
 \item{period_start}{POSIXct or YYYY-MM-DD HH:MM:SS format
 One year range limit applies}
@@ -39,31 +45,21 @@ A \code{\link[tibble:tibble]{tibble::tibble()}} with the queried data.
 \description{
 Sharing of Replacement Reserve and Frequency Restoration Reserve capacity
 in the same Synchronous Area.
+The API requires the area domain; the acquiring and connecting domains
+can optionally narrow the result.
 }
 \examples{
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 \dontrun{
-df1 <- entsoeapi::sharing_of_rr_and_frr_capacity(
-  eic_acquiring = "10YCB-GERMANY--8",
-  eic_connecting = "10YAT-APG------L",
-  process_type = "A46",
-  period_start = lubridate::ymd(x = "2025-10-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2025-12-31", tz = "CET"),
+df <- entsoeapi::sharing_of_rr_and_frr_capacity(
+  eic = "10YAT-APG------L",
+  process_type = "A51",
+  period_start = lubridate::ymd(x = "2021-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2021-12-31", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 
-dplyr::glimpse(df1)
-
-df2 <- entsoeapi::sharing_of_rr_and_frr_capacity(
-  eic_acquiring = "10YCB-GERMANY--8",
-  eic_connecting = "10YAT-APG------L",
-  process_type = "A56",
-  period_start = lubridate::ymd(x = "2025-10-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2025-12-31", tz = "CET"),
-  tidy_output = TRUE
-)
-
-dplyr::glimpse(df2)
+dplyr::glimpse(df)
 }
 \dontshow{\}) # examplesIf}
 }

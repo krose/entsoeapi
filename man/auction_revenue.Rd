@@ -7,8 +7,8 @@
 auction_revenue(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -54,8 +54,8 @@ Explicit Allocations - Auction Revenue.
 df <- entsoeapi::auction_revenue(
   eic_in = "10YBA-JPCC-----D",
   eic_out = "10YHR-HEP------M",
-  period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-  period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+  period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )

@@ -4,8 +4,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_actual_total(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2026-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-06-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2026-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-06-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -14,8 +14,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_actual_total(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2026-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2026-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -24,8 +24,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_actual_total(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2026-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2026-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -34,8 +34,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_actual_total(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -59,8 +59,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_actual_total(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2025-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2025-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -77,8 +77,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_day_ahead_total_forecast(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2025-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2025-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -87,8 +87,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_day_ahead_total_forecast(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2025-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2025-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -97,8 +97,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_day_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2025-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2025-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -107,8 +107,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_day_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2025-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2025-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -132,8 +132,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_day_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2026-03-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2026-03-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2026-03-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-03-31", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -150,8 +150,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_week_ahead_total_forecast(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -160,8 +160,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_week_ahead_total_forecast(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -170,8 +170,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_week_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -180,8 +180,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_week_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2018-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -205,8 +205,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_week_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -223,8 +223,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_month_ahead_total_forecast(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -233,8 +233,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_month_ahead_total_forecast(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -243,8 +243,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_month_ahead_total_forecast(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -253,8 +253,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_month_ahead_total_forecast(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2020-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2020-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -278,8 +278,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_month_ahead_total_forecast(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -296,8 +296,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_total_forecast(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -306,8 +306,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_total_forecast(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -316,8 +316,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_total_forecast(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -326,8 +326,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_total_forecast(
         eic = "10Y1001A1001A82H",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2020-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2020-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -351,8 +351,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_year_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-11-30", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-11-30", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -369,8 +369,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_forecast_margin(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -379,8 +379,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_forecast_margin(
         eic = c("10Y1001A1001A83F", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -389,8 +389,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_forecast_margin(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -399,8 +399,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_forecast_margin(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2020-12-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2020-12-31", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -424,8 +424,8 @@ testthat::test_that(
     result <- testthat::expect_no_error(
       object = load_year_ahead_forecast_margin(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2019-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-31", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-31", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -457,8 +457,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_actual_total(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -489,8 +489,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_day_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -521,8 +521,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_week_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -553,8 +553,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_month_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -585,8 +585,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_total_forecast(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -617,8 +617,8 @@ testthat::test_that(
     testthat::expect_error(
       object = load_year_ahead_forecast_margin(
         eic = "10Y1001A1001A83F",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),

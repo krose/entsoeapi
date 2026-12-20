@@ -6,8 +6,8 @@
 \usage{
 congestion_income(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = FALSE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -50,8 +50,8 @@ border EIC code. For flow-based, both must be the same bidding zone EIC.
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}
 df <- entsoeapi::congestion_income(
   eic = "10YDOM-1001A083J",
-  period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
   contract_type = "A01",
   tidy_output = TRUE
 )

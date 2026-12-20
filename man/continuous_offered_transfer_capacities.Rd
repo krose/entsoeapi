@@ -7,8 +7,8 @@
 continuous_offered_transfer_capacities(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -42,8 +42,8 @@ Continuous offered transfer capacities for the intraday continuous market.
 df <- entsoeapi::continuous_offered_transfer_capacities(
   eic_in = "10YNL----------L",
   eic_out = "10YBE----------2",
-  period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-  period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+  period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

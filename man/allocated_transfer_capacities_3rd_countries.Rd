@@ -7,8 +7,8 @@
 allocated_transfer_capacities_3rd_countries(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   contract_type = "A01",
   auction_category = "A04",
   position = 1L,
@@ -64,8 +64,8 @@ depending on the selected contract type. A 100-document limit applies.
 df <- entsoeapi::allocated_transfer_capacities_3rd_countries(
   eic_in = "10YSK-SEPS-----K",
   eic_out = "10YUA-WEPS-----0",
-  period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
   contract_type = "A01",
   auction_category = "A04",
   position = 1L,

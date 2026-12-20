@@ -31,6 +31,13 @@ disk_caches <- new.env(parent = emptyenv())
 
 
 #' @title
+#' Results of there_is_provider() probes in this session, keyed by probe URL
+#'
+#' @noRd
+provider_cache <- new.env(parent = emptyenv())
+
+
+#' @title
 #' Select the cache used for downloaded reference tables
 #'
 #' @description
@@ -1320,7 +1327,7 @@ build_api_req <- function(url, security_token) {
     ) |>
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) == 503L,
+      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
       backoff = \(x) runif(n = 1L, min = 5, max = 15)
     )
 }
@@ -1578,12 +1585,76 @@ handle_api_resp <- function(resp, query_string, security_token) {
     }
 
     if (rhct %in% expt_json) {
-      # extract reason from reason text
-      response_reason <- error_obj$resp |>
-        resp_body_json(encoding = "utf-8") |>
-        pluck("uuAppErrorMap", "URI_FORMAT_ERROR")
-      cli_abort(response_reason$message)
+      # extract the first error message of the JSON body
+      response_reason_text <- json_error_text(resp = error_obj$resp)
+      if (nzchar(response_reason_text)) {
+        sprintf(
+          "%s: %s", resp_status(error_obj$resp), response_reason_text
+        ) |>
+          cli_abort()
+      }
     }
+
+    # no readable reason in the body: report the HTTP status
+    cli_abort(http_status_text(resp = error_obj$resp))
+  }
+}
+
+
+#' @title
+#' Extract the first error message of a JSON error body
+#'
+#' @description
+#' The API sends JSON error bodies in different shapes, e.g.
+#' `{"uuAppErrorMap": {"<code>": {"message": "..."}}}`. The first non-empty
+#' `message` field found at any depth is returned.
+#'
+#' @param resp An `httr2_response` with a JSON body.
+#'
+#' @return A character scalar, `""` when the body has no message or cannot
+#'   be parsed.
+#'
+#' @importFrom httr2 resp_body_json
+#'
+#' @noRd
+json_error_text <- function(resp) {
+  body <- tryCatch(
+    expr = resp_body_json(resp = resp, encoding = "utf-8"),
+    error = function(e) NULL
+  )
+  find_message <- function(x) {
+    if (!is.list(x)) return(NULL)
+    msg <- x[["message"]]
+    if (is.character(msg) && length(msg) == 1L && nzchar(msg)) return(msg)
+    for (el in x) {
+      found <- find_message(el)
+      if (!is.null(found)) return(found)
+    }
+    NULL
+  }
+  msg <- find_message(body)
+  if (is.null(msg)) "" else msg
+}
+
+
+#' @title
+#' Describe the HTTP status of a response
+#'
+#' @param resp An `httr2_response`.
+#'
+#' @return A character scalar such as `"503: Service Unavailable"`, or just
+#'   `"HTTP 599"` when the status code has no standard description.
+#'
+#' @importFrom httr2 resp_status resp_status_desc
+#'
+#' @noRd
+http_status_text <- function(resp) {
+  status <- resp_status(resp = resp)
+  desc <- resp_status_desc(resp = resp)
+  if (length(desc) == 1L && !is.na(desc) && nzchar(desc)) {
+    sprintf("%s: %s", status, desc)
+  } else {
+    sprintf("HTTP %s", status)
   }
 }
 
@@ -2738,6 +2809,9 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "bid_ts_flow_direction", "bid_ts_flow_direction_def",
     "financial_price_direction", "financial_price_direction_def",
     "ts_business_type", "ts_business_type_def",
+    "ts_standard_market_product_type",
+    "ts_original_market_product_type",
+    "bid_ts_standard_market_product_type",
     "ts_mkt_psr_type", "ts_mkt_psr_type_def",
     "ts_asset_psr_type", "ts_asset_psr_type_def",
     "ts_psr_type", "ts_psr_type_def",
@@ -2764,6 +2838,7 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "bid_ts_point_dt_start",
     "ts_production_psr_nominal_p",
     "ts_point_quantity", "bid_ts_point_quantity",
+    "ts_point_secondary_quantity",
     "ts_available_period_point_quantity",
     "ts_point_price", "ts_point_price_amount",
     "bid_ts_point_energy_price_amount",
@@ -2771,6 +2846,7 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "procurement_price_amount",
     "financial_price_amount",
     "ts_point_congestion_cost_price_amount",
+    "ts_point_activation_price_amount",
     "ts_currency_unit_name",
     "bid_ts_currency_unit_name",
     "ts_price_measure_unit_name",
@@ -2923,9 +2999,16 @@ extract_response <- function(
 #' is no internet connection or when the server is unreachable. Primarily
 #' intended as an `@examplesIf` guard in package documentation.
 #'
+#' The probe waits up to 30 seconds for an answer. Its result is cached for
+#' the rest of the R session, per API address, so that many examples or tests
+#' in a row cost only one probe. Use `use_cache = FALSE` to probe again.
+#'
 #' @param api_scheme Character. URL scheme, default `"https://"`.
 #' @param api_domain Character. API host, default `"web-api.tp.entsoe.eu/"`.
 #' @param api_name   Character. API path prefix, default `"api?"`.
+#' @param use_cache  Logical. If `TRUE` (default), reuse the result of an
+#'   earlier probe of the same address in this session, and cache a new one.
+#'   If `FALSE`, always probe and leave the cache unchanged.
 #'
 #' @return A single logical value.
 #'
@@ -2939,15 +3022,25 @@ extract_response <- function(
 there_is_provider <- function(
   api_scheme = .api_scheme, # nolint: object_usage_linter.
   api_domain = .api_domain, # nolint: object_usage_linter.
-  api_name = .api_name # nolint: object_usage_linter.
+  api_name = .api_name, # nolint: object_usage_linter.
+  use_cache = TRUE
 ) {
-  req <- paste0(
+  url <- paste0(
     api_scheme, api_domain, api_name, "foo=bar&securityToken=baz"
-  ) |>
+  )
+  if (isTRUE(use_cache) && exists(x = url, envir = provider_cache)) {
+    return(get(x = url, envir = provider_cache))
+  }
+  req <- url |>
     request() |>
     req_user_agent(string = user_agent_string) |>
-    req_timeout(seconds = 10L) |>
+    req_timeout(seconds = 30L) |>
     req_retry(max_tries = 1L)
   resp <- req_perform_safe(req = req)
-  !is.null(resp$error$resp) && resp_status(resp$error$resp) == 401L
+  reachable <- !is.null(resp$error$resp) &&
+    resp_status(resp$error$resp) == 401L
+  if (isTRUE(use_cache)) {
+    assign(x = url, value = reachable, envir = provider_cache)
+  }
+  reachable
 }

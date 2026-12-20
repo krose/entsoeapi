@@ -4,8 +4,8 @@ testthat::test_that(
     testthat::expect_error(
       object = energy_prices(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -14,8 +14,8 @@ testthat::test_that(
     testthat::expect_error(
       object = energy_prices(
         eic = c("10YCZ-CEPS-----N", "10Y1001A1001A82H"),
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -24,8 +24,8 @@ testthat::test_that(
     testthat::expect_error(
       object = energy_prices(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -34,8 +34,8 @@ testthat::test_that(
     testthat::expect_error(
       object = energy_prices(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2020-12-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2020-12-01", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -59,8 +59,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = energy_prices(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-11-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-12-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-11-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-12-01", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -75,8 +75,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = ""
       ),
@@ -86,8 +86,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = NULL,
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -97,8 +97,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -108,8 +108,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = c("10YDE-VE-------2", "10YCZ-CEPS-----N"),
         eic_out = c("10YDE-VE-------2", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
         tidy_output = TRUE,
         security_token = .test_token
       ),
@@ -134,8 +134,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-03-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-03-01", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -150,8 +150,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = NULL,
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-02-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-02-02", tz = "Europe/Brussels"),
         auction_category = "A04",
         contract_type = "A01",
         tidy_output = FALSE,
@@ -163,8 +163,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-02-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-02-02", tz = "Europe/Brussels"),
         auction_category = "A04",
         contract_type = "A01",
         tidy_output = FALSE,
@@ -176,8 +176,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = c("10YCZ-CEPS-----N", "10YDE-VE-------2"),
         eic_out = c("10YCZ-CEPS-----N", "10YDE-VE-------2"),
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-02-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-02-02", tz = "Europe/Brussels"),
         auction_category = "A04",
         contract_type = "A01",
         tidy_output = FALSE,
@@ -189,8 +189,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2019-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-02-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2019-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-02-02", tz = "Europe/Brussels"),
         auction_category = "A04",
         contract_type = "A01",
         tidy_output = FALSE,
@@ -217,8 +217,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-02-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-02-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-02-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-02-02", tz = "Europe/Brussels"),
         auction_category = "A04",
         contract_type = "A01",
         tidy_output = FALSE
@@ -235,8 +235,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = NULL,
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -246,8 +246,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10Y1001A1001A82H",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -257,8 +257,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = c("10Y1001A1001A82H", "10YDK-1--------W"),
         eic_out = c("10YDK-1--------W", "10Y1001A1001A82H"),
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -268,8 +268,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -280,8 +280,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -306,8 +306,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -332,8 +332,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         contract_type = "A01",
         tidy_output = FALSE
       )
@@ -349,8 +349,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = NULL,
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -360,8 +360,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YBE----------2",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -371,8 +371,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = c("10YBE----------2", "10YGB----------A"),
         eic_out = c("10YGB----------A", "10YBE----------2"),
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -382,8 +382,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -394,8 +394,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -420,8 +420,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -446,8 +446,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-18", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-18", tz = "Europe/Brussels"),
         contract_type = "A01",
         tidy_output = FALSE
       )
@@ -463,8 +463,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = NULL,
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -474,8 +474,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = "10YNL----------L",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -485,8 +485,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = c("10YNL----------L", "10YBE----------2"),
         eic_out = c("10YBE----------2", "10YNL----------L"),
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -496,8 +496,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -522,8 +522,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -548,8 +548,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE
       )
     )
@@ -563,8 +563,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -573,8 +573,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = c("10YDOM-REGION-1V", "10Y1001A1001A91G"),
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -583,8 +583,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = "10YDOM-REGION-1V",
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         process_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -594,8 +594,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = "10YDOM-REGION-1V",
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         archive = "yes",
         tidy_output = FALSE,
         security_token = .test_token
@@ -605,8 +605,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = "10YDOM-REGION-1V",
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -630,8 +630,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = "10YDOM-REGION-1V",
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -655,8 +655,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = flow_based_allocations(
         eic = "10YDOM-REGION-1V",
-        period_start = lubridate::ymd(x = "2018-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2019-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2018-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2019-01-01", tz = "Europe/Brussels"),
         process_type = "A32",
         archive = TRUE,
         tidy_output = FALSE
@@ -673,8 +673,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = NULL,
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -684,8 +684,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -695,8 +695,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = c("10YBA-JPCC-----D", "10YHR-HEP------M"),
         eic_out = c("10YHR-HEP------M", "10YBA-JPCC-----D"),
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -706,8 +706,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -718,8 +718,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -744,8 +744,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -770,8 +770,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2023-08-25", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-26", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-26", tz = "Europe/Brussels"),
         contract_type = "A01",
         tidy_output = FALSE
       )
@@ -786,8 +786,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -796,8 +796,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = c("10YCZ-CEPS-----N", "10Y1001A1001A82H"),
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -806,8 +806,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -817,8 +817,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -842,8 +842,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -867,8 +867,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = net_positions(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2015-12-31", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-12-31", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
         contract_type = "A01",
         tidy_output = FALSE
       )
@@ -883,8 +883,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -893,8 +893,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = c("10YDOM-1001A083J", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -903,8 +903,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = "10YDOM-1001A083J",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -914,8 +914,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = "10YDOM-1001A083J",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -939,8 +939,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = "10YDOM-1001A083J",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -964,8 +964,8 @@ testthat::test_that(
     testthat::expect_no_error(
       object = congestion_income(
         eic = "10YDOM-1001A083J",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         contract_type = "A01",
         tidy_output = FALSE
       )
@@ -981,8 +981,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = NULL,
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -995,8 +995,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1009,8 +1009,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = c("10YSK-SEPS-----K", "10YUA-WEPS-----0"),
         eic_out = c("10YUA-WEPS-----0", "10YSK-SEPS-----K"),
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1020,8 +1020,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         contract_type = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -1036,8 +1036,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         auction_category = "A99",
         tidy_output = FALSE,
         security_token = .test_token
@@ -1052,8 +1052,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         position = 0L,
         tidy_output = FALSE,
         security_token = .test_token
@@ -1064,8 +1064,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -1090,8 +1090,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2016-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2016-01-02", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -1115,8 +1115,8 @@ testthat::test_that(
     df <- allocated_transfer_capacities_3rd_countries(
       eic_in = "10YSK-SEPS-----K",
       eic_out = "10YUA-WEPS-----0",
-      period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-      period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+      period_start = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2016-01-01", tz = "Europe/Brussels"),
       contract_type = "A01",
       auction_category = "A04",
       position = 2L,
@@ -1130,8 +1130,12 @@ testthat::test_that(
           object = allocated_transfer_capacities_3rd_countries(
             eic_in = "10YSK-SEPS-----K",
             eic_out = "10YUA-WEPS-----0",
-            period_start = lubridate::ymd(x = "2016-01-01", tz = "CET"),
-            period_end = lubridate::ymd(x = "2016-01-01", tz = "CET"),
+            period_start = lubridate::ymd(
+              x = "2016-01-01", tz = "Europe/Brussels"
+            ),
+            period_end = lubridate::ymd(
+              x = "2016-01-01", tz = "Europe/Brussels"
+            ),
             contract_type = ct,
             auction_category = at,
             position = 1L,
@@ -1148,8 +1152,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2015-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2015-05-01", tz = "CET"),
+        period_start = lubridate::ymd(x = "2015-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2015-05-01", tz = "Europe/Brussels"),
         contract_type = "A01",
         auction_category = "A04",
         position = 1L,
@@ -1168,8 +1172,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = NULL,
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1179,8 +1183,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = "10Y1001A1001A82H",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1190,8 +1194,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = c("10Y1001A1001A82H", "10YDK-1--------W"),
         eic_out = c("10YDK-1--------W", "10Y1001A1001A82H"),
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1201,8 +1205,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -1227,8 +1231,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -1253,8 +1257,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -1269,8 +1273,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = NULL,
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1280,8 +1284,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = "10YBE----------2",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1291,8 +1295,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = c("10YBE----------2", "10YGB----------A"),
         eic_out = c("10YGB----------A", "10YBE----------2"),
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1302,8 +1306,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -1328,8 +1332,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -1354,8 +1358,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -1370,8 +1374,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = NULL,
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1381,8 +1385,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = "10YNL----------L",
         eic_out = NULL,
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1392,8 +1396,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = c("10YNL----------L", "10YBE----------2"),
         eic_out = c("10YBE----------2", "10YNL----------L"),
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1403,8 +1407,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -1429,8 +1433,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -1455,8 +1459,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = TRUE
       )
     )
@@ -1470,8 +1474,8 @@ testthat::test_that(
     testthat::expect_error(
       object = intraday_prices(
         eic = NULL,
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1480,8 +1484,8 @@ testthat::test_that(
     testthat::expect_error(
       object = intraday_prices(
         eic = c("10YPL-AREA-----S", "10YCZ-CEPS-----N"),
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1490,8 +1494,8 @@ testthat::test_that(
     testthat::expect_error(
       object = intraday_prices(
         eic = "10YPL-AREA-----S",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = "ABC"
       ),
@@ -1508,8 +1512,8 @@ testthat::test_that(
       object = aggregated_bids(
         eic = NULL,
         process_type = "A51",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1519,8 +1523,8 @@ testthat::test_that(
       object = aggregated_bids(
         eic = c("10YPL-AREA-----S", "10YCZ-CEPS-----N"),
         process_type = "A51",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1530,8 +1534,8 @@ testthat::test_that(
       object = aggregated_bids(
         eic = "10YPL-AREA-----S",
         process_type = "INVALID",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1541,8 +1545,8 @@ testthat::test_that(
       object = aggregated_bids(
         eic = "10YPL-AREA-----S",
         process_type = "A51",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = ""
       ),
@@ -1573,8 +1577,8 @@ testthat::test_that(
     testthat::expect_error(
       object = intraday_prices(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1606,8 +1610,8 @@ testthat::test_that(
       object = aggregated_bids(
         eic = "10YCZ-CEPS-----N",
         process_type = "A51",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         tidy_output = FALSE,
         security_token = .test_token
       ),
@@ -1639,8 +1643,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       )
     )
@@ -1670,8 +1674,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1702,8 +1706,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacity(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1733,8 +1737,8 @@ testthat::test_that(
     testthat::expect_error(
       object = flow_based_allocations(
         eic = "10Y1001A1001A91G",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         process_type = "A43",
         security_token = .test_token
       ),
@@ -1766,8 +1770,8 @@ testthat::test_that(
       object = auction_revenue(
         eic_in = "10YBA-JPCC-----D",
         eic_out = "10YHR-HEP------M",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1798,8 +1802,8 @@ testthat::test_that(
       object = total_nominated_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1830,8 +1834,8 @@ testthat::test_that(
       object = already_allocated_total_capacity(
         eic_in = "10YDE-VE-------2",
         eic_out = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1861,8 +1865,8 @@ testthat::test_that(
     testthat::expect_error(
       object = energy_prices(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         contract_type = "A01",
         security_token = .test_token
       ),
@@ -1893,8 +1897,8 @@ testthat::test_that(
     testthat::expect_error(
       object = net_positions(
         eic = "10YCZ-CEPS-----N",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1924,8 +1928,8 @@ testthat::test_that(
     testthat::expect_error(
       object = congestion_income(
         eic = "10YDOM-1001A083J",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1959,8 +1963,8 @@ testthat::test_that(
       object = allocated_transfer_capacities_3rd_countries(
         eic_in = "10YSK-SEPS-----K",
         eic_out = "10YUA-WEPS-----0",
-        period_start = lubridate::ymd(x = "2024-01-01", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-01-02", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-01-02", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -1991,8 +1995,8 @@ testthat::test_that(
       object = implicit_offered_transfer_capacities(
         eic_in = "10Y1001A1001A82H",
         eic_out = "10YDK-1--------W",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -2023,8 +2027,8 @@ testthat::test_that(
       object = explicit_offered_transfer_capacities(
         eic_in = "10YBE----------2",
         eic_out = "10YGB----------A",
-        period_start = lubridate::ymd(x = "2023-08-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2023-08-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2023-08-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2023-08-17", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"
@@ -2055,8 +2059,8 @@ testthat::test_that(
       object = continuous_offered_transfer_capacities(
         eic_in = "10YNL----------L",
         eic_out = "10YBE----------2",
-        period_start = lubridate::ymd(x = "2024-05-16", tz = "CET"),
-        period_end = lubridate::ymd(x = "2024-05-17", tz = "CET"),
+        period_start = lubridate::ymd(x = "2024-05-16", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2024-05-17", tz = "Europe/Brussels"),
         security_token = .test_token
       ),
       regexp = "HTTP 503"

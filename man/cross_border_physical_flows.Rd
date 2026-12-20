@@ -7,8 +7,8 @@
 cross_border_physical_flows(
   eic_in = NULL,
   eic_out = NULL,
-  period_start = ymd(Sys.Date() - days(x = 1L), tz = "CET"),
-  period_end = ymd(Sys.Date(), tz = "CET"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -41,8 +41,8 @@ the neighbouring areas on the cross borders.
 df1 <- entsoeapi::cross_border_physical_flows(
   eic_in = "10Y1001A1001A83F",
   eic_out = "10YCZ-CEPS-----N",
-  period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 
@@ -51,8 +51,8 @@ dplyr::glimpse(df1)
 df2 <- entsoeapi::cross_border_physical_flows(
   eic_in = "10YCZ-CEPS-----N",
   eic_out = "10Y1001A1001A83F",
-  period_start = lubridate::ymd(x = "2020-01-01", tz = "CET"),
-  period_end = lubridate::ymd(x = "2020-01-02", tz = "CET"),
+  period_start = lubridate::ymd(x = "2020-01-01", tz = "Europe/Brussels"),
+  period_end = lubridate::ymd(x = "2020-01-02", tz = "Europe/Brussels"),
   tidy_output = TRUE
 )
 

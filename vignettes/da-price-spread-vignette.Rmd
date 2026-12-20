@@ -42,7 +42,7 @@ pl_eic <- all_approved_eic() |>
   filter(eic_long_name == "Poland") |>
   pull(eic_code)
 
-from_ts <- ymd(x = "2026-01-01", tz = "CET")
+from_ts <- ymd(x = "2026-01-01", tz = "Europe/Brussels")
 till_ts <- from_ts + weeks(x = 1L)
 
 cli_inform("Polish EIC: '{pl_eic}'")
@@ -68,10 +68,12 @@ glimpse(da_prices)
 ```{r calculate-the-daily-spreads}
 da_spreads <- da_prices |>
   mutate(
-    ts_point_dt_start = with_tz(time = ts_point_dt_start, tzone = "CET")
+    ts_point_dt_start = with_tz(
+      time = ts_point_dt_start, tzone = "Europe/Brussels"
+    )
   ) |>
   mutate(
-    ts_point_date = as.Date(x = ts_point_dt_start, tz = "CET")
+    ts_point_date = as.Date(x = ts_point_dt_start, tz = "Europe/Brussels")
   ) |>
   summarise(
     min_price = min(ts_point_price_amount, na.rm = TRUE),
