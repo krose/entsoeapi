@@ -99,7 +99,7 @@ The `get_news()` function fetches the latest announcements from the ENTSO-E
 Transparency Platform RSS feed. This is useful for checking planned maintenance
 windows or data publication delays before running a batch of queries:
 
-```{r check-news}
+```{r check-news, error = TRUE}
 # Show the latest 3 news items
 get_news(n = 3L)
 ```
