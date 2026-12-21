@@ -774,6 +774,100 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "cache_get_or_compute() does not cache a NULL (failed) result",
+  code = {
+    m$reset()
+    calls <- 0L
+    compute <- \() {
+      calls <<- calls + 1L
+      if (calls == 1L) NULL else data.frame(x = 1L)
+    }
+    testthat::expect_null(
+      object = cache_get_or_compute(
+        key = "null_test_key", compute_fn = compute, label = "t", loud = FALSE
+      )
+    )
+    testthat::expect_false(object = m$exists(key = "null_test_key"))
+    testthat::expect_identical(
+      object = cache_get_or_compute(
+        key = "null_test_key", compute_fn = compute, label = "t", loud = FALSE
+      ),
+      expected = data.frame(x = 1L)
+    )
+    testthat::expect_true(object = m$exists(key = "null_test_key"))
+    testthat::expect_identical(object = calls, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_eic_names() warns and fills NA when the EIC files fail",
+  code = {
+    m$reset()
+    testthat::local_mocked_bindings(
+      get_eiccodes = \(...) NULL,
+      .package = "entsoeapi"
+    )
+    tbl <- data.frame(
+      ts_in_domain_mrid = "10YDE-VE-------2",
+      ts_registered_resource_mrid = "11WD7BELLE-K--O",
+      ts_point_quantity = 1
+    )
+    testthat::expect_warning(
+      object = result <- add_eic_names(tbl = tbl),
+      regexp = "EIC names could not be added"
+    ) |>
+      suppressWarnings()
+    testthat::expect_identical(object = nrow(result), expected = 1L)
+    testthat::expect_identical(
+      object = result$ts_in_domain_name,
+      expected = NA_character_
+    )
+    testthat::expect_identical(
+      object = result$ts_registered_resource_name,
+      expected = NA_character_
+    )
+    testthat::expect_identical(object = result$ts_point_quantity, expected = 1)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_eic_names() retries the download after a failure",
+  code = {
+    m$reset()
+    downloads <- 0L
+    fake_eic <- data.frame(
+      eic_code = "10YDE-VE-------2",
+      eic_long_name = "50Hertz Transmission"
+    )
+    testthat::local_mocked_bindings(
+      get_eiccodes = \(...) {
+        downloads <<- downloads + 1L
+        if (downloads == 1L) NULL else fake_eic
+      },
+      .package = "entsoeapi"
+    )
+    tbl <- data.frame(ts_in_domain_mrid = "10YDE-VE-------2")
+    testthat::expect_warning(
+      object = first <- add_eic_names(tbl = tbl),
+      regexp = "Y_eicCodes.csv"
+    )
+    testthat::expect_identical(
+      object = first$ts_in_domain_name,
+      expected = NA_character_
+    )
+    testthat::expect_no_warning(object = second <- add_eic_names(tbl = tbl))
+    testthat::expect_identical(
+      object = second$ts_in_domain_name,
+      expected = "50Hertz Transmission"
+    )
+    testthat::expect_identical(object = downloads, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
   desc = "add_eic_names() adds names for additional domain mrid columns",
   code = {
     m$reset()

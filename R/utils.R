@@ -140,6 +140,8 @@ as_tbl <- function(df) {
 #' @param loud if TRUE emits CLI messages. Defaults to TRUE.
 #'
 #' @return The cached or freshly computed value associated with `key`.
+#'   A `NULL` value (a failed download) is returned but not cached, so the
+#'   next call tries again instead of reusing the failure.
 #'
 #' @importFrom cli cli_alert_info cli_h1
 #'
@@ -153,7 +155,7 @@ cache_get_or_compute <- function(key, compute_fn, label, loud = TRUE) {
   } else {
     if (loud) cli_alert_info("downloading {label} ...")
     val <- compute_fn()
-    cache$set(key = key, value = val)
+    if (!is.null(val)) cache$set(key = key, value = val)
     val
   }
 }
@@ -2382,7 +2384,7 @@ add_type_names <- function(tbl) {
 #'
 #' @return A tibble with columns `ts_registered_resource_mrid` and
 #'   `ts_registered_resource_name`, derived from `resource_object_eic()` and
-#'   cached in memory.
+#'   cached in memory, or `NULL` when the EIC file could not be downloaded.
 #'
 #' @importFrom dplyr rename_with rename
 #' @importFrom snakecase to_snake_case
@@ -2396,7 +2398,9 @@ get_resource_object_eic <- function() {
     key = "resource_object_eic_name_key",
     label = "resource_object_eic table",
     compute_fn = function() {
-      resource_object_eic() |>
+      eic_tbl <- resource_object_eic()
+      if (is.null(eic_tbl)) return(NULL)
+      eic_tbl |>
         subset(select = c("eic_code", "eic_long_name")) |>
         rename_with(to_snake_case) |>
         rename(
@@ -2405,6 +2409,25 @@ get_resource_object_eic <- function() {
         )
     }
   )
+}
+
+
+#' @title
+#' warn that EIC names could not be added
+#'
+#' @param file Character scalar. The EIC file whose download failed.
+#'
+#' @return `NULL`, invisibly. Called for its side effect (a warning).
+#'
+#' @importFrom cli cli_warn
+#'
+#' @noRd
+warn_eic_names_missing <- function(file) {
+  cli_warn(c(
+    "The EIC names could not be added: {.file {file}} could not be downloaded.",
+    "i" = "The {.code *_name} columns are {.code NA}; the next query retries."
+  ))
+  invisible(NULL)
 }
 
 
@@ -2431,6 +2454,13 @@ add_eic_names <- function(tbl) {
   # special case: ts_registered_resource_mrid uses a different lookup table
   if ("ts_registered_resource_mrid" %in% names(tbl)) {
     resource_object_eic <- get_resource_object_eic()
+    if (is.null(resource_object_eic)) {
+      warn_eic_names_missing(file = "W_eicCodes.csv")
+      resource_object_eic <- data.frame(
+        ts_registered_resource_mrid = character(0L),
+        ts_registered_resource_name = character(0L)
+      )
+    }
     affected_cols <- c(affected_cols, "ts_registered_resource_mrid")
     tbl <- tbl |>
       select(!any_of("ts_registered_resource_name")) |>
@@ -2481,10 +2511,12 @@ add_eic_names <- function(tbl) {
       key = "area_eic_name_key",
       label = "area_eic_name table",
       compute_fn = \() {
-        fetch_eic_csv(
+        eic_tbl <- fetch_eic_csv(
           csv_file = "Y_eicCodes.csv",
           cache_key = "area_eic_df_key"
-        ) |>
+        )
+        if (is.null(eic_tbl)) return(NULL)
+        eic_tbl |>
           subset(select = c("eic_code", "eic_long_name")) |>
           mutate(
             eic_name = str_c( # nolint: object_usage_linter.
@@ -2497,6 +2529,13 @@ add_eic_names <- function(tbl) {
       },
       loud = FALSE
     )
+    if (is.null(area_eic_name)) {
+      warn_eic_names_missing(file = "Y_eicCodes.csv")
+      area_eic_name <- data.frame(
+        eic_code = character(0L),
+        eic_name = character(0L)
+      )
+    }
 
     for (spec in eic_specs[specs_idx]) {
       tbl <- lookup_merge(
@@ -2506,7 +2545,9 @@ add_eic_names <- function(tbl) {
         to_cols = spec
       )
     }
-    cli_alert_success("Additional eic names have been added!")
+    if (nrow(area_eic_name) > 0L) {
+      cli_alert_success("Additional eic names have been added!")
+    }
   }
 
   tbl

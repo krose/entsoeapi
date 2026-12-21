@@ -1,3 +1,18 @@
+# entsoeapi v1.3.3 (unreleased)
+
+## New functionality
+
+- None.
+
+## Changes
+
+- A failed download of a public EIC code file is no longer cached. Previously the failure was stored as the table, so every following query in the session (and, with `entsoeapi.cache_dir` set, for up to `entsoeapi.cache_max_age` seconds across sessions) failed with "argument "subset" is missing, with no default". The next call now downloads the file again.
+- When the EIC names cannot be downloaded, tidy queries still return their data: the `*_name` columns are `NA` and a warning says which file failed. Previously the whole query failed.
+
+## Miscellaneous
+
+- None.
+
 # entsoeapi v1.3.2 (2026-12-20)
 
 ## New functionality
