@@ -1707,13 +1707,42 @@ testthat::test_that(
       policies$retry_is_transient(httr2::response(status_code = status))
     }
     testthat::expect_true(object = is_transient(503L))
+    testthat::expect_true(object = is_transient(527L))
     testthat::expect_true(object = is_transient(599L))
     testthat::expect_false(object = is_transient(401L))
     testthat::expect_false(object = is_transient(404L))
+    testthat::expect_true(object = policies$retry_on_failure)
     testthat::expect_identical(
       object = policies$retry_backoff(1L),
       expected = 0
     )
+  }
+)
+
+
+testthat::test_that(
+  desc = "build_api_req() retries busy answers and failures",
+  code = {
+    req <- build_api_req(
+      url = "https://example.com/api?q=1",
+      security_token = .test_token
+    )
+    testthat::expect_equal(
+      object = req$options$timeout_ms,
+      expected = .req_timeout * 1000
+    )
+    policies <- req$policies
+    testthat::expect_identical(object = policies$retry_max_tries, expected = 3L)
+    testthat::expect_true(object = policies$retry_on_failure)
+    is_transient <- \(status) {
+      policies$retry_is_transient(httr2::response(status_code = status))
+    }
+    for (status in c(503L, 527L, 599L)) {
+      testthat::expect_true(object = is_transient(status))
+    }
+    for (status in c(200L, 400L, 401L, 404L, 500L)) {
+      testthat::expect_false(object = is_transient(status))
+    }
   }
 )
 
@@ -2904,6 +2933,62 @@ testthat::test_that(
       object = vapply(result, xml2::xml_text, character(1L)),
       expected = as.character(1:5)
     )
+  }
+)
+
+
+# req_perform_parallel() does not retry a failure (timeout, dropped
+# connection) but returns it as a condition (on_error = "continue"), so
+# api_req_multi() retries those requests one by one. httr2's response mocking
+# re-throws an error raised inside a parallel batch, so the batch is replaced
+# here by one that returns a timeout for q=3, as a real batch would.
+testthat::test_that(
+  desc = "api_req_multi() retries a request that failed in the parallel batch",
+  code = {
+    xml_resp <- \(req) {
+      httr2::response(
+        status_code = 200L,
+        url = req$url,
+        headers = list("content-type" = "text/xml"),
+        body = charToRaw(
+          sprintf("<doc><q>%s</q></doc>", sub(".*q=", "", req$url))
+        )
+      )
+    }
+    timeout_error <- structure(
+      class = c("httr2_failure", "httr2_error", "error", "condition"),
+      list(
+        message = "Failed to perform HTTP request.",
+        resp = NULL,
+        parent = structure(
+          class = c("curl_error", "error", "condition"),
+          list(message = "Timeout was reached")
+        )
+      )
+    )
+    testthat::local_mocked_bindings(
+      req_perform_parallel = \(reqs, ...) {
+        lapply(X = reqs, FUN = \(req) {
+          if (grepl("q=3$", req$url)) timeout_error else xml_resp(req)
+        })
+      }
+    )
+    retried <- c()
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        retried <<- c(retried, sub(".*q=", "", req$url))
+        xml_resp(req)
+      }
+    )
+    result <- entsoeapi:::api_req_multi(
+      query_strings = paste0("q=", 1:5),
+      security_token = .test_token
+    )
+    testthat::expect_identical(
+      object = vapply(result, xml2::xml_text, character(1L)),
+      expected = as.character(1:5)
+    )
+    testthat::expect_identical(object = retried, expected = "3")
   }
 )
 

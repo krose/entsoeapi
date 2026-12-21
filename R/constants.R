@@ -2,6 +2,10 @@
 .api_domain <- "web-api.tp.entsoe.eu/"
 .api_name <- "api?"
 .req_timeout <- 60
+# HTTP statuses the API answers while busy: retried by the data requests and
+# the provider probe (599 is the gateway's "connect timeout", 527 an
+# "unexpected interruption of server connection")
+.transient_status <- c(503L, 527L, 599L)
 .req_per_minute <- 300
 .max_age <- 3600
 .pd_scheme <- "https://"

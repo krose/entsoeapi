@@ -1302,7 +1302,8 @@ xml_error_reason <- function(resp) {
 #' @param security_token Character scalar. The ENTSO-E API security token.
 #'
 #' @return An `httr2_request` with user agent, token header, timeout,
-#'   retry on HTTP 503 and a client-side rate limit.
+#'   a client-side rate limit and up to 3 tries on a busy answer (HTTP 503,
+#'   527, 599) or a failure (timeout, dropped connection).
 #'
 #' @importFrom httr2 request req_user_agent req_verbose req_timeout
 #' @importFrom httr2 req_retry req_headers req_throttle resp_status
@@ -1329,7 +1330,10 @@ build_api_req <- function(url, security_token) {
     ) |>
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
+      retry_on_failure = TRUE,
+      is_transient = \(resp) {
+        resp_status(resp) %in% .transient_status # nolint: object_usage_linter.
+      },
       backoff = \(x) runif(n = 1L, min = 5, max = 15)
     )
 }
@@ -1414,13 +1418,24 @@ api_req_multi <- function(query_strings, security_token) {
   cli_h1("API calls ({length(urls)}, max. {max_parallel} in parallel)")
   for (url in urls) cli_alert("{url}&securityToken=<...>")
 
-  resps <- urls |>
-    lapply(FUN = build_api_req, security_token = security_token) |>
-    req_perform_parallel(
-      on_error = "continue",
-      progress = FALSE,
-      max_active = max_parallel
-    )
+  reqs <- lapply(X = urls, FUN = build_api_req, security_token = security_token)
+  resps <- req_perform_parallel(
+    reqs = reqs,
+    on_error = "continue",
+    progress = FALSE,
+    max_active = max_parallel
+  )
+
+  # req_perform_parallel() retries a busy answer (HTTP 503, 527, 599), but not
+  # a failure such as a timeout or a dropped connection: retry those requests
+  # one by one, which does
+  failed <- which(
+    vapply(X = resps, FUN = inherits, FUN.VALUE = TRUE, what = "httr2_failure")
+  )
+  for (i in failed) {
+    retried <- req_perform_safe(req = reqs[[i]])
+    resps[[i]] <- if (is.null(retried$error)) retried$result else retried$error
+  }
 
   # failed requests come back as condition objects
   lapply(
@@ -3058,9 +3073,10 @@ probe_backoff <- function() {
 #' intended as an `@examplesIf` guard in package documentation.
 #'
 #' The probe is as patient as the package's data requests: it waits up to
-#' 60 seconds for an answer and retries up to 3 times when the API answers
-#' 503 or 599 (its gateway's "connect timeout"), which happens while the API
-#' is busy. Rejecting the dummy token can take 30-45 seconds on a busy day.
+#' 60 seconds for an answer and tries up to 3 times when the API answers
+#' 503, 527 or 599 (its gateway's "connect timeout"), which happens while the
+#' API is busy, or when the request times out or the connection drops.
+#' Rejecting the dummy token can take 30-45 seconds on a busy day.
 #' Its result is cached for the rest of the R session, per API address, so
 #' that many examples or tests in a row cost only one probe. Use
 #' `use_cache = FALSE` to probe again.
@@ -3101,7 +3117,10 @@ there_is_provider <- function(
     req_timeout(seconds = .req_timeout) |> # nolint: object_usage_linter.
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
+      retry_on_failure = TRUE,
+      is_transient = \(resp) {
+        resp_status(resp) %in% .transient_status # nolint: object_usage_linter.
+      },
       backoff = \(x) probe_backoff()
     )
   resp <- req_perform_safe(req = req)

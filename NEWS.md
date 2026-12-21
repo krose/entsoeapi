@@ -9,6 +9,7 @@
 - A failed download of a public EIC code file is no longer cached. Previously the failure was stored as the table, so every following query in the session (and, with `entsoeapi.cache_dir` set, for up to `entsoeapi.cache_max_age` seconds across sessions) failed with "argument "subset" is missing, with no default". The next call now downloads the file again.
 - When the EIC names cannot be downloaded, tidy queries still return their data: the `*_name` columns are `NA` and a warning says which file failed. Previously the whole query failed.
 - `there_is_provider()` is as patient as the data requests: it waits up to 60 seconds (was 30) and retries a 503 or 599 answer up to 3 times (was no retry). The API can take 35-45 seconds to reject the probe's dummy token, and its gateway answers 599 while busy, so the probe often reported a working API as unreachable, which skipped every live test and `@examplesIf` example of the session.
+- API requests also retry an HTTP 527 ("Unexpected interruption of server connection") and a request that times out or loses its connection, up to 3 tries in all (a request that fails inside a parallel batch gets one more), as they already did for 503 and 599. Requests sent in parallel are retried one by one when they fail this way, because `httr2::req_perform_parallel()` does not retry failures. `there_is_provider()` follows the same rules.
 
 ## Miscellaneous
 
