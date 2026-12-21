@@ -1,4 +1,4 @@
-# entsoeapi v1.3.3 (unreleased)
+# entsoeapi v1.3.3 (2026-12-21)
 
 ## New functionality
 
