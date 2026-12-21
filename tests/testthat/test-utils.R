@@ -1676,6 +1676,57 @@ testthat::test_that(
 )
 
 
+# httr2 returns a mocked response before its retry loop, so the retries
+# themselves cannot be exercised here; check the policy the probe sets instead
+testthat::test_that(
+  desc = "there_is_provider() waits and retries like the data requests",
+  code = {
+    testthat::local_mocked_bindings(probe_backoff = \() 0)
+    probe_req <- NULL
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        probe_req <<- req
+        httr2::response(
+          status_code = 401L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw("Unauthorized")
+        )
+      }
+    )
+    testthat::expect_true(object = there_is_provider(use_cache = FALSE))
+    testthat::expect_equal(
+      object = probe_req$options$timeout_ms,
+      expected = .req_timeout * 1000
+    )
+    policies <- probe_req$policies
+    testthat::expect_identical(
+      object = policies$retry_max_tries,
+      expected = 3L
+    )
+    is_transient <- \(status) {
+      policies$retry_is_transient(httr2::response(status_code = status))
+    }
+    testthat::expect_true(object = is_transient(503L))
+    testthat::expect_true(object = is_transient(599L))
+    testthat::expect_false(object = is_transient(401L))
+    testthat::expect_false(object = is_transient(404L))
+    testthat::expect_identical(
+      object = policies$retry_backoff(1L),
+      expected = 0
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "probe_backoff() waits 5 to 15 seconds",
+  code = {
+    waits <- replicate(n = 50L, expr = probe_backoff())
+    testthat::expect_true(object = all(waits >= 5 & waits <= 15))
+  }
+)
+
+
 testthat::test_that(
   desc = "there_is_provider() returns FALSE on network/curl error",
   code = {

@@ -3031,6 +3031,23 @@ extract_response <- function(
 
 
 #' @title
+#' Seconds to wait before retrying the API probe
+#'
+#' @description
+#' The same random 5-15 second pause the data requests use between retries.
+#' A separate function so that tests can replace it with 0.
+#'
+#' @return A single number of seconds.
+#'
+#' @importFrom stats runif
+#'
+#' @noRd
+probe_backoff <- function() {
+  runif(n = 1L, min = 5, max = 15)
+}
+
+
+#' @title
 #' Check if the ENTSO-E API provider is reachable
 #'
 #' @description
@@ -3040,9 +3057,13 @@ extract_response <- function(
 #' is no internet connection or when the server is unreachable. Primarily
 #' intended as an `@examplesIf` guard in package documentation.
 #'
-#' The probe waits up to 30 seconds for an answer. Its result is cached for
-#' the rest of the R session, per API address, so that many examples or tests
-#' in a row cost only one probe. Use `use_cache = FALSE` to probe again.
+#' The probe is as patient as the package's data requests: it waits up to
+#' 60 seconds for an answer and retries up to 3 times when the API answers
+#' 503 or 599 (its gateway's "connect timeout"), which happens while the API
+#' is busy. Rejecting the dummy token can take 30-45 seconds on a busy day.
+#' Its result is cached for the rest of the R session, per API address, so
+#' that many examples or tests in a row cost only one probe. Use
+#' `use_cache = FALSE` to probe again.
 #'
 #' @param api_scheme Character. URL scheme, default `"https://"`.
 #' @param api_domain Character. API host, default `"web-api.tp.entsoe.eu/"`.
@@ -3072,11 +3093,17 @@ there_is_provider <- function(
   if (isTRUE(use_cache) && exists(x = url, envir = provider_cache)) {
     return(get(x = url, envir = provider_cache))
   }
+  # same timeout and retry policy as the data requests, so the probe does not
+  # report "unreachable" when a real request would still succeed
   req <- url |>
     request() |>
     req_user_agent(string = user_agent_string) |>
-    req_timeout(seconds = 30L) |>
-    req_retry(max_tries = 1L)
+    req_timeout(seconds = .req_timeout) |> # nolint: object_usage_linter.
+    req_retry(
+      max_tries = 3L,
+      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
+      backoff = \(x) probe_backoff()
+    )
   resp <- req_perform_safe(req = req)
   reachable <- !is.null(resp$error$resp) &&
     resp_status(resp$error$resp) == 401L

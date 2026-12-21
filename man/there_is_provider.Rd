@@ -32,9 +32,13 @@ endpoint is up but the dummy token was rejected). Returns \code{FALSE} when ther
 is no internet connection or when the server is unreachable. Primarily
 intended as an \verb{@examplesIf} guard in package documentation.
 
-The probe waits up to 30 seconds for an answer. Its result is cached for
-the rest of the R session, per API address, so that many examples or tests
-in a row cost only one probe. Use \code{use_cache = FALSE} to probe again.
+The probe is as patient as the package's data requests: it waits up to
+60 seconds for an answer and retries up to 3 times when the API answers
+503 or 599 (its gateway's "connect timeout"), which happens while the API
+is busy. Rejecting the dummy token can take 30-45 seconds on a busy day.
+Its result is cached for the rest of the R session, per API address, so
+that many examples or tests in a row cost only one probe. Use
+\code{use_cache = FALSE} to probe again.
 }
 \examples{
 there_is_provider()
