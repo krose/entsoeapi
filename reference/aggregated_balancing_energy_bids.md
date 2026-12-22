@@ -87,8 +87,20 @@ df <- entsoeapi::aggregated_balancing_energy_bids(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A24&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Tue, 22 Dec 2026 12:06:01 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 14s for retry backoff ■■■                             
+#> Waiting 14s for retry backoff ■■■■■■■■                        
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 21:54:53 GMT
+#> <- Date: Tue, 22 Dec 2026 12:06:33 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -117,7 +129,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "…
 #> $ ts_business_type_def            <chr> "Aggregated energy data", "Aggregated energy data", "Aggregated energy data", …
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-20 21:54:53, 2026-12-20 21:54:53, 2026-12-20 21:54:53, 2026-12-20 21:…
+#> $ created_date_time               <dttm> 2026-12-22 12:06:33, 2026-12-22 12:06:33, 2026-12-22 12:06:33, 2026-12-22 12:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M…
 #> $ ts_time_interval_start          <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:…

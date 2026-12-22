@@ -79,30 +79,8 @@ df <- entsoeapi::financial_expenses_and_income(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A87&controlArea_Domain=10YCZ-CEPS-----N&periodStart=202201312300&periodEnd=202202282300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 22:10:11 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 10s for retry backoff ■■■■                            
-#> Waiting 10s for retry backoff ■■■■■■■■■                       
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 22:10:26 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 10s for retry backoff ■■■■                            
-#> Waiting 10s for retry backoff ■■■■■■■■■                       
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■             
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:11:00 GMT
+#> <- Date: Tue, 22 Dec 2026 12:17:05 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -112,7 +90,7 @@ df <- entsoeapi::financial_expenses_and_income(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_190116546402/001-FINANCIAL_EXPENSES_AND_INCOME_FOR_BALANCING_R3202201312300-202202282300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c377fe9d4/001-FINANCIAL_EXPENSES_AND_INCOME_FOR_BALANCING_R3202201312300-202202282300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -132,7 +110,7 @@ dplyr::glimpse(df)
 #> $ financial_price_direction_def <chr> "UP", "DOWN"
 #> $ ts_business_type              <chr> "A99", "A99"
 #> $ ts_business_type_def          <chr> "Financial information", "Financial information"
-#> $ created_date_time             <dttm> 2026-12-20 22:11:00, 2026-12-20 22:11:00
+#> $ created_date_time             <dttm> 2026-12-22 12:17:05, 2026-12-22 12:17:05
 #> $ revision_number               <dbl> 1, 1
 #> $ ts_resolution                 <chr> "P1M", "P1M"
 #> $ ts_time_interval_start        <dttm> 2022-01-31 23:00:00, 2022-01-31 23:00:00

@@ -85,7 +85,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> → https://web-api.tp.entsoe.eu/api?In_Domain=10YDE-VE-------2&documentType=A73&processType=A16&psrType=B04&periodStart=202002042300&periodEnd=202002052300&securityToken=<...>
 #> → https://web-api.tp.entsoe.eu/api?In_Domain=10YDE-VE-------2&documentType=A73&processType=A16&psrType=B05&periodStart=202002042300&periodEnd=202002052300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:13:59 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:20 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -96,7 +96,18 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:24 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:35 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202001302300-202001312300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Tue, 22 Dec 2026 12:19:35 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -107,18 +118,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:24 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
-#> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202001312300-202002012300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:28 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:36 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -128,36 +128,30 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 22:14:29 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:51 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:37 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202001312300-202002012300.xml"
 #> <- Content-Encoding: gzip
 #> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:52 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:40 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002012300-202002022300.xml"
 #> <- Content-Encoding: gzip
 #> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:53 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:50 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -168,7 +162,40 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:14:54 GMT
+#> <- Date: Tue, 22 Dec 2026 12:19:51 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Tue, 22 Dec 2026 12:19:51 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Tue, 22 Dec 2026 12:19:55 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Tue, 22 Dec 2026 12:19:55 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -179,18 +206,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:15:05 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
-#> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:15:21 GMT
+#> <- Date: Tue, 22 Dec 2026 12:20:08 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -201,8 +217,118 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> Error in extract_response(content = en_cont_list, tidy_output = tidy_output): Timeout was reached [web-api.tp.entsoe.eu]: Operation timed out after 60002 milliseconds with 0 bytes received
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ response has arrived
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> 
+#> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
+#> ℹ pulling resource_object_eic table from cache
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 
 dplyr::glimpse(df)
-#> function (x, df1, df2, ncp, log = FALSE)  
+#> Rows: 2,039
+#> Columns: 27
+#> $ ts_in_bidding_zone_domain_mrid  <chr> "10YDE-VE-------2", "10YDE-VE-------2", "10YDE-VE-------2", "10YDE-VE-------2"…
+#> $ ts_in_bidding_zone_domain_name  <chr> "Germany 50Hertz", "Germany 50Hertz", "Germany 50Hertz", "Germany 50Hertz", "G…
+#> $ ts_mkt_psr_type_psr_mrid        <chr> "11W0-0000-0103-9", "11W0-0000-0103-9", "11W0-0000-0103-9", "11W0-0000-0103-9"…
+#> $ ts_mkt_psr_type_psr_name        <chr> "Lichterfelde GUD", "Lichterfelde GUD", "Lichterfelde GUD", "Lichterfelde GUD"…
+#> $ ts_registered_resource_mrid     <chr> "11WD8LICH5G----1", "11WD8LICH5G----1", "11WD8LICH5G----1", "11WD8LICH5G----1"…
+#> $ ts_registered_resource_name     <chr> "Lichterfelde", "Lichterfelde", "Lichterfelde", "Lichterfelde", "Lichterfelde"…
+#> $ type                            <chr> "A73", "A73", "A73", "A73", "A73", "A73", "A73", "A73", "A73", "A73", "A73", "…
+#> $ type_def                        <chr> "Actual generation", "Actual generation", "Actual generation", "Actual generat…
+#> $ process_type                    <chr> "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "A16", "…
+#> $ process_type_def                <chr> "Realised", "Realised", "Realised", "Realised", "Realised", "Realised", "Reali…
+#> $ ts_object_aggregation           <chr> "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "A06", "…
+#> $ ts_object_aggregation_def       <chr> "Resource Object", "Resource Object", "Resource Object", "Resource Object", "R…
+#> $ ts_business_type                <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
+#> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
+#> $ ts_mkt_psr_type                 <chr> "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "…
+#> $ ts_mkt_psr_type_def             <chr> "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil …
+#> $ created_date_time               <dttm> 2026-12-22 12:19:18, 2026-12-22 12:19:18, 2026-12-22 12:19:18, 2026-12-22 12:…
+#> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
+#> $ time_period_time_interval_start <dttm> 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:…
+#> $ time_period_time_interval_end   <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
+#> $ ts_resolution                   <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M…
+#> $ ts_time_interval_start          <dttm> 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:…
+#> $ ts_time_interval_end            <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
+#> $ ts_mrid                         <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, …
+#> $ ts_point_dt_start               <dttm> 2020-01-30 23:00:00, 2020-01-31 00:00:00, 2020-01-31 01:00:00, 2020-01-31 02:…
+#> $ ts_point_quantity               <dbl> 200.750, 201.000, 200.500, 200.500, 200.750, 200.750, 200.500, 201.000, 200.75…
+#> $ ts_quantity_measure_unit_name   <chr> "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "MAW", "…
 ```

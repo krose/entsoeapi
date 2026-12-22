@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,9 +36,28 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.2/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.3.3" id="entsoeapi-v133-2026-12-21">entsoeapi v1.3.3 (2026-12-21)<a class="anchor" aria-label="anchor" href="#entsoeapi-v133-2026-12-21"></a></h2>
+<div class="section level3">
+<h3 id="new-functionality-1-3-3">New functionality<a class="anchor" aria-label="anchor" href="#new-functionality-1-3-3"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-1-3-3">Changes<a class="anchor" aria-label="anchor" href="#changes-1-3-3"></a></h3>
+<ul><li>A failed download of a public EIC code file is no longer cached. Previously the failure was stored as the table, so every following query in the session (and, with <code>entsoeapi.cache_dir</code> set, for up to <code>entsoeapi.cache_max_age</code> seconds across sessions) failed with “argument”subset” is missing, with no default”. The next call now downloads the file again.</li>
+<li>When the EIC names cannot be downloaded, tidy queries still return their data: the <code>*_name</code> columns are <code>NA</code> and a warning says which file failed. Previously the whole query failed.</li>
+<li>
+<code><a href="../reference/there_is_provider.html">there_is_provider()</a></code> is as patient as the data requests: it waits up to 60 seconds (was 30) and retries a 503 or 599 answer up to 3 times (was no retry). The API can take 35-45 seconds to reject the probe’s dummy token, and its gateway answers 599 while busy, so the probe often reported a working API as unreachable, which skipped every live test and <code>@examplesIf</code> example of the session.</li>
+<li>API requests also retry an HTTP 527 (“Unexpected interruption of server connection”) and a request that times out or loses its connection, up to 3 tries in all (a request that fails inside a parallel batch gets one more), as they already did for 503 and 599. Requests sent in parallel are retried one by one when they fail this way, because <code><a href="https://httr2.r-lib.org/reference/req_perform_parallel.html" class="external-link">httr2::req_perform_parallel()</a></code> does not retry failures. <code><a href="../reference/there_is_provider.html">there_is_provider()</a></code> follows the same rules.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="miscellaneous-1-3-3">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous-1-3-3"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.2" id="entsoeapi-v132-2026-12-20">entsoeapi v1.3.2 (2026-12-20)<a class="anchor" aria-label="anchor" href="#entsoeapi-v132-2026-12-20"></a></h2>
 <div class="section level3">

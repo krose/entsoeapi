@@ -90,21 +90,9 @@ df <- entsoeapi::outages_both(
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A80&biddingZone_Domain=10YFR-RTE------C&periodStart=202612202300&periodEnd=202612212300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Sun, 20 Dec 2026 22:27:05 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 13s for retry backoff ■■■                             
-#> Waiting 13s for retry backoff ■■■■■■■                         
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> → https://web-api.tp.entsoe.eu/api?documentType=A80&biddingZone_Domain=10YFR-RTE------C&periodStart=202612222300&periodEnd=202612232300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:27:57 GMT
+#> <- Date: Tue, 22 Dec 2026 12:26:28 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -114,60 +102,76 @@ df <- entsoeapi::outages_both(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_201803250000-203408312200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202002220100-209912310100.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/003-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202006292130-209912310100.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/004-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202103312200-202712312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/005-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202603300500-202712171600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/006-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604010545-202707021500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/007-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202707021500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/008-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202710011500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/009-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202710011500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/010-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604070545-202710311600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/011-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604241500-202709021500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/012-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202605290500-202705111500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/013-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606152200-202702122300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/014-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606192100-202701252200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/015-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606290500-202804251500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/016-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202607152200-202701042300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/017-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202608282200-202612302200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/018-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202608312200-209912302300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/019-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609112200-202702282300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/020-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609140530-202712311600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/021-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609171500-202612312200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/022-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609182100-202612252200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/023-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609182200-202701062300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/024-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609210500-202704161500.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/025-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609252100-202701312200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/026-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609252200-202709102200.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/027-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611020600-202612311600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/028-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611160600-202903221600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/029-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611202130-202706162100.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/030-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611202300-202703022300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/031-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611252300-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/032-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611252300-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/033-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/034-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/035-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/036-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/037-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612070600-202612231600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/038-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612091400-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/039-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612091400-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/040-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612101600-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/041-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612101600-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/042-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612140700-202612311600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/043-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612152300-202612222300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/044-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612162300-202612220300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/045-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612181600-202612220000.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/046-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612201300-202612221700.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/047-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612201500-202612210030.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/048-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612202200-202701251600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/049-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612210645-202612241600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/050-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612210700-202612231630.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/051-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612211230-202612211600.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/052-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202512312300-202612312300.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/053-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606241300-202812311400.xml has been read in
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d8926fc/054-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611031730-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_201803250000-203408312200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202002220100-209912310100.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/003-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202006292130-209912310100.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/004-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202103312200-202712312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/005-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202603300500-202712171600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/006-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604010545-202707021500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/007-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202707021500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/008-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202710011500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/009-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604060545-202710011500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/010-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604070545-202710311600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/011-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202604241500-202709021500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/012-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202605290500-202705111500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/013-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606152200-202702122300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/014-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606192100-202701252200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/015-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606290500-202804251500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/016-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202607152200-202701042300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/017-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202608282200-202612302200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/018-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202608312200-209912302300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/019-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609112200-202702282300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/020-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609140530-202712311600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/021-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609171500-202612312200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/022-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609182100-202701032200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/023-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609182200-202701062300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/024-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609210500-202704161500.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/025-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609252100-202701312200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/026-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202609252200-202709102200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/027-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611020600-202612311600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/028-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611160600-202903221600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/029-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611202130-202706162100.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/030-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611202300-202703022300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/031-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611252300-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/032-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611252300-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/033-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/034-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/035-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/036-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611260930-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/037-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612070600-202612241600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/038-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612091400-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/039-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612091400-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/040-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612101600-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/041-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612101600-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/042-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612140700-202612311600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/043-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612202200-202701251600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/044-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612210645-202612241600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/045-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612210700-202612231630.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/046-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612220700-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/047-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612222200-202612230700.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/048-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612222300-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/049-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230130-202612230200.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/050-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230330-202612230400.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/051-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230600-202612230800.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/052-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230730-202612231100.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/053-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230800-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/054-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612232200-202612240800.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/055-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202512312300-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/056-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202606241300-202812311400.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/057-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202611031730-202612312300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c1d625099/058-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612202342-202612232200.xml has been read in
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -332,11 +336,45 @@ df <- entsoeapi::outages_both(
 #> ✔ Additional definitions have been added!
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612202300&periodEnd=202612212300&securityToken=<...>
-#> Get unavailability of production units error: Timeout was reached [web-api.tp.entsoe.eu]: Operation timed out after 60002 milliseconds with 0 bytes received
+#> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612222300&periodEnd=202612232300&securityToken=<...>
+#> <- HTTP/1.1 200 OK
+#> <- Date: Tue, 22 Dec 2026 12:26:49 GMT
+#> <- Content-Type: application/zip
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: attachment; filename="Unavailability_of_production_and_generation_units_202612152300-202701051600.zip"
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> ✔ response has arrived
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230600-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230700-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/003-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/004-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612231400-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/005-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612152300-202612281100.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c2883d5d9/006-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612211400-202612232300.xml has been read in
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 
 dplyr::glimpse(df)
-#> Rows: 54
+#> Rows: 64
 #> Columns: 28
 #> $ ts_bidding_zone_domain_mrid        <chr> "10YFR-RTE------C", "10YFR-RTE------C", "10YFR-RTE------C", "10YFR-RTE-----…
 #> $ ts_bidding_zone_domain_name        <chr> "France", "France", "France", "France", "France", "France", "France", "Fran…
@@ -358,7 +396,7 @@ dplyr::glimpse(df)
 #> $ created_date_time                  <dttm> 2025-04-10 07:45:20, 2023-11-21 15:05:05, 2023-11-21 15:10:12, 2023-11-21 …
 #> $ reason_code                        <chr> "A95", "A95", "A95", "B20", "B19", "B19", "B19", "B19", "B19", "B19", "B19"…
 #> $ reason_text                        <chr> "Awaiting information - Complementary information", "For more information p…
-#> $ revision_number                    <dbl> 256, 26, 10, 2, 2, 2, 3, 2, 1, 3, 11, 5, 2, 11, 2, 7, 12, 1, 8, 5, 39, 3, 1…
+#> $ revision_number                    <dbl> 256, 26, 10, 2, 2, 2, 3, 2, 1, 3, 11, 5, 2, 11, 2, 7, 12, 1, 8, 5, 39, 4, 1…
 #> $ unavailability_time_interval_start <dttm> 2018-03-25 00:00:00, 2020-02-22 01:00:00, 2020-06-29 21:30:00, 2021-03-31 …
 #> $ unavailability_time_interval_end   <dttm> 2034-08-31 22:00:00, 2099-12-31 01:00:00, 2099-12-31 01:00:00, 2027-12-31 …
 #> $ ts_available_period_resolution     <chr> "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT1M", "PT…

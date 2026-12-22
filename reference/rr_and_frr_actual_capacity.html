@@ -9,7 +9,7 @@ Replacement Reserve (RR)."><meta property="og:image" content="https://krose.gith
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,7 +38,7 @@ Replacement Reserve (RR)."><meta property="og:image" content="https://krose.gith
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Get RR and FRR Actual Capacity (SO GL 188.4 &amp; 189.3)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.2/R/en_balancing.R" class="external-link"><code>R/en_balancing.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/R/en_balancing.R" class="external-link"><code>R/en_balancing.R</code></a></small>
       <div class="d-none name"><code>rr_and_frr_actual_capacity.Rd</code></div>
     </div>
 
@@ -131,37 +131,44 @@ Replacement Reserve (RR).</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> → https://web-api.tp.entsoe.eu/api?documentType=A26&amp;processType=A46&amp;businessType=C78&amp;Area_Domain=10YFR-RTE------C&amp;periodStart=202312312300&amp;periodEnd=202403312200&amp;securityToken=&lt;...&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 599 status code 599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 22:35:17 GMT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: application/json</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Length</span>: 206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 200 OK</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Tue, 22 Dec 2026 12:31:55 GMT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Disposition</span>: inline; filename="FRR and RR Actual Capacity_202312312300-202403312200.xml"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Encoding</span>: gzip</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Strict-Transport-Security</span>: max-age=31536000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Vary</span>: accept-encoding</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">X-Content-Type-Options</span>: nosniff</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 10s for retry backoff <span style="color: #00BB00;">■■■■                            </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 10s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■                      </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 10s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■            </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 10s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 10s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 599 status code 599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 22:35:32 GMT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: application/json</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Length</span>: 206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 7s for retry backoff <span style="color: #00BB00;">■■■■■                           </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 7s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 7s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Waiting 7s for retry backoff <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 599 status code 599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 22:35:44 GMT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: application/json</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Length</span>: 206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- </span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in extract_response(content = en_cont_list, tidy_output = tidy_output):</span> 599: Unable to access service within time limit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> response has arrived</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Additional type names have been added!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Additional eic names have been added!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Additional definitions have been added!</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">df1</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'df1' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Rows: 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Columns: 19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ area_domain_mrid              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10YFR-RTE------C"<span style="color: #949494;">, </span>"10YFR-RTE------C"<span style="color: #949494;">, </span>"10YFR-RTE------C"<span style="color: #949494;">, </span>"10YFR-RTE------C"<span style="color: #949494;">, </span>…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ area_domain_name              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "France"<span style="color: #949494;">, </span>"France"<span style="color: #949494;">, </span>"France"<span style="color: #949494;">, </span>"France"<span style="color: #949494;">, </span>"France"<span style="color: #949494;">, </span>"France"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ type                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A26"<span style="color: #949494;">, </span>"A26"<span style="color: #949494;">, </span>"A26"<span style="color: #949494;">, </span>"A26"<span style="color: #949494;">, </span>"A26"<span style="color: #949494;">, </span>"A26"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ type_def                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Capacity document"<span style="color: #949494;">, </span>"Capacity document"<span style="color: #949494;">, </span>"Capacity document"<span style="color: #949494;">, </span>"Capacity documen…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ process_type                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A46"<span style="color: #949494;">, </span>"A46"<span style="color: #949494;">, </span>"A46"<span style="color: #949494;">, </span>"A46"<span style="color: #949494;">, </span>"A46"<span style="color: #949494;">, </span>"A46"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ process_type_def              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Replacement reserve"<span style="color: #949494;">, </span>"Replacement reserve"<span style="color: #949494;">, </span>"Replacement reserve"<span style="color: #949494;">, </span>"Replacemen…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_flow_direction             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A02"<span style="color: #949494;">, </span>"A02"<span style="color: #949494;">, </span>"A01"<span style="color: #949494;">, </span>"A02"<span style="color: #949494;">, </span>"A01"<span style="color: #949494;">, </span>"A01"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_flow_direction_def         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "DOWN"<span style="color: #949494;">, </span>"DOWN"<span style="color: #949494;">, </span>"UP"<span style="color: #949494;">, </span>"DOWN"<span style="color: #949494;">, </span>"UP"<span style="color: #949494;">, </span>"UP"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_business_type              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "C77"<span style="color: #949494;">, </span>"C79"<span style="color: #949494;">, </span>"C78"<span style="color: #949494;">, </span>"C78"<span style="color: #949494;">, </span>"C77"<span style="color: #949494;">, </span>"C79"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_business_type_def          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Minimum available capacity"<span style="color: #949494;">, </span>"Maximum available capacity"<span style="color: #949494;">, </span>"Average available c…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ created_date_time             <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-22 12:31:55<span style="color: #949494;">, </span>2026-12-22 12:31:55<span style="color: #949494;">, </span>2026-12-22 12:31:55<span style="color: #949494;">, </span>2026-12-22 12:31:…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ revision_number               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_resolution                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_time_interval_start        <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_time_interval_end          <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2024-03-31 22:00:00<span style="color: #949494;">, </span>2024-03-31 22:00:00<span style="color: #949494;">, </span>2024-03-31 22:00:00<span style="color: #949494;">, </span>2024-03-31 22:00:…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_mrid                       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>3<span style="color: #949494;">, </span>4<span style="color: #949494;">, </span>5<span style="color: #949494;">, </span>6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_point_dt_start             <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_point_quantity             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 2462<span style="color: #949494;">, </span>27827<span style="color: #949494;">, </span>9967<span style="color: #949494;">, </span>14423<span style="color: #949494;">, </span>2776<span style="color: #949494;">, </span>21779</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_quantity_measure_unit_name <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "MAW"<span style="color: #949494;">, </span>"MAW"<span style="color: #949494;">, </span>"MAW"<span style="color: #949494;">, </span>"MAW"<span style="color: #949494;">, </span>"MAW"<span style="color: #949494;">, </span>"MAW"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">df2</span> <span class="op">&lt;-</span> <span class="fu">entsoeapi</span><span class="fu">::</span><span class="fu">rr_and_frr_actual_capacity</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  eic <span class="op">=</span> <span class="st">"10YFR-RTE------C"</span>,</span></span>
@@ -174,7 +181,7 @@ Replacement Reserve (RR).</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> → https://web-api.tp.entsoe.eu/api?documentType=A26&amp;processType=A56&amp;businessType=C78&amp;Area_Domain=10YFR-RTE------C&amp;periodStart=202312312300&amp;periodEnd=202403312200&amp;securityToken=&lt;...&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 200 OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Sun, 20 Dec 2026 22:36:15 GMT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Tue, 22 Dec 2026 12:32:18 GMT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span>
@@ -202,7 +209,7 @@ Replacement Reserve (RR).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_flow_direction_def         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "DOWN"<span style="color: #949494;">, </span>"DOWN"<span style="color: #949494;">, </span>"UP"<span style="color: #949494;">, </span>"DOWN"<span style="color: #949494;">, </span>"UP"<span style="color: #949494;">, </span>"UP"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_business_type              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "C77"<span style="color: #949494;">, </span>"C79"<span style="color: #949494;">, </span>"C78"<span style="color: #949494;">, </span>"C78"<span style="color: #949494;">, </span>"C77"<span style="color: #949494;">, </span>"C79"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_business_type_def          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Minimum available capacity"<span style="color: #949494;">, </span>"Maximum available capacity"<span style="color: #949494;">, </span>"Average available c…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ created_date_time             <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-20 22:36:15<span style="color: #949494;">, </span>2026-12-20 22:36:15<span style="color: #949494;">, </span>2026-12-20 22:36:15<span style="color: #949494;">, </span>2026-12-20 22:36:…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ created_date_time             <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-22 12:32:17<span style="color: #949494;">, </span>2026-12-22 12:32:17<span style="color: #949494;">, </span>2026-12-22 12:32:17<span style="color: #949494;">, </span>2026-12-22 12:32:…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ revision_number               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_resolution                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"<span style="color: #949494;">, </span>"P3M"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_time_interval_start        <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:00<span style="color: #949494;">, </span>2023-12-31 23:00:…</span>

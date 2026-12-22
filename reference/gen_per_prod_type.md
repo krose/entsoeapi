@@ -73,8 +73,20 @@ df <- entsoeapi::gen_per_prod_type(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10YFR-RTE------C&periodStart=202001312300&periodEnd=202002292300&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Tue, 22 Dec 2026 12:20:14 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 13s for retry backoff ■■■                             
+#> Waiting 13s for retry backoff ■■■■■■                          
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■                   
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■            
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:16:21 GMT
+#> <- Date: Tue, 22 Dec 2026 12:20:45 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -106,7 +118,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
 #> $ ts_mkt_psr_type                 <chr> "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "…
 #> $ ts_mkt_psr_type_def             <chr> "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "…
-#> $ created_date_time               <dttm> 2026-12-20 22:16:20, 2026-12-20 22:16:20, 2026-12-20 22:16:20, 2026-12-20 22:…
+#> $ created_date_time               <dttm> 2026-12-22 12:20:45, 2026-12-22 12:20:45, 2026-12-22 12:20:45, 2026-12-22 12:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:…

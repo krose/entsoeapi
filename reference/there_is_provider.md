@@ -7,10 +7,14 @@ returns `TRUE` if the server responds with HTTP 401 Unauthorized
 unreachable. Primarily intended as an `@examplesIf` guard in package
 documentation.
 
-The probe waits up to 30 seconds for an answer. Its result is cached for
-the rest of the R session, per API address, so that many examples or
-tests in a row cost only one probe. Use `use_cache = FALSE` to probe
-again.
+The probe is as patient as the package's data requests: it waits up to
+60 seconds for an answer and tries up to 3 times when the API answers
+503, 527 or 599 (its gateway's "connect timeout"), which happens while
+the API is busy, or when the request times out or the connection drops.
+Rejecting the dummy token can take 30-45 seconds on a busy day. Its
+result is cached for the rest of the R session, per API address, so that
+many examples or tests in a row cost only one probe. Use
+`use_cache = FALSE` to probe again.
 
 ## Usage
 

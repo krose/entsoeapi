@@ -77,8 +77,32 @@ df <- entsoeapi::redispatching_cross_border(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A63&businessType=A46&in_Domain=10YDE-EON------1&out_Domain=10YDE-VE-------2&periodStart=202408312200&periodEnd=202409302200&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Tue, 22 Dec 2026 12:30:19 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 13s for retry backoff ■■■                             
+#> Waiting 13s for retry backoff ■■■■■■■                         
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■                 
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Tue, 22 Dec 2026 12:30:37 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 14s for retry backoff ■■■                             
+#> Waiting 14s for retry backoff ■■■■■■■                         
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■                  
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:34:45 GMT
+#> <- Date: Tue, 22 Dec 2026 12:31:13 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -110,7 +134,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def          <chr> "System Operator redispatching", "System Operator redispatching", "System Operat…
 #> $ ts_mkt_psr_type               <chr> "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A0…
 #> $ ts_mkt_psr_type_def           <chr> "Generation", "Generation", "Generation", "Generation", "Generation", "Generatio…
-#> $ created_date_time             <dttm> 2026-12-20 22:34:45, 2026-12-20 22:34:45, 2026-12-20 22:34:45, 2026-12-20 22:34…
+#> $ created_date_time             <dttm> 2026-12-22 12:31:13, 2026-12-22 12:31:13, 2026-12-22 12:31:13, 2026-12-22 12:31…
 #> $ ts_reason_code                <chr> "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B2…
 #> $ ts_reason_text                <chr> "Load flow overload", "Load flow overload", "Load flow overload", "Load flow ove…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…

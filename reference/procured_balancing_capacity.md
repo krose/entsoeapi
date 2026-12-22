@@ -94,7 +94,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
 #> <- HTTP/1.1 400 Bad Request
-#> <- Date: Sun, 20 Dec 2026 22:33:12 GMT
+#> <- Date: Tue, 22 Dec 2026 12:29:23 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 920
 #> <- Connection: keep-alive
@@ -111,7 +111,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&offset=200&securityToken=<...>
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&offset=300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:33:38 GMT
+#> <- Date: Tue, 22 Dec 2026 12:29:45 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -121,7 +121,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:34:04 GMT
+#> <- Date: Tue, 22 Dec 2026 12:30:03 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -131,7 +131,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:34:05 GMT
+#> <- Date: Tue, 22 Dec 2026 12:30:04 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -141,7 +141,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Sun, 20 Dec 2026 22:34:05 GMT
+#> <- Date: Tue, 22 Dec 2026 12:30:13 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -151,13 +151,13 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_19013d83914d/001-PROCURED_BALANCING_CAPACITY_R3_202312312300-202401012300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c24281772/001-PROCURED_BALANCING_CAPACITY_R3_202312312300-202401012300.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_190130590b4c/001-PROCURED_BALANCING_CAPACITY_R3_202401010500-202401011800.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c59f0ac41/001-PROCURED_BALANCING_CAPACITY_R3_202401010500-202401011800.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_190152a37c5e/001-PROCURED_BALANCING_CAPACITY_R3_202401011400-202401011800.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3ca35b48/001-PROCURED_BALANCING_CAPACITY_R3_202401011400-202401011800.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/RtmppBDiZA/unzipped_1901517fdb4e/001-PROCURED_BALANCING_CAPACITY_R3_202401011600-202401012300.xml has been read in
+#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c7a29c8f5/001-PROCURED_BALANCING_CAPACITY_R3_202401011600-202401012300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -189,7 +189,7 @@ dplyr::glimpse(df)
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
 #> $ ts_mkt_psr_type                 <chr> "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "…
 #> $ ts_mkt_psr_type_def             <chr> "Resource Object", "Resource Object", "Resource Object", "Resource Object", "R…
-#> $ created_date_time               <dttm> 2026-12-20 22:33:38, 2026-12-20 22:33:38, 2026-12-20 22:33:38, 2026-12-20 22:…
+#> $ created_date_time               <dttm> 2026-12-22 12:29:45, 2026-12-22 12:29:45, 2026-12-22 12:29:45, 2026-12-22 12:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M…
 #> $ ts_time_interval_start          <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:…

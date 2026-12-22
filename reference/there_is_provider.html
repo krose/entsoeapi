@@ -4,16 +4,26 @@ TRUE if the server responds with HTTP 401 Unauthorized (meaning the
 endpoint is up but the dummy token was rejected). Returns FALSE when there
 is no internet connection or when the server is unreachable. Primarily
 intended as an @examplesIf guard in package documentation.
-The probe waits up to 30 seconds for an answer. Its result is cached for
-the rest of the R session, per API address, so that many examples or tests
-in a row cost only one probe. Use use_cache = FALSE to probe again."><meta property="og:description" content="Sends a probe request to the ENTSO-E Transparency Platform API and returns
+The probe is as patient as the package's data requests: it waits up to
+60 seconds for an answer and tries up to 3 times when the API answers
+503, 527 or 599 (its gateway's &quot;connect timeout&quot;), which happens while the
+API is busy, or when the request times out or the connection drops.
+Rejecting the dummy token can take 30-45 seconds on a busy day.
+Its result is cached for the rest of the R session, per API address, so
+that many examples or tests in a row cost only one probe. Use
+use_cache = FALSE to probe again."><meta property="og:description" content="Sends a probe request to the ENTSO-E Transparency Platform API and returns
 TRUE if the server responds with HTTP 401 Unauthorized (meaning the
 endpoint is up but the dummy token was rejected). Returns FALSE when there
 is no internet connection or when the server is unreachable. Primarily
 intended as an @examplesIf guard in package documentation.
-The probe waits up to 30 seconds for an answer. Its result is cached for
-the rest of the R session, per API address, so that many examples or tests
-in a row cost only one probe. Use use_cache = FALSE to probe again."><meta property="og:image" content="https://krose.github.io/entsoeapi/logo.svg"></head><body>
+The probe is as patient as the package's data requests: it waits up to
+60 seconds for an answer and tries up to 3 times when the API answers
+503, 527 or 599 (its gateway's &quot;connect timeout&quot;), which happens while the
+API is busy, or when the request times out or the connection drops.
+Rejecting the dummy token can take 30-45 seconds on a busy day.
+Its result is cached for the rest of the R session, per API address, so
+that many examples or tests in a row cost only one probe. Use
+use_cache = FALSE to probe again."><meta property="og:image" content="https://krose.github.io/entsoeapi/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +31,7 @@ in a row cost only one probe. Use use_cache = FALSE to probe again."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +60,7 @@ in a row cost only one probe. Use use_cache = FALSE to probe again."><meta prope
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Check if the ENTSO-E API provider is reachable</h1>
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.2/R/utils.R" class="external-link"><code>R/utils.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/R/utils.R" class="external-link"><code>R/utils.R</code></a></small>
       <div class="d-none name"><code>there_is_provider.Rd</code></div>
     </div>
 
@@ -60,9 +70,14 @@ in a row cost only one probe. Use use_cache = FALSE to probe again."><meta prope
 endpoint is up but the dummy token was rejected). Returns <code>FALSE</code> when there
 is no internet connection or when the server is unreachable. Primarily
 intended as an <code>@examplesIf</code> guard in package documentation.</p>
-<p>The probe waits up to 30 seconds for an answer. Its result is cached for
-the rest of the R session, per API address, so that many examples or tests
-in a row cost only one probe. Use <code>use_cache = FALSE</code> to probe again.</p>
+<p>The probe is as patient as the package's data requests: it waits up to
+60 seconds for an answer and tries up to 3 times when the API answers
+503, 527 or 599 (its gateway's "connect timeout"), which happens while the
+API is busy, or when the request times out or the connection drops.
+Rejecting the dummy token can take 30-45 seconds on a busy day.
+Its result is cached for the rest of the R session, per API address, so
+that many examples or tests in a row cost only one probe. Use
+<code>use_cache = FALSE</code> to probe again.</p>
     </div>
 
     <div class="section level2">
