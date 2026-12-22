@@ -774,6 +774,100 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "cache_get_or_compute() does not cache a NULL (failed) result",
+  code = {
+    m$reset()
+    calls <- 0L
+    compute <- \() {
+      calls <<- calls + 1L
+      if (calls == 1L) NULL else data.frame(x = 1L)
+    }
+    testthat::expect_null(
+      object = cache_get_or_compute(
+        key = "null_test_key", compute_fn = compute, label = "t", loud = FALSE
+      )
+    )
+    testthat::expect_false(object = m$exists(key = "null_test_key"))
+    testthat::expect_identical(
+      object = cache_get_or_compute(
+        key = "null_test_key", compute_fn = compute, label = "t", loud = FALSE
+      ),
+      expected = data.frame(x = 1L)
+    )
+    testthat::expect_true(object = m$exists(key = "null_test_key"))
+    testthat::expect_identical(object = calls, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_eic_names() warns and fills NA when the EIC files fail",
+  code = {
+    m$reset()
+    testthat::local_mocked_bindings(
+      get_eiccodes = \(...) NULL,
+      .package = "entsoeapi"
+    )
+    tbl <- data.frame(
+      ts_in_domain_mrid = "10YDE-VE-------2",
+      ts_registered_resource_mrid = "11WD7BELLE-K--O",
+      ts_point_quantity = 1
+    )
+    testthat::expect_warning(
+      object = result <- add_eic_names(tbl = tbl),
+      regexp = "EIC names could not be added"
+    ) |>
+      suppressWarnings()
+    testthat::expect_identical(object = nrow(result), expected = 1L)
+    testthat::expect_identical(
+      object = result$ts_in_domain_name,
+      expected = NA_character_
+    )
+    testthat::expect_identical(
+      object = result$ts_registered_resource_name,
+      expected = NA_character_
+    )
+    testthat::expect_identical(object = result$ts_point_quantity, expected = 1)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_eic_names() retries the download after a failure",
+  code = {
+    m$reset()
+    downloads <- 0L
+    fake_eic <- data.frame(
+      eic_code = "10YDE-VE-------2",
+      eic_long_name = "50Hertz Transmission"
+    )
+    testthat::local_mocked_bindings(
+      get_eiccodes = \(...) {
+        downloads <<- downloads + 1L
+        if (downloads == 1L) NULL else fake_eic
+      },
+      .package = "entsoeapi"
+    )
+    tbl <- data.frame(ts_in_domain_mrid = "10YDE-VE-------2")
+    testthat::expect_warning(
+      object = first <- add_eic_names(tbl = tbl),
+      regexp = "Y_eicCodes.csv"
+    )
+    testthat::expect_identical(
+      object = first$ts_in_domain_name,
+      expected = NA_character_
+    )
+    testthat::expect_no_warning(object = second <- add_eic_names(tbl = tbl))
+    testthat::expect_identical(
+      object = second$ts_in_domain_name,
+      expected = "50Hertz Transmission"
+    )
+    testthat::expect_identical(object = downloads, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
   desc = "add_eic_names() adds names for additional domain mrid columns",
   code = {
     m$reset()
@@ -1578,6 +1672,86 @@ testthat::test_that(
     testthat::expect_false(
       object = there_is_provider(use_cache = FALSE)
     )
+  }
+)
+
+
+# httr2 returns a mocked response before its retry loop, so the retries
+# themselves cannot be exercised here; check the policy the probe sets instead
+testthat::test_that(
+  desc = "there_is_provider() waits and retries like the data requests",
+  code = {
+    testthat::local_mocked_bindings(probe_backoff = \() 0)
+    probe_req <- NULL
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        probe_req <<- req
+        httr2::response(
+          status_code = 401L,
+          headers = list("content-type" = "text/html"),
+          body = charToRaw("Unauthorized")
+        )
+      }
+    )
+    testthat::expect_true(object = there_is_provider(use_cache = FALSE))
+    testthat::expect_equal(
+      object = probe_req$options$timeout_ms,
+      expected = .req_timeout * 1000
+    )
+    policies <- probe_req$policies
+    testthat::expect_identical(
+      object = policies$retry_max_tries,
+      expected = 3L
+    )
+    is_transient <- \(status) {
+      policies$retry_is_transient(httr2::response(status_code = status))
+    }
+    testthat::expect_true(object = is_transient(503L))
+    testthat::expect_true(object = is_transient(527L))
+    testthat::expect_true(object = is_transient(599L))
+    testthat::expect_false(object = is_transient(401L))
+    testthat::expect_false(object = is_transient(404L))
+    testthat::expect_true(object = policies$retry_on_failure)
+    testthat::expect_identical(
+      object = policies$retry_backoff(1L),
+      expected = 0
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "build_api_req() retries busy answers and failures",
+  code = {
+    req <- build_api_req(
+      url = "https://example.com/api?q=1",
+      security_token = .test_token
+    )
+    testthat::expect_equal(
+      object = req$options$timeout_ms,
+      expected = .req_timeout * 1000
+    )
+    policies <- req$policies
+    testthat::expect_identical(object = policies$retry_max_tries, expected = 3L)
+    testthat::expect_true(object = policies$retry_on_failure)
+    is_transient <- \(status) {
+      policies$retry_is_transient(httr2::response(status_code = status))
+    }
+    for (status in c(503L, 527L, 599L)) {
+      testthat::expect_true(object = is_transient(status))
+    }
+    for (status in c(200L, 400L, 401L, 404L, 500L)) {
+      testthat::expect_false(object = is_transient(status))
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "probe_backoff() waits 5 to 15 seconds",
+  code = {
+    waits <- replicate(n = 50L, expr = probe_backoff())
+    testthat::expect_true(object = all(waits >= 5 & waits <= 15))
   }
 )
 
@@ -2759,6 +2933,62 @@ testthat::test_that(
       object = vapply(result, xml2::xml_text, character(1L)),
       expected = as.character(1:5)
     )
+  }
+)
+
+
+# req_perform_parallel() does not retry a failure (timeout, dropped
+# connection) but returns it as a condition (on_error = "continue"), so
+# api_req_multi() retries those requests one by one. httr2's response mocking
+# re-throws an error raised inside a parallel batch, so the batch is replaced
+# here by one that returns a timeout for q=3, as a real batch would.
+testthat::test_that(
+  desc = "api_req_multi() retries a request that failed in the parallel batch",
+  code = {
+    xml_resp <- \(req) {
+      httr2::response(
+        status_code = 200L,
+        url = req$url,
+        headers = list("content-type" = "text/xml"),
+        body = charToRaw(
+          sprintf("<doc><q>%s</q></doc>", sub(".*q=", "", req$url))
+        )
+      )
+    }
+    timeout_error <- structure(
+      class = c("httr2_failure", "httr2_error", "error", "condition"),
+      list(
+        message = "Failed to perform HTTP request.",
+        resp = NULL,
+        parent = structure(
+          class = c("curl_error", "error", "condition"),
+          list(message = "Timeout was reached")
+        )
+      )
+    )
+    testthat::local_mocked_bindings(
+      req_perform_parallel = \(reqs, ...) {
+        lapply(X = reqs, FUN = \(req) {
+          if (grepl("q=3$", req$url)) timeout_error else xml_resp(req)
+        })
+      }
+    )
+    retried <- c()
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        retried <<- c(retried, sub(".*q=", "", req$url))
+        xml_resp(req)
+      }
+    )
+    result <- entsoeapi:::api_req_multi(
+      query_strings = paste0("q=", 1:5),
+      security_token = .test_token
+    )
+    testthat::expect_identical(
+      object = vapply(result, xml2::xml_text, character(1L)),
+      expected = as.character(1:5)
+    )
+    testthat::expect_identical(object = retried, expected = "3")
   }
 )
 

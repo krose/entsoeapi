@@ -140,6 +140,8 @@ as_tbl <- function(df) {
 #' @param loud if TRUE emits CLI messages. Defaults to TRUE.
 #'
 #' @return The cached or freshly computed value associated with `key`.
+#'   A `NULL` value (a failed download) is returned but not cached, so the
+#'   next call tries again instead of reusing the failure.
 #'
 #' @importFrom cli cli_alert_info cli_h1
 #'
@@ -153,7 +155,7 @@ cache_get_or_compute <- function(key, compute_fn, label, loud = TRUE) {
   } else {
     if (loud) cli_alert_info("downloading {label} ...")
     val <- compute_fn()
-    cache$set(key = key, value = val)
+    if (!is.null(val)) cache$set(key = key, value = val)
     val
   }
 }
@@ -1300,7 +1302,8 @@ xml_error_reason <- function(resp) {
 #' @param security_token Character scalar. The ENTSO-E API security token.
 #'
 #' @return An `httr2_request` with user agent, token header, timeout,
-#'   retry on HTTP 503 and a client-side rate limit.
+#'   a client-side rate limit and up to 3 tries on a busy answer (HTTP 503,
+#'   527, 599) or a failure (timeout, dropped connection).
 #'
 #' @importFrom httr2 request req_user_agent req_verbose req_timeout
 #' @importFrom httr2 req_retry req_headers req_throttle resp_status
@@ -1327,7 +1330,10 @@ build_api_req <- function(url, security_token) {
     ) |>
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) %in% c(503L, 599L),
+      retry_on_failure = TRUE,
+      is_transient = \(resp) {
+        resp_status(resp) %in% .transient_status # nolint: object_usage_linter.
+      },
       backoff = \(x) runif(n = 1L, min = 5, max = 15)
     )
 }
@@ -1412,13 +1418,24 @@ api_req_multi <- function(query_strings, security_token) {
   cli_h1("API calls ({length(urls)}, max. {max_parallel} in parallel)")
   for (url in urls) cli_alert("{url}&securityToken=<...>")
 
-  resps <- urls |>
-    lapply(FUN = build_api_req, security_token = security_token) |>
-    req_perform_parallel(
-      on_error = "continue",
-      progress = FALSE,
-      max_active = max_parallel
-    )
+  reqs <- lapply(X = urls, FUN = build_api_req, security_token = security_token)
+  resps <- req_perform_parallel(
+    reqs = reqs,
+    on_error = "continue",
+    progress = FALSE,
+    max_active = max_parallel
+  )
+
+  # req_perform_parallel() retries a busy answer (HTTP 503, 527, 599), but not
+  # a failure such as a timeout or a dropped connection: retry those requests
+  # one by one, which does
+  failed <- which(
+    vapply(X = resps, FUN = inherits, FUN.VALUE = TRUE, what = "httr2_failure")
+  )
+  for (i in failed) {
+    retried <- req_perform_safe(req = reqs[[i]])
+    resps[[i]] <- if (is.null(retried$error)) retried$result else retried$error
+  }
 
   # failed requests come back as condition objects
   lapply(
@@ -2382,7 +2399,7 @@ add_type_names <- function(tbl) {
 #'
 #' @return A tibble with columns `ts_registered_resource_mrid` and
 #'   `ts_registered_resource_name`, derived from `resource_object_eic()` and
-#'   cached in memory.
+#'   cached in memory, or `NULL` when the EIC file could not be downloaded.
 #'
 #' @importFrom dplyr rename_with rename
 #' @importFrom snakecase to_snake_case
@@ -2396,7 +2413,9 @@ get_resource_object_eic <- function() {
     key = "resource_object_eic_name_key",
     label = "resource_object_eic table",
     compute_fn = function() {
-      resource_object_eic() |>
+      eic_tbl <- resource_object_eic()
+      if (is.null(eic_tbl)) return(NULL)
+      eic_tbl |>
         subset(select = c("eic_code", "eic_long_name")) |>
         rename_with(to_snake_case) |>
         rename(
@@ -2405,6 +2424,25 @@ get_resource_object_eic <- function() {
         )
     }
   )
+}
+
+
+#' @title
+#' warn that EIC names could not be added
+#'
+#' @param file Character scalar. The EIC file whose download failed.
+#'
+#' @return `NULL`, invisibly. Called for its side effect (a warning).
+#'
+#' @importFrom cli cli_warn
+#'
+#' @noRd
+warn_eic_names_missing <- function(file) {
+  cli_warn(c(
+    "The EIC names could not be added: {.file {file}} could not be downloaded.",
+    "i" = "The {.code *_name} columns are {.code NA}; the next query retries."
+  ))
+  invisible(NULL)
 }
 
 
@@ -2431,6 +2469,13 @@ add_eic_names <- function(tbl) {
   # special case: ts_registered_resource_mrid uses a different lookup table
   if ("ts_registered_resource_mrid" %in% names(tbl)) {
     resource_object_eic <- get_resource_object_eic()
+    if (is.null(resource_object_eic)) {
+      warn_eic_names_missing(file = "W_eicCodes.csv")
+      resource_object_eic <- data.frame(
+        ts_registered_resource_mrid = character(0L),
+        ts_registered_resource_name = character(0L)
+      )
+    }
     affected_cols <- c(affected_cols, "ts_registered_resource_mrid")
     tbl <- tbl |>
       select(!any_of("ts_registered_resource_name")) |>
@@ -2481,10 +2526,12 @@ add_eic_names <- function(tbl) {
       key = "area_eic_name_key",
       label = "area_eic_name table",
       compute_fn = \() {
-        fetch_eic_csv(
+        eic_tbl <- fetch_eic_csv(
           csv_file = "Y_eicCodes.csv",
           cache_key = "area_eic_df_key"
-        ) |>
+        )
+        if (is.null(eic_tbl)) return(NULL)
+        eic_tbl |>
           subset(select = c("eic_code", "eic_long_name")) |>
           mutate(
             eic_name = str_c( # nolint: object_usage_linter.
@@ -2497,6 +2544,13 @@ add_eic_names <- function(tbl) {
       },
       loud = FALSE
     )
+    if (is.null(area_eic_name)) {
+      warn_eic_names_missing(file = "Y_eicCodes.csv")
+      area_eic_name <- data.frame(
+        eic_code = character(0L),
+        eic_name = character(0L)
+      )
+    }
 
     for (spec in eic_specs[specs_idx]) {
       tbl <- lookup_merge(
@@ -2506,7 +2560,9 @@ add_eic_names <- function(tbl) {
         to_cols = spec
       )
     }
-    cli_alert_success("Additional eic names have been added!")
+    if (nrow(area_eic_name) > 0L) {
+      cli_alert_success("Additional eic names have been added!")
+    }
   }
 
   tbl
@@ -2990,6 +3046,23 @@ extract_response <- function(
 
 
 #' @title
+#' Seconds to wait before retrying the API probe
+#'
+#' @description
+#' The same random 5-15 second pause the data requests use between retries.
+#' A separate function so that tests can replace it with 0.
+#'
+#' @return A single number of seconds.
+#'
+#' @importFrom stats runif
+#'
+#' @noRd
+probe_backoff <- function() {
+  runif(n = 1L, min = 5, max = 15)
+}
+
+
+#' @title
 #' Check if the ENTSO-E API provider is reachable
 #'
 #' @description
@@ -2999,9 +3072,14 @@ extract_response <- function(
 #' is no internet connection or when the server is unreachable. Primarily
 #' intended as an `@examplesIf` guard in package documentation.
 #'
-#' The probe waits up to 30 seconds for an answer. Its result is cached for
-#' the rest of the R session, per API address, so that many examples or tests
-#' in a row cost only one probe. Use `use_cache = FALSE` to probe again.
+#' The probe is as patient as the package's data requests: it waits up to
+#' 60 seconds for an answer and tries up to 3 times when the API answers
+#' 503, 527 or 599 (its gateway's "connect timeout"), which happens while the
+#' API is busy, or when the request times out or the connection drops.
+#' Rejecting the dummy token can take 30-45 seconds on a busy day.
+#' Its result is cached for the rest of the R session, per API address, so
+#' that many examples or tests in a row cost only one probe. Use
+#' `use_cache = FALSE` to probe again.
 #'
 #' @param api_scheme Character. URL scheme, default `"https://"`.
 #' @param api_domain Character. API host, default `"web-api.tp.entsoe.eu/"`.
@@ -3031,11 +3109,20 @@ there_is_provider <- function(
   if (isTRUE(use_cache) && exists(x = url, envir = provider_cache)) {
     return(get(x = url, envir = provider_cache))
   }
+  # same timeout and retry policy as the data requests, so the probe does not
+  # report "unreachable" when a real request would still succeed
   req <- url |>
     request() |>
     req_user_agent(string = user_agent_string) |>
-    req_timeout(seconds = 30L) |>
-    req_retry(max_tries = 1L)
+    req_timeout(seconds = .req_timeout) |> # nolint: object_usage_linter.
+    req_retry(
+      max_tries = 3L,
+      retry_on_failure = TRUE,
+      is_transient = \(resp) {
+        resp_status(resp) %in% .transient_status # nolint: object_usage_linter.
+      },
+      backoff = \(x) probe_backoff()
+    )
   resp <- req_perform_safe(req = req)
   reachable <- !is.null(resp$error$resp) &&
     resp_status(resp$error$resp) == 401L
