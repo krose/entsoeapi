@@ -83,7 +83,7 @@ df <- entsoeapi::outages_fallbacks(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A53&biddingZone_Domain=10YBE----------2&processType=A51&businessType=C47&periodStart=202212312300&periodEnd=202312312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:27:27 GMT
+#> <- Date: Tue, 22 Dec 2026 13:11:54 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -93,12 +93,12 @@ df <- entsoeapi::outages_fallbacks(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/001-FALL_BACKS_202305222200-202305232200.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/002-FALL_BACKS_202306262200-202306270900.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/003-FALL_BACKS_202307202200-202307211245.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/004-FALL_BACKS_202308232200-202308232230.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/005-FALL_BACKS_202308272200-202308280445.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c3b71f241/006-FALL_BACKS_202309072200-202309080130.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/001-FALL_BACKS_202305222200-202305232200.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/002-FALL_BACKS_202306262200-202306270900.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/003-FALL_BACKS_202307202200-202307211245.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/004-FALL_BACKS_202308232200-202308232230.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/005-FALL_BACKS_202308272200-202308280445.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d15956837f/006-FALL_BACKS_202309072200-202309080130.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

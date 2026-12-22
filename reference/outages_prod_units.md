@@ -94,7 +94,7 @@ df <- entsoeapi::outages_prod_units(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612222300&periodEnd=202612232300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:28:31 GMT
+#> <- Date: Tue, 22 Dec 2026 13:12:54 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,12 +104,12 @@ df <- entsoeapi::outages_prod_units(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230600-202612231600.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230700-202612231600.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/003-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/004-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612231400-202612231600.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/005-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612152300-202612281100.xml has been read in
-#> ✔ /tmp/Rtmpcv7wX2/unzipped_184c4e4b3e4c/006-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612211400-202612232300.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230600-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230700-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/003-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/004-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612231400-202612231600.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/005-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612152300-202612281100.xml has been read in
+#> ✔ /tmp/Rtmpko4eP5/unzipped_18d1ada2700/006-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612211400-202612232300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

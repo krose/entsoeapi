@@ -90,17 +90,8 @@ df <- entsoeapi::activated_balancing_prices(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A84&processType=A16&controlArea_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Tue, 22 Dec 2026 12:05:27 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 6s for retry backoff ■■■■■■                          
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:05:54 GMT
+#> <- Date: Tue, 22 Dec 2026 12:50:22 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -133,7 +124,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def             <chr> "Automatic frequency restoration reserve", "Automatic frequency restoration r…
 #> $ ts_standard_market_product_type  <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", …
 #> $ ts_original_market_product_type  <chr> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
-#> $ created_date_time                <dttm> 2026-12-22 12:05:54, 2026-12-22 12:05:54, 2026-12-22 12:05:54, 2026-12-22 12…
+#> $ created_date_time                <dttm> 2026-12-22 12:50:22, 2026-12-22 12:50:22, 2026-12-22 12:50:22, 2026-12-22 12…
 #> $ revision_number                  <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                    <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15…
 #> $ ts_time_interval_start           <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23…

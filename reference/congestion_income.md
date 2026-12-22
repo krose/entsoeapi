@@ -84,19 +84,8 @@ df <- entsoeapi::congestion_income(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A25&businessType=B10&contract_MarketAgreement.Type=A01&in_Domain=10YDOM-1001A083J&out_Domain=10YDOM-1001A083J&periodStart=201512312300&periodEnd=201601012300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Tue, 22 Dec 2026 12:10:09 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 10s for retry backoff ■■■■                            
-#> Waiting 10s for retry backoff ■■■■■                           
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■                   
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:10:33 GMT
+#> <- Date: Tue, 22 Dec 2026 12:53:30 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1674
 #> <- Connection: keep-alive
@@ -124,7 +113,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_type_def        <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit",…
 #> $ ts_business_type           <chr> "B10", "B10", "B10", "B10", "B10", "B10", "B10", "B10", "B10", "B10", "B10", "B10",…
 #> $ ts_business_type_def       <chr> "Congestion income", "Congestion income", "Congestion income", "Congestion income",…
-#> $ created_date_time          <dttm> 2026-12-22 12:10:33, 2026-12-22 12:10:33, 2026-12-22 12:10:33, 2026-12-22 12:10:33…
+#> $ created_date_time          <dttm> 2026-12-22 12:53:30, 2026-12-22 12:53:30, 2026-12-22 12:53:30, 2026-12-22 12:53:30…
 #> $ revision_number            <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution              <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "P…
 #> $ ts_time_interval_start     <dttm> 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-31 23:00:00, 2015-12-31 23:00:00,…

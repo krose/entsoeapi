@@ -76,8 +76,18 @@ df <- entsoeapi::intraday_cross_border_transfer_limits(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A93&in_Domain=10YFR-RTE------C&out_Domain=11Y0-0000-0265-K&periodStart=202308152200&periodEnd=202308162200&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Tue, 22 Dec 2026 13:06:49 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 7s for retry backoff ■■■■■                           
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■                
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
+#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:23:25 GMT
+#> <- Date: Tue, 22 Dec 2026 13:07:18 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1452
 #> <- Connection: keep-alive
@@ -101,7 +111,7 @@ dplyr::glimpse(df)
 #> $ type_def                      <chr> "DC link capacity", "DC link capacity", "DC link capacity", "DC link capacity", …
 #> $ ts_business_type              <chr> "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B06", "B0…
 #> $ ts_business_type_def          <chr> "DC link constraint", "DC link constraint", "DC link constraint", "DC link const…
-#> $ created_date_time             <dttm> 2026-12-22 12:23:25, 2026-12-22 12:23:25, 2026-12-22 12:23:25, 2026-12-22 12:23…
+#> $ created_date_time             <dttm> 2026-12-22 13:07:17, 2026-12-22 13:07:17, 2026-12-22 13:07:17, 2026-12-22 13:07…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 22:00:00, 2023-08-15 22:00:…

@@ -90,6 +90,15 @@ get_news(n = 3L)
 #> 
 #> ── ENTSO-E Transparency Platform News ──────────────────────────────────────────────────────────────────────────────────
 #> 
+#> ── Publication issue on Spanish Unavailability of Production and Generation Units since 15/12/2026 ──
+#> 
+#> ℹ Tue, 22 Dec 2026 13:15:13 GMT
+#> Dear Transparency Platform users,Due to a technical issue, Unavailability of Production and Generation Units (TR
+#> 15.1.A, B, C & D) data for Spain published since 15/12/2026 may be partially or completely incorrect.REE are
+#> investigating the issue and working to restore accurate data publication as soon as possible.In the meantime, users are
+#> advised to take this limitation into account when consulting the affected data.REE apologize for any inconvenience
+#> caused.Kind regards,ENTSO-E Transparency Platform team on behalf of REE
+#> 
 #> ── [Denmark] Update on Aggregated Generation per Type [16.1.B&C] ──
 #> 
 #> ℹ Mon, 21 Dec 2026 13:46:35 GMT
@@ -105,17 +114,6 @@ get_news(n = 3L)
 #> production units) for preventive reasons.As a result, the publications of data items 15.1.ABCD and 16.1.A are suspended
 #> from 10.12.2026 until further notice.CEPS will provide updates on how the situation develops.Kind regards,Transparency
 #> Platform team on behalf of CEPS
-#> 
-#> ── Regeneration of File Library Extracts for allocation Data Items ──
-#> 
-#> ℹ Mon, 14 Dec 2026 10:01:04 GMT
-#> Dear Transparency Platform users,Please be informed that since 11 December 2026, File Library extracts for the
-#> following data items are being regenerated to resolve issues related to duplicate publications:Auction Revenue
-#> [12.1.A]Energy Prices [12.1.D]Flow-based Allocations [11.1.B]Flow-based Allocations - Congestion Income
-#> [12.1.E]Implicit Allocations - Congestion Income [12.1.E]Offered Transfer Capacities Continuous [11.1]Offered Transfer
-#> Capacities Explicit [11.1]Offered Transfer Capacities Implicit [11.1]Total Capacity Already Allocated [12.1.C]Transfer
-#> Capacities Allocated with Third Countries [12.1.H]Use of Transfer Capacity [12.1.A]As part of this correction, new
-#> instance codes have been generated.Kind regards,Transparency Platform team
 ```
 
 The result is returned invisibly as a tibble, so you can also capture
@@ -241,7 +239,7 @@ da_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202512312300&periodEnd=202601072300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:37:31 GMT
+#> <- Date: Tue, 22 Dec 2026 13:21:38 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -284,7 +282,7 @@ glimpse(da_prices)
 #> $ ts_auction_type_def                 <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "I…
 #> $ ts_business_type                    <chr> "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62…
 #> $ ts_business_type_def                <chr> "Spot price", "Spot price", "Spot price", "Spot price", "Spot price", "Spo…
-#> $ created_date_time                   <dttm> 2026-12-22 12:37:31, 2026-12-22 12:37:31, 2026-12-22 12:37:31, 2026-12-22…
+#> $ created_date_time                   <dttm> 2026-12-22 13:21:38, 2026-12-22 13:21:38, 2026-12-22 13:21:38, 2026-12-22…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                       <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "P…
 #> $ ts_time_interval_start              <dttm> 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31…
@@ -325,7 +323,7 @@ da_prices_nested <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202512312300&periodEnd=202601072300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:37:48 GMT
+#> <- Date: Tue, 22 Dec 2026 13:21:56 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -354,7 +352,7 @@ glimpse(da_prices_nested)
 #> $ ts_auction_type_def                 <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "I…
 #> $ ts_business_type                    <chr> "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62…
 #> $ ts_business_type_def                <chr> "Spot price", "Spot price", "Spot price", "Spot price", "Spot price", "Spo…
-#> $ created_date_time                   <dttm> 2026-12-22 12:37:48, 2026-12-22 12:37:48, 2026-12-22 12:37:48, 2026-12-22…
+#> $ created_date_time                   <dttm> 2026-12-22 13:21:56, 2026-12-22 13:21:56, 2026-12-22 13:21:56, 2026-12-22…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                       <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "P…
 #> $ ts_time_interval_start              <dttm> 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2026-01-01 23:00:00, 2026-01-01 …
@@ -414,7 +412,7 @@ da_prices_year <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202312312300&periodEnd=202412302300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 12:38:10 GMT
+#> <- Date: Tue, 22 Dec 2026 13:22:15 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
