@@ -341,7 +341,8 @@ all_allocated_eic <- function() {
 #' @export
 #'
 #' @importFrom httr2 request req_user_agent req_timeout req_retry
-#' @importFrom httr2 resp_body_xml
+#' @importFrom httr2 resp_body_xml resp_status
+#' @importFrom stats runif
 #' @importFrom xml2 xml_find_all xml_find_first xml_text read_html
 #' @importFrom cli cli_h1 cli_h2 cli_text cli_alert_info
 #'
@@ -353,10 +354,15 @@ get_news <- function(feed_url = .feed_url, n = 5L) {
     request() |>
     req_user_agent(string = user_agent_string) |>
     req_timeout(seconds = 30L) |>
+    # same retry policy as the data requests (build_api_req()): the
+    # platform answers 527 / 599 or times out while it is overloaded
     req_retry(
       max_tries = 3L,
-      is_transient = \(resp) resp_status(resp) == 503L,
-      backoff = \(x) 10
+      retry_on_failure = TRUE,
+      is_transient = \(resp) {
+        resp_status(resp) %in% .transient_status # nolint: object_usage_linter.
+      },
+      backoff = \(x) runif(n = 1L, min = 5, max = 15)
     ) |>
     req_perform()
 
