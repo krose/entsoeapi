@@ -79,28 +79,8 @@ df <- entsoeapi::shares_of_fcr_capacity(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=C23&area_Domain=10YCB-GERMANY--8&periodStart=202312312300&periodEnd=202412302300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Tue, 22 Dec 2026 13:15:34 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 6s for retry backoff ■■■■■■                          
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■        
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Tue, 22 Dec 2026 13:15:44 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 10s for retry backoff ■■■■                            
-#> Waiting 10s for retry backoff ■■■■■■■■■                       
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 10s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:16:15 GMT
+#> <- Date: Fri, 25 Dec 2026 08:42:21 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1678
 #> <- Connection: keep-alive
@@ -127,7 +107,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP and DOWN"
 #> $ ts_business_type              <chr> "A25"
 #> $ ts_business_type_def          <chr> "General Capacity Information"
-#> $ created_date_time             <dttm> 2026-12-22 13:16:15
+#> $ created_date_time             <dttm> 2026-12-25 08:42:21
 #> $ revision_number               <dbl> 1
 #> $ ts_resolution                 <chr> "P1Y"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00

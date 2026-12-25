@@ -183,7 +183,7 @@ de_generation <- gen_per_prod_type(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202405312200&periodEnd=202406072200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:19:15 GMT
+#> <- Date: Fri, 25 Dec 2026 08:45:58 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -230,7 +230,7 @@ glimpse(de_generation)
 #> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
 #> $ ts_mkt_psr_type                 <chr> "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "…
 #> $ ts_mkt_psr_type_def             <chr> "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "…
-#> $ created_date_time               <dttm> 2026-12-22 13:19:15, 2026-12-22 13:19:15, 2026-12-22 13:19:15, 2026-12-22 13:…
+#> $ created_date_time               <dttm> 2026-12-25 08:45:58, 2026-12-25 08:45:58, 2026-12-25 08:45:58, 2026-12-25 08:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2024-05-31 22:00:00, 2024-05-31 22:00:00, 2024-05-31 22:00:00, 2024-05-31 22:…
 #> $ time_period_time_interval_end   <dttm> 2024-06-07 22:00:00, 2024-06-07 22:00:00, 2024-06-07 22:00:00, 2024-06-07 22:…
@@ -538,7 +538,7 @@ week1 <- gen_per_prod_type(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202405312200&periodEnd=202406072200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:19:38 GMT
+#> <- Date: Fri, 25 Dec 2026 08:46:21 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -564,7 +564,7 @@ week2 <- gen_per_prod_type(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202406142200&periodEnd=202406212200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:19:56 GMT
+#> <- Date: Fri, 25 Dec 2026 08:46:42 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

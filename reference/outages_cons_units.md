@@ -97,7 +97,7 @@ df <- entsoeapi::outages_cons_units(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A76&biddingZone_Domain=10YFI-1--------U&periodStart=202404092200&periodEnd=202404102200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:11:34 GMT
+#> <- Date: Fri, 25 Dec 2026 08:37:44 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -123,7 +123,7 @@ dplyr::glimpse(df)
 #> $ process_type_def                   <chr> "Outage information"
 #> $ ts_business_type                   <chr> "A53"
 #> $ ts_business_type_def               <chr> "Planned maintenance"
-#> $ created_date_time                  <dttm> 2026-12-22 13:11:34
+#> $ created_date_time                  <dttm> 2026-12-25 08:37:44
 #> $ reason_code                        <chr> "A95"
 #> $ reason_text                        <chr> "  - Complementary information"
 #> $ revision_number                    <dbl> 1

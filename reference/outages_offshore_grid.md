@@ -79,34 +79,42 @@ df <- entsoeapi::outages_offshore_grid(
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A79&biddingZone_Domain=10Y1001A1001A82H&periodStart=202611212300&periodEnd=202612212300&securityToken=<...>
+#> → https://web-api.tp.entsoe.eu/api?documentType=A79&biddingZone_Domain=10Y1001A1001A82H&periodStart=202611242300&periodEnd=202612242300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 22 Dec 2026 13:12:36 GMT
+#> <- Date: Fri, 25 Dec 2026 08:38:55 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: attachment; filename="Unavailability_of_offshore_grid_202611240654-202612151419.zip"
+#> <- Content-Disposition: attachment; filename="Unavailability_of_offshore_grid_202611240654-202612151522.zip"
 #> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202611240654-202611242341.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/006-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/007-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/008-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041058-202612051729.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/009-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041140-202612051737.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/010-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041144-202612051737.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/011-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041224-202612051737.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/012-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041225-202612051737.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/013-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/014-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/015-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
-#> ✔ /tmp/Rtmpko4eP5/unzipped_18d12f51fc3/016-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202611240654-202611242341.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/006-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/007-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/008-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041058-202612051729.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/009-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041140-202612051737.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/010-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041144-202612051737.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/011-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041224-202612051737.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/012-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041225-202612051737.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/013-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/014-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/015-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/016-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/017-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151512-202612151522.xml has been read in
+#> ✔ /tmp/RtmpGX4mpb/unzipped_193b66c8bf73/018-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151513-202612151522.xml has been read in
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
+#> ✔ Additional type names have been added!
+#> ✔ Additional eic names have been added!
+#> ✔ Additional definitions have been added!
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -157,7 +165,7 @@ df <- entsoeapi::outages_offshore_grid(
 #> ✔ Additional definitions have been added!
 
 dplyr::glimpse(df)
-#> Rows: 15,699
+#> Rows: 15,718
 #> Columns: 27
 #> $ ts_bidding_zone_domain_mrid        <chr> "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A82H", "10Y1001A1001A8…
 #> $ ts_bidding_zone_domain_name        <chr> "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Luxemburg", "Germany_Lux…

@@ -36,9 +36,25 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="entsoeapi-development-version">entsoeapi (development version)<a class="anchor" aria-label="anchor" href="#entsoeapi-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-functionality-development-version">New functionality<a class="anchor" aria-label="anchor" href="#new-functionality-development-version"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/get_news.html">get_news()</a></code> retries like the data requests: up to 3 tries on an HTTP 503, 527 or 599 answer or a request that times out or loses its connection (was: 503 only). While the platform was overloaded, the <code><a href="../reference/get_news.html">get_news()</a></code> example failed <code>R CMD check</code> with a 30-second timeout or HTTP 599 although the API answered again moments later.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="miscellaneous-development-version">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous-development-version"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.3" id="entsoeapi-v133-2026-12-21">entsoeapi v1.3.3 (2026-12-21)<a class="anchor" aria-label="anchor" href="#entsoeapi-v133-2026-12-21"></a></h2>
 <div class="section level3">

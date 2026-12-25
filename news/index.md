@@ -1,5 +1,25 @@
 # Changelog
 
+## entsoeapi (development version)
+
+### New functionality
+
+- None.
+
+### Changes
+
+- [`get_news()`](https://krose.github.io/entsoeapi/reference/get_news.md)
+  retries like the data requests: up to 3 tries on an HTTP 503, 527 or
+  599 answer or a request that times out or loses its connection (was:
+  503 only). While the platform was overloaded, the
+  [`get_news()`](https://krose.github.io/entsoeapi/reference/get_news.md)
+  example failed `R CMD check` with a 30-second timeout or HTTP 599
+  although the API answered again moments later.
+
+### Miscellaneous
+
+- None.
+
 ## entsoeapi v1.3.3 (2026-12-21)
 
 ### New functionality

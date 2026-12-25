@@ -34,6 +34,15 @@ entsoeapi::get_news()
 #> 
 #> ── ENTSO-E Transparency Platform News ──────────────────────────────────────────────────────────────────────────────────
 #> 
+#> ── Publication issue on Spanish Unavailability of Production and Generation Units since 15/12/2026 ──
+#> 
+#> ℹ Tue, 22 Dec 2026 13:15:13 GMT
+#> Dear Transparency Platform users,Due to a technical issue, Unavailability of Production and Generation Units (TR
+#> 15.1.A, B, C & D) data for Spain published since 15/12/2026 may be partially or completely incorrect.REE are
+#> investigating the issue and working to restore accurate data publication as soon as possible.In the meantime, users are
+#> advised to take this limitation into account when consulting the affected data.REE apologize for any inconvenience
+#> caused.Kind regards,ENTSO-E Transparency Platform team on behalf of REE
+#> 
 #> ── [Denmark] Update on Aggregated Generation per Type [16.1.B&C] ──
 #> 
 #> ℹ Mon, 21 Dec 2026 13:46:35 GMT
@@ -77,12 +86,4 @@ entsoeapi::get_news()
 #> of the remaining data will be completed as soon as the technical issue has been resolved.Terna will continue to monitor
 #> the situation and provide further updates as necessary.We apologise for any inconvenience caused and thank you for your
 #> understanding.Best regardsTransparency Platform team
-#> 
-#> ── Deployment of TP R3.21.2 - Scheduled Outage on 10th December 2026 (17h00–18h30 CET) ──
-#> 
-#> ℹ Wed, 09 Dec 2026 16:48:15 GMT
-#> Dear Transparency Platform users,The deployment of TP Release R3.21.2 on the Production (PROD) environment is scheduled
-#> to begin on Thursday, 10th December 2026 at 17h00 CET.Please note that the platform is expected to be unavailable for
-#> up to 90 minutes during this deployment window.Scope of Release R3.21.2 includes  bugs/Infrastructure/Vulnerability
-#> fixes.Best regardsTransparency Platform team
 ```

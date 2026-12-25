@@ -35,30 +35,30 @@ eic_all <- entsoeapi::all_allocated_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ downloading all_allocated_eic table ...
 #> <- HTTP/1.1 200 OK
-#> <- Content-Length: 50456490
+#> <- Content-Length: 50522006
 #> <- Content-Type: application/octet-stream
-#> <- Content-MD5: EvS4t+BEZripDxrPjlSX2Q==
-#> <- Last-Modified: Tue, 22 Dec 2026 01:15:22 GMT
-#> <- ETag: 0x8DF5FC90D44FB29
+#> <- Content-MD5: 9uM8+9JdtzbpwQzP34IhIg==
+#> <- Last-Modified: Fri, 25 Dec 2026 01:15:23 GMT
+#> <- ETag: 0x8DF62248D130BAA
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 7b403633-a01e-0074-4913-925f1a000000
+#> <- x-ms-request-id: 4105e955-f01e-00ff-1448-945b77000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Tue, 22 Dec 2026 12:51:07 GMT
+#> <- Date: Fri, 25 Dec 2026 08:15:53 GMT
 #> <- 
 #> ✔ response has arrived
-#> converting ■■■■■■                            18% | ETA:  5s
-#> converting ■■■■■■■■■■■■■                     40% | ETA:  4s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      89% | ETA:  1s
+#> converting ■■■■■                             13% | ETA:  8s
+#> converting ■■■■■■■■■■■■■■■■■                 53% | ETA:  4s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■      90% | ETA:  1s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 dplyr::glimpse(eic_all)
-#> Rows: 79,560
+#> Rows: 79,658
 #> Columns: 16
 #> $ revision_number                              <chr> "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", …
-#> $ created_date_time                            <chr> "2026-12-22T01:15:14Z", "2026-12-22T01:15:14Z", "2026-12-22T01:15…
+#> $ created_date_time                            <chr> "2026-12-25T01:15:15Z", "2026-12-25T01:15:15Z", "2026-12-25T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
 #> $ doc_status                                   <chr> "Control block area schedule", "Control block area schedule", "Co…
