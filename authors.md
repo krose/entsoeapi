@@ -12,13 +12,13 @@ Source:
 [`DESCRIPTION`](https://github.com/krose/entsoeapi/blob/main/DESCRIPTION)
 
 Rose K, Budai S (2026). *entsoeapi: Client for the 'ENTSO-E'
-Transparency Platform API*. R package version 1.3.3,
+Transparency Platform API*. R package version 1.3.4,
 <https://github.com/krose/entsoeapi/>.
 
     @Manual{,
       title = {entsoeapi: Client for the 'ENTSO-E' Transparency Platform API},
       author = {Kenneth Rose and Sándor Budai},
       year = {2026},
-      note = {R package version 1.3.3},
+      note = {R package version 1.3.4},
       url = {https://github.com/krose/entsoeapi/},
     }

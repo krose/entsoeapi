@@ -93,7 +93,7 @@ df <- entsoeapi::exchanged_volumes(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=B17&processType=A51&Acquiring_domain=10YCZ-CEPS-----N&Connecting_Domain=10YCZ-CEPS-----N&periodStart=202208152200&periodEnd=202208160000&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 08:24:19 GMT
+#> <- Date: Fri, 25 Dec 2026 20:04:01 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -103,7 +103,7 @@ df <- entsoeapi::exchanged_volumes(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpGX4mpb/unzipped_193b69530419/001-NETTED_AND_EXCHANGED_VOLUMES_202208152200-202208160000.xml has been read in
+#> ✔ /tmp/RtmpoGiygf/unzipped_184571ff2b6/001-NETTED_AND_EXCHANGED_VOLUMES_202208152200-202208160000.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -126,7 +126,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "…
 #> $ ts_business_type_def            <chr> "Net position", "Net position", "Net position", "Net position", "Net position"…
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-25 08:24:19, 2026-12-25 08:24:19, 2026-12-25 08:24:19, 2026-12-25 08:…
+#> $ created_date_time               <dttm> 2026-12-25 20:04:01, 2026-12-25 20:04:01, 2026-12-25 20:04:01, 2026-12-25 20:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S"…
 #> $ ts_time_interval_start          <dttm> 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:…

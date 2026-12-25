@@ -76,20 +76,8 @@ df1 <- entsoeapi::cross_border_physical_flows(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A11&in_Domain=10Y1001A1001A83F&out_Domain=10YCZ-CEPS-----N&periodStart=201912312300&periodEnd=202001012300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Fri, 25 Dec 2026 08:20:21 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 14s for retry backoff ■■■                             
-#> Waiting 14s for retry backoff ■■■■■                           
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■                    
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■             
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 08:20:53 GMT
+#> <- Date: Fri, 25 Dec 2026 20:00:42 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -114,7 +102,7 @@ dplyr::glimpse(df1)
 #> $ type_def                      <chr> "Aggregated energy data report", "Aggregated energy data report", "Aggregated en…
 #> $ ts_business_type              <chr> "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A6…
 #> $ ts_business_type_def          <chr> "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Ener…
-#> $ created_date_time             <dttm> 2026-12-25 08:20:52, 2026-12-25 08:20:52, 2026-12-25 08:20:52, 2026-12-25 08:20…
+#> $ created_date_time             <dttm> 2026-12-25 20:00:42, 2026-12-25 20:00:42, 2026-12-25 20:00:42, 2026-12-25 20:00…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:…
@@ -135,7 +123,7 @@ df2 <- entsoeapi::cross_border_physical_flows(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A11&in_Domain=10YCZ-CEPS-----N&out_Domain=10Y1001A1001A83F&periodStart=201912312300&periodEnd=202001012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 08:21:14 GMT
+#> <- Date: Fri, 25 Dec 2026 20:01:00 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -160,7 +148,7 @@ dplyr::glimpse(df2)
 #> $ type_def                      <chr> "Aggregated energy data report", "Aggregated energy data report", "Aggregated en…
 #> $ ts_business_type              <chr> "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A66", "A6…
 #> $ ts_business_type_def          <chr> "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Energy flow", "Ener…
-#> $ created_date_time             <dttm> 2026-12-25 08:21:14, 2026-12-25 08:21:14, 2026-12-25 08:21:14, 2026-12-25 08:21…
+#> $ created_date_time             <dttm> 2026-12-25 20:00:59, 2026-12-25 20:00:59, 2026-12-25 20:00:59, 2026-12-25 20:00…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:00, 2019-12-31 23:00:…
