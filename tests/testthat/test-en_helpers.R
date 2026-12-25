@@ -880,6 +880,49 @@ testthat::test_that(
 )
 
 
+# httr2 returns a mocked response before its retry loop, so the retries
+# themselves cannot be exercised here; check the policy get_news() sets instead
+testthat::test_that(
+  desc = "get_news() retries busy answers and failures like the data requests",
+  code = {
+    xml_fixture <- readLines(
+      con = testthat::test_path("fixtures", "news_feed.xml"),
+      encoding = "UTF-8"
+    ) |>
+      paste(collapse = "\n") |>
+      charToRaw()
+    news_req <- NULL
+    httr2::local_mocked_responses(
+      mock = \(req) {
+        news_req <<- req
+        httr2::response(
+          status_code = 200L,
+          url = req$url,
+          headers = list("content-type" = "application/xml"),
+          body = xml_fixture
+        )
+      }
+    )
+    suppressMessages(get_news(n = 1L))
+    policies <- news_req$policies
+    testthat::expect_identical(object = policies$retry_max_tries, expected = 3L)
+    testthat::expect_true(object = policies$retry_on_failure)
+    is_transient <- \(status) {
+      policies$retry_is_transient(httr2::response(status_code = status))
+    }
+    for (status in c(503L, 527L, 599L)) {
+      testthat::expect_true(object = is_transient(status))
+    }
+    for (status in c(200L, 400L, 404L, 500L)) {
+      testthat::expect_false(object = is_transient(status))
+    }
+    testthat::expect_true(object = dplyr::between(
+      x = policies$retry_backoff(1L), left = 5, right = 15
+    ))
+  }
+)
+
+
 testthat::test_that(
   desc = "get_news() falls back to raw text when read_html() fails",
   code = {
