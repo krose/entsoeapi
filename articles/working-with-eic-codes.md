@@ -545,16 +545,16 @@ allocated_eic <- all_allocated_eic()
 #> <- ETag: 0x8DF62248D130BAA
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 39a67f30-601e-008f-3cad-94e280000000
+#> <- x-ms-request-id: ccd3d2be-501e-005f-40b0-94dfd6000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Fri, 25 Dec 2026 20:20:22 GMT
+#> <- Date: Fri, 25 Dec 2026 20:45:29 GMT
 #> <-
 #> ✔ response has arrived
-#> converting ■■■■■■■                           19% | ETA:  4s
-#> converting ■■■■■■■■                          23% | ETA:  4s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■     93% | ETA:  0s
+#> converting ■■■■■                             13% | ETA:  7s
+#> converting ■■■■■■■■■■■■■                     40% | ETA:  4s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■       86% | ETA:  1s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 glimpse(allocated_eic)
 #> Rows: 79,658
@@ -806,7 +806,7 @@ es_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202512312300&periodEnd=202601032300&contract_MarketAgreement.type=A07&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:20:50 GMT
+#> <- Date: Fri, 25 Dec 2026 20:46:00 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

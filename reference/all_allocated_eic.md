@@ -42,15 +42,17 @@ eic_all <- entsoeapi::all_allocated_eic()
 #> <- ETag: 0x8DF62248D130BAA
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 26d534c7-f01e-0056-7caa-949a05000000
+#> <- x-ms-request-id: bb75f0c6-801e-0087-7bad-94f88f000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Fri, 25 Dec 2026 19:57:43 GMT
+#> <- Date: Fri, 25 Dec 2026 20:23:26 GMT
 #> <- 
 #> ✔ response has arrived
-#> converting ■■■■■■                            16% | ETA:  5s
-#> converting ■■■■■■■■■■■■■■■■■■                57% | ETA:  2s
+#> converting ■■■■■                             13% | ETA:  8s
+#> converting ■■■■■■■■                          24% | ETA:  6s
+#> converting ■■■■■■■■■■■■■■■■■■■■              62% | ETA:  3s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■    98% | ETA:  0s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 dplyr::glimpse(eic_all)
