@@ -527,6 +527,117 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "A03 gaps repeat every row of the preceding point",
+  code = {
+    # the EIC names are not under test; keep the test offline
+    testthat::local_mocked_bindings(
+      add_eic_names = \(tbl) tbl,
+      .package = "entsoeapi"
+    )
+    # six quarter-hours, of which 1, 3 and 4 are submitted, each with a
+    # scarcity (A01) and an incentive (A02) component
+    doc <- testthat::test_path("fixtures", "imbalance_prices_a03.xml") |>
+      xml2::read_xml()
+    result <- xml_to_table(xml_content = doc, tidy_output = TRUE) |>
+      suppressMessages()
+
+    testthat::expect_equal(object = nrow(result), expected = 24L)
+    for (mrid in 1:2) {
+      for (type in c("A01", "A02")) {
+        part <- result[
+          result$ts_mrid == mrid &
+            result$financial_price_descriptor_type == type,
+        ]
+        testthat::expect_equal(
+          object = part$ts_point_dt_start,
+          expected = as.POSIXct(x = "2026-12-22 23:00", tz = "UTC") +
+            900 * 0:5
+        )
+        testthat::expect_equal(
+          object = part$imbalance_price_amount,
+          expected = c(110, 110, 130, 140, 140, 140)
+        )
+        testthat::expect_equal(
+          object = part$financial_price_amount,
+          expected = if (type == "A01") {
+            c(10, 10, 30, 0, 0, 0)
+          } else {
+            c(100, 100, 100, 140, 140, 140)
+          }
+        )
+      }
+    }
+
+    # the nested output holds the same points
+    nested <- xml_to_table(xml_content = doc, tidy_output = FALSE) |>
+      suppressMessages()
+    testthat::expect_equal(
+      object = sum(vapply(X = nested$ts_point, FUN = nrow, FUN.VALUE = 1L)),
+      expected = 24L
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "tidy_or_not() finds and fills A03 gaps by position, not by row",
+  code = {
+    start <- as.POSIXct(x = "2026-09-09 22:00", tz = "UTC")
+    make_a03 <- function(pos, type, qty) {
+      data.frame(
+        ts_mrid = 1,
+        ts_curve_type = "A03",
+        ts_resolution = "PT60M",
+        ts_time_interval_start = start,
+        ts_time_interval_end = start + 4 * 3600,
+        ts_point_position = pos,
+        ts_point_type = type,
+        ts_point_quantity = qty
+      )
+    }
+
+    # two rows at two of the four positions: as many rows as positions, but
+    # not complete
+    result <- make_a03(
+      pos = c(1, 1, 3, 3), type = c("a", "b", "a", "b"), qty = 1:4
+    ) |>
+      tidy_or_not(tidy_output = TRUE)
+    testthat::expect_equal(
+      object = result$ts_point_quantity,
+      expected = c(1, 2, 1, 2, 3, 4, 3, 4)
+    )
+    testthat::expect_equal(
+      object = result$ts_point_type,
+      expected = rep(x = c("a", "b"), times = 4L)
+    )
+
+    # a point with fewer rows than the one before it stays as submitted, and
+    # so does a missing value in a submitted point
+    result <- make_a03(
+      pos = c(1, 1, 2), type = c("a", "b", "a"), qty = c(1, 2, NA)
+    ) |>
+      tidy_or_not(tidy_output = TRUE)
+    testthat::expect_equal(
+      object = result$ts_point_quantity,
+      expected = c(1, 2, NA, NA, NA)
+    )
+
+    # nothing to repeat before the first submitted point
+    result <- make_a03(pos = 3, type = "a", qty = 5) |>
+      tidy_or_not(tidy_output = TRUE)
+    testthat::expect_equal(
+      object = result$ts_point_quantity,
+      expected = c(NA, NA, 5, 5)
+    )
+    testthat::expect_equal(
+      object = result$ts_point_dt_start,
+      expected = start + 3600 * 0:3
+    )
+  }
+)
+
+
+testthat::test_that(
   desc = "ts_point_starts() steps calendar resolutions at local midnight",
   code = {
     utc <- \(x) as.POSIXct(x = x, tz = "UTC")
