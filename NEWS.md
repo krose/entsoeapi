@@ -1,4 +1,4 @@
-# entsoeapi (development version)
+# entsoeapi v1.3.6 (2026-12-28)
 
 ## New functionality
 
