@@ -914,9 +914,8 @@ ts_point_count <- function(start, end, resolution) {
 #'
 #' @importFrom stringr str_detect str_replace_all str_subset str_match_all
 #' @importFrom stringr str_replace
-#' @importFrom dplyr mutate across all_of n
-#' @importFrom dplyr full_join arrange everything distinct
-#' @importFrom vctrs vec_fill_missing
+#' @importFrom dplyr mutate all_of n_distinct
+#' @importFrom dplyr left_join arrange reframe
 #' @importFrom cli cli_abort
 #'
 #' @noRd
@@ -983,11 +982,23 @@ tidy_or_not <- function(tbl, tidy_output = FALSE) {
   if (length(curve_type) == 0L || identical(x = curve_type, y = "A01")) {
     # no adjustment needed
   } else if (identical(curve_type, "A03")) {
-    ts_resolution_requ_length <- ts_resolution_real_length <- ts_mrid <- NULL
+    ts_resolution_requ_length <- ts_resolution_real_length <- NULL
     ts_resolution_ok <- ts_time_interval_start <- ts_time_interval_end <- NULL
+    ts_source_position <- NULL
+
+    # the columns identifying one period of one time series in the document
+    period_cols <- base::intersect(
+      x = c(
+        "ts_mrid", "ts_resolution",
+        "ts_time_interval_start", "ts_time_interval_end"
+      ),
+      y = names(tbl)
+    )
 
     # calculate 'ts_resolution_requ_length', 'ts_resolution_real_length'
-    # and 'ts_resolution_ok' values
+    # and 'ts_resolution_ok' values; a point can have several rows (e.g. the
+    # scarcity and the incentive component of an imbalance price), so the
+    # distinct positions are counted, not the rows
     tbl <- tbl |>
       mutate(
         ts_resolution_requ_length = ts_point_count(
@@ -995,15 +1006,21 @@ tidy_or_not <- function(tbl, tidy_output = FALSE) {
           end = max(ts_time_interval_end),
           resolution = unique(ts_resolution)
         ),
-        ts_resolution_real_length = n(),
+        ts_resolution_real_length = n_distinct(
+          ts_point_position,
+          na.rm = TRUE
+        ),
         ts_resolution_ok =
           ts_resolution_real_length == ts_resolution_requ_length,
-        .by = all_of(group_cols)
+        .by = all_of(period_cols)
       )
 
     # filter on those periods which have missing timeseries
     # data points (ts_point_position)
-    tbl_adj <- subset(x = tbl, subset = !ts_resolution_ok)
+    tbl_adj <- subset(
+      x = tbl,
+      subset = !ts_resolution_ok & !is.na(ts_point_position)
+    )
 
     # check if there is any need to adjust the timeseries data points
     if (nrow(tbl_adj) > 0L) {
@@ -1011,67 +1028,31 @@ tidy_or_not <- function(tbl, tidy_output = FALSE) {
       # or in other words stash the records with 'ok' resolution
       tbl <- subset(x = tbl, subset = ts_resolution_ok)
 
-      # create a frame table to adjust the timeseries data points
-      # vectorised expansion: rep() repeats each group's scalars by its length,
-      # sequence() generates 1:n for each group — no row-wise iteration needed
-      unique_combos <- subset(
-        x = tbl_adj,
-        select = c(
-          ts_time_interval_start,
-          ts_time_interval_end,
-          ts_resolution_requ_length,
-          ts_resolution,
-          ts_mrid
+      # an omitted point repeats the last submitted one before it: look up
+      # that source position for every position of each period (NA when
+      # nothing was submitted before it)
+      frame_tbl <- tbl_adj |>
+        reframe(
+          ts_source_position = {
+            submitted <- sort(unique(ts_point_position))
+            wanted <- seq_len(ts_resolution_requ_length[[1L]])
+            c(NA, submitted)[findInterval(x = wanted, vec = submitted) + 1L]
+          },
+          ts_point_position = seq_along(ts_source_position),
+          .by = all_of(period_cols)
         )
-      ) |>
-        distinct()
-      lengths <- unique_combos$ts_resolution_requ_length
-      frame_tbl <- data.frame(
-        ts_time_interval_start = rep(
-          unique_combos$ts_time_interval_start, lengths
-        ),
-        ts_time_interval_end = rep(unique_combos$ts_time_interval_end, lengths),
-        ts_point_position = sequence(lengths),
-        ts_resolution = rep(unique_combos$ts_resolution, lengths),
-        ts_mrid = rep(unique_combos$ts_mrid, lengths),
-        stringsAsFactors = FALSE
-      ) |>
-        as_tbl()
 
-      # full join the adjusted timeseries data points with the frame table
-      tbl_adj <- full_join(
-        x = tbl_adj,
-        y = frame_tbl,
-        by = c(
-          "ts_time_interval_start",
-          "ts_time_interval_end",
-          "ts_point_position",
-          "ts_resolution",
-          "ts_mrid"
-        )
+      # take over every row of the source point as it was submitted; joining
+      # by period, no value can leak over from an adjacent one
+      names(tbl_adj)[names(tbl_adj) == "ts_point_position"] <-
+        "ts_source_position"
+      tbl_adj <- left_join(
+        x = frame_tbl,
+        y = tbl_adj,
+        by = c(period_cols, "ts_source_position"),
+        relationship = "many-to-many"
       )
-
-      # fill the missing values with the last observation carry forward method
-      # full_join() appends the unmatched frame rows at the end, so the rows
-      # must be sorted by position before filling; the fill is limited to
-      # one period, so no value can leak over from an adjacent period
-      group_cols_adj <- c(
-        "ts_resolution",
-        "ts_mrid",
-        "ts_time_interval_start",
-        "ts_time_interval_end"
-      )
-      tbl_adj <- tbl_adj |>
-        arrange(
-          ts_time_interval_start,
-          ts_time_interval_end,
-          ts_point_position
-        ) |>
-        mutate(
-          across(everything(),
-                 \(x) vec_fill_missing(x = x, direction = "down")),
-          .by = all_of(group_cols_adj)
-        )
+      tbl_adj[["ts_source_position"]] <- NULL
 
       # append the adjusted timeseries data points to the 'ok' timeseries data
       tbl <- bind_rows(tbl, tbl_adj) |>
