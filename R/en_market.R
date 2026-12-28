@@ -1256,9 +1256,8 @@ intraday_prices <- function(
 #'                     "A47" = Manual Frequency Restoration Reserve
 #'                     "A60" = mFRR with scheduled activation
 #'                     "A61" = mFRR with direct activation
-#'                     "A67" = Frequency Containment Reserve
-#'                     "A68" = Automatic and Manual Frequency
-#'                             Restoration Reserve
+#'                     "A67" = Central selection aFRR
+#'                     "A68" = Local selection aFRR
 #' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
 #'                     One year range limit applies
 #' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format

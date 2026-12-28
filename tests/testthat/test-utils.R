@@ -2440,7 +2440,7 @@ testthat::test_that(
         call_count <<- call_count + 1L
         if (call_count == 1L) {
           httr2::response(
-            status_code = 200L,
+            status_code = 400L,
             url = req$url,
             headers = list("content-type" = "application/xml"),
             body = testthat::test_path("fixtures", "offset_response.xml") |>
@@ -2467,6 +2467,12 @@ testthat::test_that(
     )
     testthat::expect_type(object = result, type = "list")
     testthat::expect_length(object = result, n = 2L)
+    # the refused request, then one for each page
+    testthat::expect_equal(object = call_count, expected = 3L)
+    for (page in result) {
+      testthat::expect_s3_class(object = page, class = "xml_document")
+    }
+    testthat::expect_true(object = attr(x = result, which = "paged"))
   }
 )
 
@@ -3502,5 +3508,145 @@ testthat::test_that(
       security_token = token
     )
     testthat::expect_length(object = queries, n = 6L)
+  }
+)
+
+
+# a minimal market document: `reasons` go into its only time series,
+# `doc_reasons` next to it
+reason_doc <- function(reasons = "", doc_reasons = "") {
+  sprintf(
+    paste0(
+      "<Balancing_MarketDocument><mRID>d</mRID>",
+      "<createdDateTime>2026-12-10T00:00:00Z</createdDateTime>",
+      "<TimeSeries><mRID>1</mRID><businessType>A46</businessType>",
+      "<curveType>A01</curveType><Period><timeInterval>",
+      "<start>2026-12-08T23:00Z</start><end>2026-12-09T01:00Z</end>",
+      "</timeInterval><resolution>PT60M</resolution>",
+      "<Point><position>1</position><quantity>10</quantity></Point>",
+      "<Point><position>2</position><quantity>20</quantity></Point>",
+      "</Period>%s</TimeSeries>%s</Balancing_MarketDocument>"
+    ),
+    reasons, doc_reasons
+  ) |>
+    xml2::read_xml()
+}
+
+
+testthat::test_that(
+  desc = "several reasons of a time series do not repeat its points",
+  code = {
+    result <- reason_doc(
+      reasons = paste0(
+        "<Reason><code>B24</code><text>line A | B</text></Reason>",
+        "<Reason><code>A95</code></Reason>"
+      )
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(
+      object = result$ts_point_quantity, expected = c(10, 20)
+    )
+    testthat::expect_equal(
+      object = unique(result$ts_reason_code), expected = "B24 | A95"
+    )
+    testthat::expect_equal(
+      object = unique(result$ts_reason_text),
+      expected = "line A | B - Load flow overload | Complementary information"
+    )
+    # a single reason reads as before
+    single <- reason_doc(
+      reasons = "<Reason><code>B24</code><text>line A</text></Reason>"
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(
+      object = unique(single$ts_reason_text),
+      expected = "line A - Load flow overload"
+    )
+    testthat::expect_equal(
+      object = unique(single$ts_reason_code), expected = "B24"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "several reasons of a document keep their own texts",
+  code = {
+    result <- reason_doc(
+      doc_reasons = paste0(
+        "<Reason><code>B24</code></Reason>",
+        "<Reason><code>A95</code><text>note</text></Reason>"
+      )
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(object = nrow(result), expected = 2L)
+    testthat::expect_equal(
+      object = unique(result$reason_code), expected = "B24 | A95"
+    )
+    testthat::expect_equal(
+      object = unique(result$reason_text),
+      expected = "Load flow overload | note - Complementary information"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "ts_mrid goes on counting over the pages of a paged answer",
+  code = {
+    pages <- list(reason_doc(), reason_doc(), reason_doc())
+    ids <- function(result) {
+      extract_response(content = list(result = result, error = NULL)) |>
+        suppressMessages() |>
+        pluck("ts_mrid") |>
+        unique()
+    }
+    testthat::expect_equal(
+      object = ids(structure(pages, paged = TRUE)), expected = 1:3
+    )
+    # a paged answer can be one of several queries
+    testthat::expect_equal(
+      object = ids(list(structure(pages, paged = TRUE))), expected = 1:3
+    )
+    # a page can be a zip file with a single document
+    zipped <- lapply(X = pages, FUN = list)
+    testthat::expect_equal(
+      object = ids(structure(zipped, paged = TRUE)), expected = 1:3
+    )
+    # zip files with several documents (outages): the ids are left alone
+    zipped[[1L]] <- pages[1:2]
+    testthat::expect_equal(
+      object = ids(structure(zipped, paged = TRUE)), expected = 1
+    )
+    # the ids of separate queries are left alone
+    testthat::expect_equal(object = ids(pages), expected = 1)
+  }
+)
+
+
+testthat::test_that(
+  desc = "imbalance prices are nested per series and price component",
+  code = {
+    result <- testthat::test_path("fixtures", "imbalance_prices_a03.xml") |>
+      xml2::read_xml() |>
+      xml_to_table(tidy_output = FALSE) |>
+      suppressMessages()
+    testthat::expect_equal(object = nrow(result), expected = 4L)
+    testthat::expect_false(
+      object = any(
+        c("imbalance_price_amount", "financial_price_amount") %in% names(result)
+      )
+    )
+    for (point in result$ts_point) {
+      testthat::expect_equal(object = point$ts_point_position, expected = 1:6)
+      testthat::expect_equal(
+        object = point$imbalance_price_amount,
+        expected = c(110, 110, 130, 140, 140, 140)
+      )
+      testthat::expect_true(object = "financial_price_amount" %in% names(point))
+    }
   }
 )

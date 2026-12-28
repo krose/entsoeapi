@@ -14,6 +14,10 @@
 - `gen_installed_capacity_per_pt()` and `gen_installed_capacity_per_pu()` work without a `year`: the default is the current year, as documented. Previously the default always failed.
 - `netted_volumes()`, `exchanged_volumes()`, `netted_volumes_per_border()` and `exchanged_volumes_per_border()` query the previous day by default. The former default of seven days exceeded their one-day range limit.
 - A curly brace in an error message of the server is printed as it is. Previously the text between braces was evaluated as R code.
+- A time series with several reasons, e.g. in `redispatching_internal()`, returns each of its points once. Previously every point was repeated for each reason, so sums came out too high. `ts_reason_code` and `ts_reason_text` (and `reason_code`, `reason_text` of a document) list all the reasons, separated by " | ".
+- `ts_mrid` counts on over the pages of a long answer, e.g. in `procured_balancing_capacity()`. Previously it started from 1 on every page, so one id stood for several series.
+- `imbalance_prices(tidy_output = FALSE)` nests the prices with their positions into `ts_point`, one table per series and price component. Previously the rows were split by price and `ts_point` held the positions only.
+- The help of `aggregated_bids()` describes the process types "A67" and "A68" correctly: central and local selection aFRR.
 
 ## Miscellaneous
 
