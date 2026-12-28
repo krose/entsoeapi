@@ -1,3 +1,17 @@
+# entsoeapi (development version)
+
+## New functionality
+
+- None.
+
+## Changes
+
+- An expired entry of the persistent EIC cache (`options(entsoeapi.cache_dir = )`) is downloaded again at once. Previously the first calls after the expiry (one day by default) failed with errors such as "argument is of length zero" or "incorrect number of dimensions", and only a retry worked.
+
+## Miscellaneous
+
+- None.
+
 # entsoeapi v1.3.5 (2026-12-27)
 
 ## New functionality

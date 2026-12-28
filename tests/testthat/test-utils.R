@@ -3227,6 +3227,43 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "cache_get_or_compute() recomputes an expired disk cache entry",
+  code = {
+    cache_dir <- withr::local_tempdir()
+    withr::local_options(entsoeapi.cache_dir = cache_dir)
+    calls <- 0L
+    fetch <- \() {
+      entsoeapi:::cache_get_or_compute(
+        key = "expired_test_key",
+        compute_fn = \() {
+          calls <<- calls + 1L
+          data.frame(a = calls)
+        },
+        label = "x",
+        loud = FALSE
+      )
+    }
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 1L))
+
+    # age the file past the default maximum age of one day; it is still there,
+    # so the exists() method of the disk cache keeps reporting the key
+    cache_file <- list.files(path = cache_dir, full.names = TRUE)
+    testthat::expect_length(object = cache_file, n = 1L)
+    Sys.setFileTime(path = cache_file, time = Sys.time() - 2 * 86400)
+    testthat::expect_true(
+      object = entsoeapi:::eic_cache()$exists(key = "expired_test_key")
+    )
+
+    # the first call after the expiry has to return data, not a sentinel
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 2L))
+    # and the recomputed value is cached again
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 2L))
+    testthat::expect_identical(object = calls, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
   desc = "eic_cache() validates the cache options",
   code = {
     withr::local_options(entsoeapi.cache_dir = 42)

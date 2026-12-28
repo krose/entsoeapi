@@ -141,23 +141,27 @@ as_tbl <- function(df) {
 #'
 #' @return The cached or freshly computed value associated with `key`.
 #'   A `NULL` value (a failed download) is returned but not cached, so the
-#'   next call tries again instead of reusing the failure.
+#'   next call tries again instead of reusing the failure. An expired entry
+#'   counts as missing and is computed again.
 #'
+#' @importFrom cachem is.key_missing
 #' @importFrom cli cli_alert_info cli_h1
 #'
 #' @noRd
 cache_get_or_compute <- function(key, compute_fn, label, loud = TRUE) {
   if (loud) cli_h1("public download")
   cache <- eic_cache()
-  if (cache$exists(key = key)) {
-    if (loud) cli_alert_info("pulling {label} from cache")
-    cache$get(key = key)
-  } else {
+  # do not ask cache$exists() first: the disk cache reports an expired entry as
+  # existing, then get() drops it and returns a 'key_missing' object
+  val <- cache$get(key = key)
+  if (is.key_missing(val)) {
     if (loud) cli_alert_info("downloading {label} ...")
     val <- compute_fn()
     if (!is.null(val)) cache$set(key = key, value = val)
-    val
+  } else if (loud) {
+    cli_alert_info("pulling {label} from cache")
   }
+  val
 }
 
 
