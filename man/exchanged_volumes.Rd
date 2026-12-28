@@ -7,7 +7,7 @@
 exchanged_volumes(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")

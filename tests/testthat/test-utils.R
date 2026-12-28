@@ -1240,6 +1240,10 @@ testthat::test_that(
         "parent_market_document_mrid"
       )
     )
+    testthat::expect_identical(
+      object = tbl$doc_status,
+      expected = c("Active", "Available")
+    )
     testthat::expect_false(object = anyNA(tbl$created_date_time))
   }
 )
@@ -2436,7 +2440,7 @@ testthat::test_that(
         call_count <<- call_count + 1L
         if (call_count == 1L) {
           httr2::response(
-            status_code = 200L,
+            status_code = 400L,
             url = req$url,
             headers = list("content-type" = "application/xml"),
             body = testthat::test_path("fixtures", "offset_response.xml") |>
@@ -2463,6 +2467,12 @@ testthat::test_that(
     )
     testthat::expect_type(object = result, type = "list")
     testthat::expect_length(object = result, n = 2L)
+    # the refused request, then one for each page
+    testthat::expect_equal(object = call_count, expected = 3L)
+    for (page in result) {
+      testthat::expect_s3_class(object = page, class = "xml_document")
+    }
+    testthat::expect_true(object = attr(x = result, which = "paged"))
   }
 )
 
@@ -3227,6 +3237,43 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "cache_get_or_compute() recomputes an expired disk cache entry",
+  code = {
+    cache_dir <- withr::local_tempdir()
+    withr::local_options(entsoeapi.cache_dir = cache_dir)
+    calls <- 0L
+    fetch <- \() {
+      entsoeapi:::cache_get_or_compute(
+        key = "expired_test_key",
+        compute_fn = \() {
+          calls <<- calls + 1L
+          data.frame(a = calls)
+        },
+        label = "x",
+        loud = FALSE
+      )
+    }
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 1L))
+
+    # age the file past the default maximum age of one day; it is still there,
+    # so the exists() method of the disk cache keeps reporting the key
+    cache_file <- list.files(path = cache_dir, full.names = TRUE)
+    testthat::expect_length(object = cache_file, n = 1L)
+    Sys.setFileTime(path = cache_file, time = Sys.time() - 2 * 86400)
+    testthat::expect_true(
+      object = entsoeapi:::eic_cache()$exists(key = "expired_test_key")
+    )
+
+    # the first call after the expiry has to return data, not a sentinel
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 2L))
+    # and the recomputed value is cached again
+    testthat::expect_identical(object = fetch(), expected = data.frame(a = 2L))
+    testthat::expect_identical(object = calls, expected = 2L)
+  }
+)
+
+
+testthat::test_that(
   desc = "eic_cache() validates the cache options",
   code = {
     withr::local_options(entsoeapi.cache_dir = 42)
@@ -3236,5 +3283,370 @@ testthat::test_that(
       entsoeapi.cache_max_age = -1
     )
     testthat::expect_error(object = entsoeapi:::eic_cache())
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() accepts a start on 29 February with a year limit",
+  code = {
+    leap_day <- lubridate::ymd("2024-02-29", tz = "Europe/Brussels")
+    result <- entsoeapi:::check_period(
+      period_start = leap_day,
+      period_end = lubridate::ymd("2024-03-02", tz = "Europe/Brussels"),
+      period_length = "1 year"
+    )
+    testthat::expect_identical(
+      object = result,
+      expected = list(start = "202402282300", end = "202403012300")
+    )
+    testthat::expect_error(
+      object = entsoeapi:::check_period(
+        period_start = leap_day,
+        period_end = lubridate::ymd("2025-03-02", tz = "Europe/Brussels"),
+        period_length = "1 year"
+      ),
+      regexp = "1 year range limit should be applied"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() applies the limit to dates given as text",
+  code = {
+    for (limit in c("1 day", "1 year")) {
+      testthat::expect_identical(
+        object = suppressMessages(entsoeapi:::check_period(
+          period_start = "2024-01-01",
+          period_end = "2024-01-02 00:00:00",
+          period_length = limit
+        )),
+        expected = list(start = "202401010000", end = "202401020000")
+      )
+      testthat::expect_error(
+        object = suppressMessages(entsoeapi:::check_period(
+          period_start = "2024-01-01",
+          period_end = "2025-01-02",
+          period_length = limit
+        )),
+        regexp = "range limit should be applied"
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() allows the 25-hour day of the autumn clock change",
+  code = {
+    testthat::expect_identical(
+      object = entsoeapi:::check_period(
+        period_start = lubridate::ymd("2026-10-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd("2026-10-26", tz = "Europe/Brussels"),
+        period_length = "1 day"
+      ),
+      expected = list(start = "202610242200", end = "202610252300")
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "a server message with curly braces is reported, not evaluated",
+  code = {
+    evaluated <- FALSE
+    withr::local_options(entsoeapi.test_hook = \() evaluated <<- TRUE)
+    msg <- "bad {getOption('entsoeapi.test_hook')()} for {undefined_thing}"
+    responses <- list(
+      json = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "application/json"),
+        body = charToRaw(sprintf('{"message":"%s"}', msg))
+      ),
+      html = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "text/html"),
+        body = charToRaw(sprintf("<html><body>%s</body></html>", msg))
+      ),
+      xml = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "application/xml"),
+        body = charToRaw(sprintf(
+          "<A><Reason><code>999</code><text>%s</text></Reason></A>", msg
+        ))
+      )
+    )
+    for (resp in responses) {
+      httr2::local_mocked_responses(mock = \(req) resp)
+      # run_api_query() reports the message a second time
+      err <- testthat::expect_error(
+        object = suppressMessages(entsoeapi:::run_api_query(
+          query_string = "documentType=A44",
+          security_token = entsoeapi:::.test_token,
+          tidy_output = TRUE
+        ))
+      )
+      testthat::expect_match(
+        object = gsub(
+          pattern = "\\s+", replacement = " ", x = conditionMessage(err)
+        ),
+        regexp = msg,
+        fixed = TRUE
+      )
+    }
+    testthat::expect_false(object = evaluated)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_definitions() translates the document status, not a message type",
+  code = {
+    result <- suppressMessages(entsoeapi:::add_definitions(
+      tbl = data.frame(doc_status_value = c("A05", "A09", "A13", NA))
+    ))
+    testthat::expect_identical(
+      object = result$doc_status,
+      expected = c("Active", "Cancelled", "Withdrawn", NA)
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "xml_to_table() dates every capacity level of an outage",
+  code = {
+    withr::local_options(entsoeapi.cache_dir = NULL)
+    doc <- xml2::read_xml(testthat::test_path("fixtures", "outage_levels.xml"))
+    for (tidy in c(TRUE, FALSE)) {
+      result <- suppressMessages(
+        entsoeapi:::xml_to_table(xml_content = doc, tidy_output = tidy)
+      )
+      testthat::expect_identical(
+        object = result$ts_available_period_point_quantity,
+        expected = c(135, 125, 95, 40)
+      )
+      testthat::expect_identical(
+        object = format(
+          x = result$ts_available_period_point_dt_start,
+          format = "%Y-%m-%d %H:%M",
+          tz = "UTC"
+        ),
+        expected = c(
+          "2026-12-14 23:00", "2026-12-14 23:15", "2026-12-15 01:45",
+          "2026-12-15 03:00"
+        )
+      )
+      testthat::expect_identical(
+        object = format(
+          x = result$ts_available_period_time_interval_end,
+          format = "%Y-%m-%d %H:%M",
+          tz = "UTC"
+        ),
+        expected = c(rep("2026-12-15 02:00", 3L), "2026-12-15 05:00")
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_available_period_starts() keeps the rows of an odd resolution",
+  code = {
+    tbl <- data.frame(
+      ts_available_period_time_interval_start = as.POSIXct("2026-01-01", "UTC"),
+      ts_available_period_time_interval_end = as.POSIXct("2026-01-02", "UTC"),
+      ts_available_period_resolution = c("PT60M", "PT7M", NA),
+      ts_available_period_point_position = c(2, 1, 1)
+    )
+    testthat::expect_warning(
+      object = result <- entsoeapi:::add_available_period_starts(tbl = tbl),
+      regexp = "PT7M"
+    )
+    testthat::expect_identical(
+      object = result$ts_available_period_point_dt_start,
+      expected = as.POSIXct(c("2026-01-01 01:00:00", NA, NA), tz = "UTC")
+    )
+    other <- data.frame(a = 1)
+    testthat::expect_identical(
+      object = entsoeapi:::add_available_period_starts(tbl = other),
+      expected = other
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "the default arguments of the query functions are usable",
+  code = {
+    queries <- character(0L)
+    testthat::local_mocked_bindings(
+      run_api_query = \(query_string, ...) {
+        queries <<- c(queries, query_string)
+        data.frame()
+      },
+      .package = "entsoeapi"
+    )
+    token <- entsoeapi:::.test_token
+    hu <- "10YHU-MAVIR----U"
+    at <- "10YAT-APG------L"
+    gen_installed_capacity_per_pt(eic = hu, security_token = token)
+    gen_installed_capacity_per_pu(eic = hu, security_token = token)
+    testthat::expect_match(
+      object = queries,
+      regexp = paste0("periodStart=", format(Sys.Date(), "%Y"), "01010000")
+    )
+    netted_volumes(eic = hu, security_token = token)
+    exchanged_volumes(eic = hu, process_type = "A51", security_token = token)
+    exchanged_volumes_per_border(
+      acquiring_eic = hu, connecting_eic = at, process_type = "A51",
+      security_token = token
+    )
+    netted_volumes_per_border(
+      acquiring_eic = hu, connecting_eic = at, process_type = "A63",
+      security_token = token
+    )
+    testthat::expect_length(object = queries, n = 6L)
+  }
+)
+
+
+# a minimal market document: `reasons` go into its only time series,
+# `doc_reasons` next to it
+reason_doc <- function(reasons = "", doc_reasons = "") {
+  sprintf(
+    paste0(
+      "<Balancing_MarketDocument><mRID>d</mRID>",
+      "<createdDateTime>2026-12-10T00:00:00Z</createdDateTime>",
+      "<TimeSeries><mRID>1</mRID><businessType>A46</businessType>",
+      "<curveType>A01</curveType><Period><timeInterval>",
+      "<start>2026-12-08T23:00Z</start><end>2026-12-09T01:00Z</end>",
+      "</timeInterval><resolution>PT60M</resolution>",
+      "<Point><position>1</position><quantity>10</quantity></Point>",
+      "<Point><position>2</position><quantity>20</quantity></Point>",
+      "</Period>%s</TimeSeries>%s</Balancing_MarketDocument>"
+    ),
+    reasons, doc_reasons
+  ) |>
+    xml2::read_xml()
+}
+
+
+testthat::test_that(
+  desc = "several reasons of a time series do not repeat its points",
+  code = {
+    result <- reason_doc(
+      reasons = paste0(
+        "<Reason><code>B24</code><text>line A | B</text></Reason>",
+        "<Reason><code>A95</code></Reason>"
+      )
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(
+      object = result$ts_point_quantity, expected = c(10, 20)
+    )
+    testthat::expect_equal(
+      object = unique(result$ts_reason_code), expected = "B24 | A95"
+    )
+    testthat::expect_equal(
+      object = unique(result$ts_reason_text),
+      expected = "line A | B - Load flow overload | Complementary information"
+    )
+    # a single reason reads as before
+    single <- reason_doc(
+      reasons = "<Reason><code>B24</code><text>line A</text></Reason>"
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(
+      object = unique(single$ts_reason_text),
+      expected = "line A - Load flow overload"
+    )
+    testthat::expect_equal(
+      object = unique(single$ts_reason_code), expected = "B24"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "several reasons of a document keep their own texts",
+  code = {
+    result <- reason_doc(
+      doc_reasons = paste0(
+        "<Reason><code>B24</code></Reason>",
+        "<Reason><code>A95</code><text>note</text></Reason>"
+      )
+    ) |>
+      xml_to_table(tidy_output = TRUE) |>
+      suppressMessages()
+    testthat::expect_equal(object = nrow(result), expected = 2L)
+    testthat::expect_equal(
+      object = unique(result$reason_code), expected = "B24 | A95"
+    )
+    testthat::expect_equal(
+      object = unique(result$reason_text),
+      expected = "Load flow overload | note - Complementary information"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "ts_mrid goes on counting over the pages of a paged answer",
+  code = {
+    pages <- list(reason_doc(), reason_doc(), reason_doc())
+    ids <- function(result) {
+      extract_response(content = list(result = result, error = NULL)) |>
+        suppressMessages() |>
+        pluck("ts_mrid") |>
+        unique()
+    }
+    testthat::expect_equal(
+      object = ids(structure(pages, paged = TRUE)), expected = 1:3
+    )
+    # a paged answer can be one of several queries
+    testthat::expect_equal(
+      object = ids(list(structure(pages, paged = TRUE))), expected = 1:3
+    )
+    # a page can be a zip file with a single document
+    zipped <- lapply(X = pages, FUN = list)
+    testthat::expect_equal(
+      object = ids(structure(zipped, paged = TRUE)), expected = 1:3
+    )
+    # zip files with several documents (outages): the ids are left alone
+    zipped[[1L]] <- pages[1:2]
+    testthat::expect_equal(
+      object = ids(structure(zipped, paged = TRUE)), expected = 1
+    )
+    # the ids of separate queries are left alone
+    testthat::expect_equal(object = ids(pages), expected = 1)
+  }
+)
+
+
+testthat::test_that(
+  desc = "imbalance prices are nested per series and price component",
+  code = {
+    result <- testthat::test_path("fixtures", "imbalance_prices_a03.xml") |>
+      xml2::read_xml() |>
+      xml_to_table(tidy_output = FALSE) |>
+      suppressMessages()
+    testthat::expect_equal(object = nrow(result), expected = 4L)
+    testthat::expect_false(
+      object = any(
+        c("imbalance_price_amount", "financial_price_amount") %in% names(result)
+      )
+    )
+    for (point in result$ts_point) {
+      testthat::expect_equal(object = point$ts_point_position, expected = 1:6)
+      testthat::expect_equal(
+        object = point$imbalance_price_amount,
+        expected = c(110, 110, 130, 140, 140, 140)
+      )
+      testthat::expect_true(object = "financial_price_amount" %in% names(point))
+    }
   }
 )

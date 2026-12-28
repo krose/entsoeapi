@@ -6,7 +6,7 @@
 \usage{
 gen_installed_capacity_per_pu(
   eic = NULL,
-  year = year(Sys.Date()),
+  year = lubridate::year(Sys.Date()),
   psr_type = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")

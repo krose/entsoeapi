@@ -106,7 +106,7 @@ elastic_demands <- function(
 #'
 netted_volumes <- function(
   eic = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -185,7 +185,7 @@ netted_volumes <- function(
 exchanged_volumes <- function(
   eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -339,7 +339,7 @@ exchanged_volumes_per_border <- function(
   acquiring_eic = NULL,
   connecting_eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -420,7 +420,7 @@ netted_volumes_per_border <- function(
   acquiring_eic = NULL,
   connecting_eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
