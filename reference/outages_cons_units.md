@@ -96,19 +96,8 @@ df <- entsoeapi::outages_cons_units(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A76&biddingZone_Domain=10YFI-1--------U&periodStart=202404092200&periodEnd=202404102200&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Mon, 28 Dec 2026 12:04:09 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 13s for retry backoff ■■■                             
-#> Waiting 13s for retry backoff ■■■■■■■■■■                      
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:04:40 GMT
+#> <- Date: Mon, 28 Dec 2026 23:37:48 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -125,23 +114,26 @@ df <- entsoeapi::outages_cons_units(
 
 dplyr::glimpse(df)
 #> Rows: 1
-#> Columns: 18
-#> $ ts_bidding_zone_domain_mrid        <chr> "10YFI-1--------U"
-#> $ ts_bidding_zone_domain_name        <chr> "Finland"
-#> $ type                               <chr> "A76"
-#> $ type_def                           <chr> "Load unavailability"
-#> $ process_type                       <chr> "A26"
-#> $ process_type_def                   <chr> "Outage information"
-#> $ ts_business_type                   <chr> "A53"
-#> $ ts_business_type_def               <chr> "Planned maintenance"
-#> $ created_date_time                  <dttm> 2026-12-28 12:04:40
-#> $ reason_code                        <chr> "A95"
-#> $ reason_text                        <chr> "  - Complementary information"
-#> $ revision_number                    <dbl> 1
-#> $ unavailability_time_interval_start <dttm> 2024-04-10 04:00:00
-#> $ unavailability_time_interval_end   <dttm> 2024-04-10 09:00:00
-#> $ ts_available_period_resolution     <chr> "PT60M"
-#> $ ts_mrid                            <dbl> 1
-#> $ ts_available_period_point_quantity <dbl> 171
-#> $ ts_quantity_measure_unit_name      <chr> "MAW"
+#> Columns: 21
+#> $ ts_bidding_zone_domain_mrid             <chr> "10YFI-1--------U"
+#> $ ts_bidding_zone_domain_name             <chr> "Finland"
+#> $ type                                    <chr> "A76"
+#> $ type_def                                <chr> "Load unavailability"
+#> $ process_type                            <chr> "A26"
+#> $ process_type_def                        <chr> "Outage information"
+#> $ ts_business_type                        <chr> "A53"
+#> $ ts_business_type_def                    <chr> "Planned maintenance"
+#> $ created_date_time                       <dttm> 2026-12-28 23:37:48
+#> $ reason_code                             <chr> "A95"
+#> $ reason_text                             <chr> "  - Complementary information"
+#> $ revision_number                         <dbl> 1
+#> $ unavailability_time_interval_start      <dttm> 2024-04-10 04:00:00
+#> $ unavailability_time_interval_end        <dttm> 2024-04-10 09:00:00
+#> $ ts_available_period_resolution          <chr> "PT60M"
+#> $ ts_available_period_time_interval_start <dttm> 2024-04-10 04:00:00
+#> $ ts_available_period_time_interval_end   <dttm> 2024-04-10 09:00:00
+#> $ ts_available_period_point_dt_start      <dttm> 2024-04-10 04:00:00
+#> $ ts_mrid                                 <dbl> 1
+#> $ ts_available_period_point_quantity      <dbl> 171
+#> $ ts_quantity_measure_unit_name           <chr> "MAW"
 ```

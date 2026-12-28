@@ -94,7 +94,7 @@ df <- entsoeapi::outages_prod_units(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612282300&periodEnd=202612292300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:06:45 GMT
+#> <- Date: Mon, 28 Dec 2026 23:38:36 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,8 +104,8 @@ df <- entsoeapi::outages_prod_units(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpilPTuQ/unzipped_192c435144d1/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
-#> ✔ /tmp/RtmpilPTuQ/unzipped_192c435144d1/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612290600-202612291600.xml has been read in
+#> ✔ /tmp/RtmpEaekx4/unzipped_184d426677ff/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
+#> ✔ /tmp/RtmpEaekx4/unzipped_184d426677ff/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612290600-202612291600.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -115,31 +115,34 @@ df <- entsoeapi::outages_prod_units(
 
 dplyr::glimpse(df)
 #> Rows: 2
-#> Columns: 26
-#> $ ts_bidding_zone_domain_mrid        <chr> "10YFR-RTE------C", "10YFR-RTE------C"
-#> $ ts_bidding_zone_domain_name        <chr> "France", "France"
-#> $ ts_production_mrid                 <chr> "17W100P100P0315K", "17W100P100P0309F"
-#> $ ts_production_name                 <chr> "ASTON", "SAUSSAZ"
-#> $ ts_production_location_name        <chr> "FRANCE", "FRANCE"
-#> $ type                               <chr> "A77", "A77"
-#> $ type_def                           <chr> "Production unavailability", "Production unavailability"
-#> $ process_type                       <chr> "A26", "A26"
-#> $ process_type_def                   <chr> "Outage information", "Outage information"
-#> $ ts_business_type                   <chr> "A53", "A53"
-#> $ ts_business_type_def               <chr> "Planned maintenance", "Planned maintenance"
-#> $ ts_production_psr_type             <chr> "B11", "B11"
-#> $ ts_production_psr_type_def         <chr> "Hydro Run-of-river head installation", "Hydro Run-of-river head installati…
-#> $ created_date_time                  <dttm> 2026-12-21 15:16:01, 2025-11-25 10:09:19
-#> $ reason_code                        <chr> "B19", "B19"
-#> $ reason_text                        <chr> "Foreseen maintenance", "L'indisponibilité prévue n'aura pas lieu du 29/12/…
-#> $ revision_number                    <dbl> 1, 2
-#> $ unavailability_time_interval_start <dttm> 2026-12-23 09:00:00, 2026-12-29 06:00:00
-#> $ unavailability_time_interval_end   <dttm> 2027-01-05 16:00:00, 2026-12-29 16:00:00
-#> $ ts_available_period_resolution     <chr> "PT1M", "PT1M"
-#> $ ts_mrid                            <dbl> 1, 1
-#> $ ts_production_psr_nominal_p        <dbl> 104, 150
-#> $ ts_available_period_point_quantity <dbl> 0, 0
-#> $ ts_quantity_measure_unit_name      <chr> "MAW", "MAW"
-#> $ doc_status_value                   <chr> NA, "A09"
-#> $ doc_status                         <chr> NA, "Finalised schedule"
+#> Columns: 29
+#> $ ts_bidding_zone_domain_mrid             <chr> "10YFR-RTE------C", "10YFR-RTE------C"
+#> $ ts_bidding_zone_domain_name             <chr> "France", "France"
+#> $ ts_production_mrid                      <chr> "17W100P100P0315K", "17W100P100P0309F"
+#> $ ts_production_name                      <chr> "ASTON", "SAUSSAZ"
+#> $ ts_production_location_name             <chr> "FRANCE", "FRANCE"
+#> $ type                                    <chr> "A77", "A77"
+#> $ type_def                                <chr> "Production unavailability", "Production unavailability"
+#> $ process_type                            <chr> "A26", "A26"
+#> $ process_type_def                        <chr> "Outage information", "Outage information"
+#> $ ts_business_type                        <chr> "A53", "A53"
+#> $ ts_business_type_def                    <chr> "Planned maintenance", "Planned maintenance"
+#> $ ts_production_psr_type                  <chr> "B11", "B11"
+#> $ ts_production_psr_type_def              <chr> "Hydro Run-of-river head installation", "Hydro Run-of-river head insta…
+#> $ created_date_time                       <dttm> 2026-12-21 15:16:01, 2025-11-25 10:09:19
+#> $ reason_code                             <chr> "B19", "B19"
+#> $ reason_text                             <chr> "Foreseen maintenance", "L'indisponibilité prévue n'aura pas lieu du 2…
+#> $ revision_number                         <dbl> 1, 2
+#> $ unavailability_time_interval_start      <dttm> 2026-12-23 09:00:00, 2026-12-29 06:00:00
+#> $ unavailability_time_interval_end        <dttm> 2027-01-05 16:00:00, 2026-12-29 16:00:00
+#> $ ts_available_period_resolution          <chr> "PT1M", "PT1M"
+#> $ ts_available_period_time_interval_start <dttm> 2026-12-23 09:00:00, 2026-12-29 06:00:00
+#> $ ts_available_period_time_interval_end   <dttm> 2027-01-05 16:00:00, 2026-12-29 16:00:00
+#> $ ts_available_period_point_dt_start      <dttm> 2026-12-23 09:00:00, 2026-12-29 06:00:00
+#> $ ts_mrid                                 <dbl> 1, 1
+#> $ ts_production_psr_nominal_p             <dbl> 104, 150
+#> $ ts_available_period_point_quantity      <dbl> 0, 0
+#> $ ts_quantity_measure_unit_name           <chr> "MAW", "MAW"
+#> $ doc_status_value                        <chr> NA, "A09"
+#> $ doc_status                              <chr> NA, "Cancelled"
 ```

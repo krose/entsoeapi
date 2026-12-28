@@ -42,16 +42,15 @@ eic_all <- entsoeapi::all_allocated_eic()
 #> <- ETag: 0x8DF64800C7C42B2
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: e793a15c-a01e-0006-26c0-965855000000
+#> <- x-ms-request-id: a6461261-b01e-009c-1622-97c68c000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Mon, 28 Dec 2026 11:39:00 GMT
+#> <- Date: Mon, 28 Dec 2026 23:21:21 GMT
 #> <- 
 #> ✔ response has arrived
-#> converting ■■■■■                             13% | ETA:  7s
-#> converting ■■■■■■■■■■■■                      35% | ETA:  5s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■          76% | ETA:  2s
+#> converting ■■■■■■■                           19% | ETA:  4s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■■          77% | ETA:  1s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 dplyr::glimpse(eic_all)
@@ -61,7 +60,7 @@ dplyr::glimpse(eic_all)
 #> $ created_date_time                            <chr> "2026-12-28T01:15:15Z", "2026-12-28T01:15:15Z", "2026-12-28T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
-#> $ doc_status                                   <chr> "Control block area schedule", "Control block area schedule", "Co…
+#> $ doc_status                                   <chr> "Active", "Active", "Active", "Active", "Active", "Active", "Acti…
 #> $ instance_component_attribute                 <chr> "International", "International", "International", "International…
 #> $ long_name                                    <chr> "Tie Line Koman-KosovoB", "Urosevac_Skopje", "Prizren_Fierza", "P…
 #> $ display_name                                 <chr> "L_KOM-KOSB", "L_UROSEV_SKOPJE", "L_PRIZRE_FIERZA", "L_PEC_RIBARE…

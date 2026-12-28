@@ -25,9 +25,8 @@ aggregated_bids(
 
   Process type code: "A51" = aFRR "A46" = Replacement Reserve "A47" =
   Manual Frequency Restoration Reserve "A60" = mFRR with scheduled
-  activation "A61" = mFRR with direct activation "A67" = Frequency
-  Containment Reserve "A68" = Automatic and Manual Frequency Restoration
-  Reserve
+  activation "A61" = mFRR with direct activation "A67" = Central
+  selection aFRR "A68" = Local selection aFRR
 
 - period_start:
 
@@ -84,7 +83,7 @@ df <- entsoeapi::aggregated_bids(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A24&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:38:59 GMT
+#> <- Date: Mon, 28 Dec 2026 23:21:21 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -113,7 +112,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "…
 #> $ ts_business_type_def            <chr> "Aggregated energy data", "Aggregated energy data", "Aggregated energy data", …
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-28 11:38:59, 2026-12-28 11:38:59, 2026-12-28 11:38:59, 2026-12-28 11:…
+#> $ created_date_time               <dttm> 2026-12-28 23:21:21, 2026-12-28 23:21:21, 2026-12-28 23:21:21, 2026-12-28 23:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M…
 #> $ ts_time_interval_start          <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:…

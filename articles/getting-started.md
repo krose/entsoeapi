@@ -90,6 +90,15 @@ get_news(n = 3L)
 #> 
 #> ── ENTSO-E Transparency Platform News ──────────────────────────────────────────────────────────────────────────────────
 #> 
+#> ── Elia technical issues for Imbalance Prices & Total Imbalance Volumes data on 28/12/2026 ──
+#> 
+#> ℹ Mon, 28 Dec 2026 14:10:21 GMT
+#> Dear Transparency Platform Users,Due to a technical issue, Elia experienced publication problems with the following
+#> data on the Transparency Platform on 28/12/2026 between 03:30 and 08:00 CET for Imbalance Prices & Total Imbalance
+#> Volumes [17.1.G] & [17.1.H].The data published during this period may be incorrect.The technical issue has now been
+#> resolved. However, ex-post corrections may still be applied during the monthly validation process of the 15-minute
+#> Imbalance Price data.Kind regards,Transparency Platform team on behalf of Elia
+#> 
 #> ── Publication issue on Spanish Unavailability of Production and Generation Units since 15/12/2026 ──
 #> 
 #> ℹ Tue, 22 Dec 2026 13:15:13 GMT
@@ -105,15 +114,6 @@ get_news(n = 3L)
 #> Dear Transparency Platform users, Energinet is aware of the missing publication of Aggregated Generation per Type
 #> [16.1.B&C] data on the ENTSO-E Transparency Platform and is working to resolve the issue and restore data
 #> publication.Kind regards,Transparency Platform team on behalf of Energinet
-#> 
-#> ── CEPS publication issues for DIs 15.1.ABCD and 16.1.A since 10/12/2026 ──
-#> 
-#> ℹ Tue, 15 Dec 2026 09:37:15 GMT
-#> Dear Transparency Platform users,Due to the repeated publication of critical vulnerabilities in Microsoft technologies,
-#> CEPS had to temporarily disable services for communicating with external entities (such as generation units and
-#> production units) for preventive reasons.As a result, the publications of data items 15.1.ABCD and 16.1.A are suspended
-#> from 10.12.2026 until further notice.CEPS will provide updates on how the situation develops.Kind regards,Transparency
-#> Platform team on behalf of CEPS
 ```
 
 The result is returned invisibly as a tibble, so you can also capture
@@ -239,7 +239,7 @@ da_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202512312300&periodEnd=202601072300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:15:56 GMT
+#> <- Date: Mon, 28 Dec 2026 23:43:23 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -282,7 +282,7 @@ glimpse(da_prices)
 #> $ ts_auction_type_def                 <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "I…
 #> $ ts_business_type                    <chr> "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62…
 #> $ ts_business_type_def                <chr> "Spot price", "Spot price", "Spot price", "Spot price", "Spot price", "Spo…
-#> $ created_date_time                   <dttm> 2026-12-28 12:15:56, 2026-12-28 12:15:56, 2026-12-28 12:15:56, 2026-12-28…
+#> $ created_date_time                   <dttm> 2026-12-28 23:43:23, 2026-12-28 23:43:23, 2026-12-28 23:43:23, 2026-12-28…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                       <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "P…
 #> $ ts_time_interval_start              <dttm> 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31…
@@ -323,7 +323,7 @@ da_prices_nested <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202512312300&periodEnd=202601072300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:16:19 GMT
+#> <- Date: Mon, 28 Dec 2026 23:43:29 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -352,7 +352,7 @@ glimpse(da_prices_nested)
 #> $ ts_auction_type_def                 <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "I…
 #> $ ts_business_type                    <chr> "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62", "A62…
 #> $ ts_business_type_def                <chr> "Spot price", "Spot price", "Spot price", "Spot price", "Spot price", "Spo…
-#> $ created_date_time                   <dttm> 2026-12-28 12:16:19, 2026-12-28 12:16:19, 2026-12-28 12:16:19, 2026-12-28…
+#> $ created_date_time                   <dttm> 2026-12-28 23:43:29, 2026-12-28 23:43:29, 2026-12-28 23:43:29, 2026-12-28…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                       <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "P…
 #> $ ts_time_interval_start              <dttm> 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2026-01-01 23:00:00, 2026-01-01 …
@@ -412,7 +412,7 @@ da_prices_year <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10Y1001A1001A82H&out_Domain=10Y1001A1001A82H&periodStart=202312312300&periodEnd=202412302300&contract_MarketAgreement.type=A01&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:16:43 GMT
+#> <- Date: Mon, 28 Dec 2026 23:43:33 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

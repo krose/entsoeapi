@@ -34,6 +34,15 @@ entsoeapi::get_news()
 #> 
 #> ── ENTSO-E Transparency Platform News ──────────────────────────────────────────────────────────────────────────────────
 #> 
+#> ── Elia technical issues for Imbalance Prices & Total Imbalance Volumes data on 28/12/2026 ──
+#> 
+#> ℹ Mon, 28 Dec 2026 14:10:21 GMT
+#> Dear Transparency Platform Users,Due to a technical issue, Elia experienced publication problems with the following
+#> data on the Transparency Platform on 28/12/2026 between 03:30 and 08:00 CET for Imbalance Prices & Total Imbalance
+#> Volumes [17.1.G] & [17.1.H].The data published during this period may be incorrect.The technical issue has now been
+#> resolved. However, ex-post corrections may still be applied during the monthly validation process of the 15-minute
+#> Imbalance Price data.Kind regards,Transparency Platform team on behalf of Elia
+#> 
 #> ── Publication issue on Spanish Unavailability of Production and Generation Units since 15/12/2026 ──
 #> 
 #> ℹ Tue, 22 Dec 2026 13:15:13 GMT
@@ -69,21 +78,4 @@ entsoeapi::get_news()
 #> Capacities Explicit [11.1]Offered Transfer Capacities Implicit [11.1]Total Capacity Already Allocated [12.1.C]Transfer
 #> Capacities Allocated with Third Countries [12.1.H]Use of Transfer Capacity [12.1.A]As part of this correction, new
 #> instance codes have been generated.Kind regards,Transparency Platform team
-#> 
-#> ── Terna: Update on the: Temporary Unavailability of Reports 15.1.A and 16.1.A Publications for Italy ──
-#> 
-#> ℹ Thu, 10 Dec 2026 14:46:53 GMT
-#> Dear Transparency Platform users,Further to the notice published on 10 November 2026 concerning the temporary
-#> unavailability of Reports 15.1.A and 16.1.A publications for Italy, Terna would like to inform you that the recovery of
-#> the missing data has been completed.However, a limited number of dates related to Report 16.1.A remain outstanding due
-#> to a technical issue affecting the publication process on the ENTSO-E Transparency Platform. The dates for which data
-#> recovery is still pending are listed below:03/01/2026, 05/01/2026, 01/04/2026, 06/04/2026, 13/04/2026, 15/04/2026,
-#> 17/04/2026, 19/04/2026, 20/04/2026, 27/04/2026, 01/05/2026, 10/05/2026, 17/05/2026, 24/05/2026, 01/06/2026, 08/06/2026,
-#> 15/06/2026, 22/06/2026, 01/07/2026, 05/07/2026, 12/07/2026, 19/07/2026, 01/09/2026, 02/09/2026, 03/09/2026, 04/09/2026,
-#> 05/09/2029, 16/10/2026, 17/10/2026, 18/10/2026, 19/10/2026, 20/10/2026, 05/11/2026, 06/11/2026 and 07/11/2026.The issue
-#> has already been reported to ENTSO-E, which has involved its service provider to investigate and resolve it. A
-#> technical fix has been identified and is currently planned for deployment in an upcoming platform release.The recovery
-#> of the remaining data will be completed as soon as the technical issue has been resolved.Terna will continue to monitor
-#> the situation and provide further updates as necessary.We apologise for any inconvenience caused and thank you for your
-#> understanding.Best regardsTransparency Platform team
 ```

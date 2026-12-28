@@ -10,7 +10,7 @@ exchanged_volumes_per_border(
   acquiring_eic = NULL,
   connecting_eic = NULL,
   process_type = NULL,
-  period_start = ymd(Sys.Date() - days(x = 7L), tz = "Europe/Brussels"),
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
   period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
@@ -94,7 +94,7 @@ df <- entsoeapi::exchanged_volumes_per_border(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A30&processType=A60&Acquiring_domain=10YBE----------2&Connecting_Domain=10YFR-RTE------C&periodStart=202502282300&periodEnd=202503012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:46:28 GMT
+#> <- Date: Mon, 28 Dec 2026 23:27:50 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,7 +104,7 @@ df <- entsoeapi::exchanged_volumes_per_border(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpilPTuQ/unzipped_192c2344760e/001-NETTED_AND_EXCHANGED_VOLUMES_PER_BORDER_202502282300-202503012300.xml has been read in
+#> ✔ /tmp/RtmpEaekx4/unzipped_184d7f35ba67/001-NETTED_AND_EXCHANGED_VOLUMES_PER_BORDER_202502282300-202503012300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 
@@ -124,7 +124,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "A45", "A45", "A45", "A45", "A45", "A45", "A45", "A45", "A45", "A45", "A45", "…
 #> $ ts_business_type_def            <chr> "Schedule activated reserves", "Schedule activated reserves", "Schedule activa…
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-28 11:46:28, 2026-12-28 11:46:28, 2026-12-28 11:46:28, 2026-12-28 11:…
+#> $ created_date_time               <dttm> 2026-12-28 23:27:50, 2026-12-28 23:27:50, 2026-12-28 23:27:50, 2026-12-28 23:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M…
 #> $ ts_time_interval_start          <dttm> 2025-02-28 23:00:00, 2025-02-28 23:00:00, 2025-02-28 23:00:00, 2025-02-28 23:…

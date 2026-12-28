@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,9 +36,41 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.5/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.3.6" id="entsoeapi-v136-2026-12-28">entsoeapi v1.3.6 (2026-12-28)<a class="anchor" aria-label="anchor" href="#entsoeapi-v136-2026-12-28"></a></h2>
+<div class="section level3">
+<h3 id="new-functionality-1-3-6">New functionality<a class="anchor" aria-label="anchor" href="#new-functionality-1-3-6"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-1-3-6">Changes<a class="anchor" aria-label="anchor" href="#changes-1-3-6"></a></h3>
+<ul><li>An expired entry of the persistent EIC cache (<code>options(entsoeapi.cache_dir = )</code>) is downloaded again at once. Previously the first calls after the expiry (one day by default) failed with errors such as “argument is of length zero” or “incorrect number of dimensions”, and only a retry worked.</li>
+<li>Outages: <code><a href="../reference/outages_gen_units.html">outages_gen_units()</a></code>, <code><a href="../reference/outages_prod_units.html">outages_prod_units()</a></code> and the other outage functions return when each capacity level starts, in the new column <code>ts_available_period_point_dt_start</code> (UTC), together with the start and the end of its period (<code>ts_available_period_time_interval_start</code>, <code>ts_available_period_time_interval_end</code>). Previously an outage with several capacity levels returned them without any time.</li>
+<li>
+<code>doc_status</code> (also in <code><a href="../reference/all_allocated_eic.html">all_allocated_eic()</a></code>) is translated with the status codes (<code>status_types</code>): “A09” is “Cancelled” and “A05” is “Active”. Previously the message type of the same code was shown, e.g. “Finalised schedule” for a cancelled outage.</li>
+<li>A <code>period_start</code> on 29 February no longer fails with “missing value where TRUE/FALSE needed” in the functions with a one-year range limit.</li>
+<li>
+<code>period_start</code> and <code>period_end</code> given as text work in the functions with a range limit, too. Previously they failed with “Incompatible classes”.</li>
+<li>
+<code><a href="../reference/gen_installed_capacity_per_pt.html">gen_installed_capacity_per_pt()</a></code> and <code><a href="../reference/gen_installed_capacity_per_pu.html">gen_installed_capacity_per_pu()</a></code> work without a <code>year</code>: the default is the current year, as documented. Previously the default always failed.</li>
+<li>
+<code><a href="../reference/netted_volumes.html">netted_volumes()</a></code>, <code><a href="../reference/exchanged_volumes.html">exchanged_volumes()</a></code>, <code><a href="../reference/netted_volumes_per_border.html">netted_volumes_per_border()</a></code> and <code><a href="../reference/exchanged_volumes_per_border.html">exchanged_volumes_per_border()</a></code> query the previous day by default. The former default of seven days exceeded their one-day range limit.</li>
+<li>A curly brace in an error message of the server is printed as it is. Previously the text between braces was evaluated as R code.</li>
+<li>A time series with several reasons, e.g. in <code><a href="../reference/redispatching_internal.html">redispatching_internal()</a></code>, returns each of its points once. Previously every point was repeated for each reason, so sums came out too high. <code>ts_reason_code</code> and <code>ts_reason_text</code> (and <code>reason_code</code>, <code>reason_text</code> of a document) list all the reasons, separated by ” | “.</li>
+<li>
+<code>ts_mrid</code> counts on over the pages of a long answer, e.g. in <code><a href="../reference/procured_balancing_capacity.html">procured_balancing_capacity()</a></code>. Previously it started from 1 on every page, so one id stood for several series.</li>
+<li>
+<code>imbalance_prices(tidy_output = FALSE)</code> nests the prices with their positions into <code>ts_point</code>, one table per series and price component. Previously the rows were split by price and <code>ts_point</code> held the positions only.</li>
+<li>The help of <code><a href="../reference/aggregated_bids.html">aggregated_bids()</a></code> describes the process types “A67” and “A68” correctly: central and local selection aFRR.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="miscellaneous-1-3-6">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous-1-3-6"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.5" id="entsoeapi-v135-2026-12-27">entsoeapi v1.3.5 (2026-12-27)<a class="anchor" aria-label="anchor" href="#entsoeapi-v135-2026-12-27"></a></h2>
 <div class="section level3">

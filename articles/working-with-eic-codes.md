@@ -545,16 +545,15 @@ allocated_eic <- all_allocated_eic()
 #> <- ETag: 0x8DF64800C7C42B2
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 3b96bf3e-701e-00ac-2cc5-967843000000
+#> <- x-ms-request-id: 097bfcdf-401e-001e-2325-978732000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Mon, 28 Dec 2026 12:18:59 GMT
+#> <- Date: Mon, 28 Dec 2026 23:44:25 GMT
 #> <-
 #> ✔ response has arrived
-#> converting ■■■■■■                            16% | ETA:  5s
-#> converting ■■■■■■■■■■■■■                     38% | ETA:  4s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■        83% | ETA:  1s
+#> converting ■■■■■■■■                          23% | ETA:  3s
+#> converting ■■■■■■■■■■■                       35% | ETA:  3s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 glimpse(allocated_eic)
 #> Rows: 79,678
@@ -563,7 +562,7 @@ glimpse(allocated_eic)
 #> $ created_date_time                            <chr> "2026-12-28T01:15:15Z", "2026-12-28T01:15:15Z", "2026-12-28T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
-#> $ doc_status                                   <chr> "Control block area schedule", "Control block area schedule", "Co…
+#> $ doc_status                                   <chr> "Active", "Active", "Active", "Active", "Active", "Active", "Acti…
 #> $ instance_component_attribute                 <chr> "International", "International", "International", "International…
 #> $ long_name                                    <chr> "Tie Line Koman-KosovoB", "Urosevac_Skopje", "Prizren_Fierza", "P…
 #> $ display_name                                 <chr> "L_KOM-KOSB", "L_UROSEV_SKOPJE", "L_PRIZRE_FIERZA", "L_PEC_RIBARE…
@@ -591,24 +590,24 @@ allocated_eic |>
   t() |>
   kbl(format = "pipe") |>
   cat(sep = "\n")
-#> |                                             |                            |
-#> |:--------------------------------------------|:---------------------------|
-#> |revision_number                              |1                           |
-#> |created_date_time                            |2026-12-28T01:15:15Z        |
-#> |eic_code                                     |50WG00000001997X            |
-#> |doc_status_value                             |A05                         |
-#> |doc_status                                   |Control block area schedule |
-#> |instance_component_attribute                 |International               |
-#> |long_name                                    |USTA    G2      HYDRO       |
-#> |display_name                                 |NO-USTAG2                   |
-#> |last_request_date                            |2025-02-21                  |
-#> |responsible_market_participant_mrid          |10X1001A1001A38Y            |
-#> |description                                  |NA                          |
-#> |function_names                               |Generation Unit             |
-#> |deactivation_requested_date_and_or_time_date |NA                          |
-#> |market_participant_vat_code_name             |NA                          |
-#> |market_participant_acer_code_name            |NA                          |
-#> |parent_market_document_mrid                  |50WP000000016883            |
+#> |                                             |                      |
+#> |:--------------------------------------------|:---------------------|
+#> |revision_number                              |1                     |
+#> |created_date_time                            |2026-12-28T01:15:15Z  |
+#> |eic_code                                     |50WG00000001997X      |
+#> |doc_status_value                             |A05                   |
+#> |doc_status                                   |Active                |
+#> |instance_component_attribute                 |International         |
+#> |long_name                                    |USTA    G2      HYDRO |
+#> |display_name                                 |NO-USTAG2             |
+#> |last_request_date                            |2025-02-21            |
+#> |responsible_market_participant_mrid          |10X1001A1001A38Y      |
+#> |description                                  |NA                    |
+#> |function_names                               |Generation Unit       |
+#> |deactivation_requested_date_and_or_time_date |NA                    |
+#> |market_participant_vat_code_name             |NA                    |
+#> |market_participant_acer_code_name            |NA                    |
+#> |parent_market_document_mrid                  |50WP000000016883      |
 
 cli_h1("all_approved_eic()")
 #> 
@@ -806,7 +805,7 @@ es_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202512312300&periodEnd=202601032300&contract_MarketAgreement.type=A07&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 12:19:38 GMT
+#> <- Date: Mon, 28 Dec 2026 23:44:52 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

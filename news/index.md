@@ -1,5 +1,74 @@
 # Changelog
 
+## entsoeapi v1.3.6 (2026-12-28)
+
+### New functionality
+
+- None.
+
+### Changes
+
+- An expired entry of the persistent EIC cache
+  (`options(entsoeapi.cache_dir = )`) is downloaded again at once.
+  Previously the first calls after the expiry (one day by default)
+  failed with errors such as “argument is of length zero” or “incorrect
+  number of dimensions”, and only a retry worked.
+- Outages:
+  [`outages_gen_units()`](https://krose.github.io/entsoeapi/reference/outages_gen_units.md),
+  [`outages_prod_units()`](https://krose.github.io/entsoeapi/reference/outages_prod_units.md)
+  and the other outage functions return when each capacity level starts,
+  in the new column `ts_available_period_point_dt_start` (UTC), together
+  with the start and the end of its period
+  (`ts_available_period_time_interval_start`,
+  `ts_available_period_time_interval_end`). Previously an outage with
+  several capacity levels returned them without any time.
+- `doc_status` (also in
+  [`all_allocated_eic()`](https://krose.github.io/entsoeapi/reference/all_allocated_eic.md))
+  is translated with the status codes (`status_types`): “A09” is
+  “Cancelled” and “A05” is “Active”. Previously the message type of the
+  same code was shown, e.g. “Finalised schedule” for a cancelled outage.
+- A `period_start` on 29 February no longer fails with “missing value
+  where TRUE/FALSE needed” in the functions with a one-year range limit.
+- `period_start` and `period_end` given as text work in the functions
+  with a range limit, too. Previously they failed with “Incompatible
+  classes”.
+- [`gen_installed_capacity_per_pt()`](https://krose.github.io/entsoeapi/reference/gen_installed_capacity_per_pt.md)
+  and
+  [`gen_installed_capacity_per_pu()`](https://krose.github.io/entsoeapi/reference/gen_installed_capacity_per_pu.md)
+  work without a `year`: the default is the current year, as documented.
+  Previously the default always failed.
+- [`netted_volumes()`](https://krose.github.io/entsoeapi/reference/netted_volumes.md),
+  [`exchanged_volumes()`](https://krose.github.io/entsoeapi/reference/exchanged_volumes.md),
+  [`netted_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/netted_volumes_per_border.md)
+  and
+  [`exchanged_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/exchanged_volumes_per_border.md)
+  query the previous day by default. The former default of seven days
+  exceeded their one-day range limit.
+- A curly brace in an error message of the server is printed as it is.
+  Previously the text between braces was evaluated as R code.
+- A time series with several reasons, e.g. in
+  [`redispatching_internal()`](https://krose.github.io/entsoeapi/reference/redispatching_internal.md),
+  returns each of its points once. Previously every point was repeated
+  for each reason, so sums came out too high. `ts_reason_code` and
+  `ts_reason_text` (and `reason_code`, `reason_text` of a document) list
+  all the reasons, separated by ” \| “.
+- `ts_mrid` counts on over the pages of a long answer, e.g. in
+  [`procured_balancing_capacity()`](https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.md).
+  Previously it started from 1 on every page, so one id stood for
+  several series.
+- `imbalance_prices(tidy_output = FALSE)` nests the prices with their
+  positions into `ts_point`, one table per series and price component.
+  Previously the rows were split by price and `ts_point` held the
+  positions only.
+- The help of
+  [`aggregated_bids()`](https://krose.github.io/entsoeapi/reference/aggregated_bids.md)
+  describes the process types “A67” and “A68” correctly: central and
+  local selection aFRR.
+
+### Miscellaneous
+
+- None.
+
 ## entsoeapi v1.3.5 (2026-12-27)
 
 ### New functionality
