@@ -104,7 +104,7 @@ cli_h1("Bidding Zones")
 #> 
 #> ── Bidding Zones ───────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total zones: {nrow(zones)}")
-#> Total zones: 1846
+#> Total zones: 1847
 
 # Find specific countries
 zones |>
@@ -328,7 +328,7 @@ cli_h1("Power Resources")
 #> 
 #> ── Power Resources ─────────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total resources: {nrow(resources)}")
-#> Total resources: 38752
+#> Total resources: 38754
 
 # Find German power plants
 resources |>
@@ -434,7 +434,7 @@ cli_h1("All Approved EICs")
 #> 
 #> ── All Approved EICs ───────────────────────────────────────────────────────────────────────────────────────────────────
 cli_text("Total EICs: {nrow(all_eic)}")
-#> Total EICs: 76268
+#> Total EICs: 76271
 
 # Count by type
 all_eic |>
@@ -444,12 +444,12 @@ all_eic |>
   cat(sep = "\n")
 #> |type |     n|   pct|
 #> |:----|-----:|-----:|
-#> |W    | 38752| 50.81|
+#> |W    | 38754| 50.81|
 #> |X    | 15670| 20.55|
 #> |T    | 13376| 17.54|
 #> |A    |  2937|  3.85|
 #> |Z    |  2553|  3.35|
-#> |Y    |  1846|  2.42|
+#> |Y    |  1847|  2.42|
 #> |V    |  1134|  1.49|
 ```
 
@@ -500,7 +500,7 @@ approved_eic <- all_approved_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ pulling A_eicCodes.csv file from cache
 glimpse(approved_eic)
-#> Rows: 76,268
+#> Rows: 76,271
 #> Columns: 11
 #> $ eic_code                            <chr> "26X00000001515-Y", "26X00000105734-O", "26X00000105740-W", "10X1001A1001A…
 #> $ eic_display_name                    <chr> "LA_220", "IT-GEO____SPA", "IT-BETA_ENERGYS", "ELIA", "ENERGINET-DK", "FIN…
@@ -538,29 +538,29 @@ allocated_eic <- all_allocated_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ downloading all_allocated_eic table ...
 #> <- HTTP/1.1 200 OK
-#> <- Content-Length: 50522006
+#> <- Content-Length: 50535047
 #> <- Content-Type: application/octet-stream
-#> <- Content-MD5: 9uM8+9JdtzbpwQzP34IhIg==
-#> <- Last-Modified: Fri, 25 Dec 2026 01:15:23 GMT
-#> <- ETag: 0x8DF62248D130BAA
+#> <- Content-MD5: TsUdf/vEGMAlLFB2ybLkJQ==
+#> <- Last-Modified: Mon, 28 Dec 2026 01:15:23 GMT
+#> <- ETag: 0x8DF64800C7C42B2
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: ccd3d2be-501e-005f-40b0-94dfd6000000
+#> <- x-ms-request-id: 8d478fa1-301e-00f0-21bf-962d1b000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Fri, 25 Dec 2026 20:45:29 GMT
+#> <- Date: Mon, 28 Dec 2026 11:33:49 GMT
 #> <-
 #> ✔ response has arrived
 #> converting ■■■■■                             13% | ETA:  7s
-#> converting ■■■■■■■■■■■■■                     40% | ETA:  4s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■       86% | ETA:  1s
+#> converting ■■■■■■■■■■                        30% | ETA:  5s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■■          76% | ETA:  2s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 glimpse(allocated_eic)
-#> Rows: 79,658
+#> Rows: 79,678
 #> Columns: 16
 #> $ revision_number                              <chr> "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", …
-#> $ created_date_time                            <chr> "2026-12-25T01:15:15Z", "2026-12-25T01:15:15Z", "2026-12-25T01:15…
+#> $ created_date_time                            <chr> "2026-12-28T01:15:15Z", "2026-12-28T01:15:15Z", "2026-12-28T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
 #> $ doc_status                                   <chr> "Control block area schedule", "Control block area schedule", "Co…
@@ -594,7 +594,7 @@ allocated_eic |>
 #> |                                             |                            |
 #> |:--------------------------------------------|:---------------------------|
 #> |revision_number                              |1                           |
-#> |created_date_time                            |2026-12-25T01:15:15Z        |
+#> |created_date_time                            |2026-12-28T01:15:15Z        |
 #> |eic_code                                     |50WG00000001997X            |
 #> |doc_status_value                             |A05                         |
 #> |doc_status                                   |Control block area schedule |
@@ -806,7 +806,7 @@ es_prices <- energy_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YES-REE------0&out_Domain=10YES-REE------0&periodStart=202512312300&periodEnd=202601032300&contract_MarketAgreement.type=A07&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:46:00 GMT
+#> <- Date: Mon, 28 Dec 2026 11:34:27 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

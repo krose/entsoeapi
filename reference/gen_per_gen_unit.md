@@ -85,7 +85,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> → https://web-api.tp.entsoe.eu/api?In_Domain=10YDE-VE-------2&documentType=A73&processType=A16&psrType=B04&periodStart=202002042300&periodEnd=202002052300&securityToken=<...>
 #> → https://web-api.tp.entsoe.eu/api?In_Domain=10YDE-VE-------2&documentType=A73&processType=A16&psrType=B05&periodStart=202002042300&periodEnd=202002052300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:31:45 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:04 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -95,19 +95,14 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:31:55 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Mon, 28 Dec 2026 11:10:09 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002012300-202002022300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:00 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:28 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -118,18 +113,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:01 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
-#> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202001302300-202001312300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:01 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:28 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -140,7 +124,18 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:01 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:29 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002012300-202002022300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Mon, 28 Dec 2026 11:10:31 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -150,41 +145,31 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Mon, 28 Dec 2026 11:10:33 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Mon, 28 Dec 2026 11:10:36 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:12 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:43 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202001302300-202001312300.xml"
 #> <- Content-Encoding: gzip
 #> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:12 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
-#> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:13 GMT
-#> <- Content-Type: text/xml
-#> <- Transfer-Encoding: chunked
-#> <- Connection: keep-alive
-#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
-#> <- Content-Encoding: gzip
-#> <- Strict-Transport-Security: max-age=31536000
-#> <- Vary: accept-encoding
-#> <- X-Content-Type-Options: nosniff
-#> <- 
-#> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:13 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:48 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -195,7 +180,40 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:19 GMT
+#> <- Date: Mon, 28 Dec 2026 11:10:50 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002032300-202002042300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Mon, 28 Dec 2026 11:10:59 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Mon, 28 Dec 2026 11:11:00 GMT
+#> <- Content-Type: text/xml
+#> <- Transfer-Encoding: chunked
+#> <- Connection: keep-alive
+#> <- Content-Disposition: inline; filename="Actual Generation Output per Generation Unit_202002022300-202002032300.xml"
+#> <- Content-Encoding: gzip
+#> <- Strict-Transport-Security: max-age=31536000
+#> <- Vary: accept-encoding
+#> <- X-Content-Type-Options: nosniff
+#> <- 
+#> <- HTTP/1.1 200 OK
+#> <- Date: Mon, 28 Dec 2026 11:11:03 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -206,7 +224,7 @@ df <- entsoeapi::gen_per_gen_unit(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Fri, 25 Dec 2026 20:32:26 GMT
+#> <- Date: Mon, 28 Dec 2026 11:11:08 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -320,7 +338,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
 #> $ ts_mkt_psr_type                 <chr> "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "B04", "…
 #> $ ts_mkt_psr_type_def             <chr> "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil Gas", "Fossil …
-#> $ created_date_time               <dttm> 2026-12-25 20:31:45, 2026-12-25 20:31:45, 2026-12-25 20:31:45, 2026-12-25 20:…
+#> $ created_date_time               <dttm> 2026-12-28 11:10:04, 2026-12-28 11:10:04, 2026-12-28 11:10:04, 2026-12-28 11:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:00:00, 2020-01-30 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…

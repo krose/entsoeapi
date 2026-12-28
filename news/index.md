@@ -1,5 +1,30 @@
 # Changelog
 
+## entsoeapi v1.3.5 (2026-12-27)
+
+### New functionality
+
+- None.
+
+### Changes
+
+- Omitted points of a time series with curve type A03 now repeat the
+  whole preceding point. When a point had several rows, only its last
+  row was repeated:
+  [`imbalance_prices()`](https://krose.github.io/entsoeapi/reference/imbalance_prices.md)
+  lost the scarcity component of every omitted quarter-hour while
+  keeping the incentive one.
+- Whether a curve type A03 series has omitted points is decided by its
+  distinct positions, not by its number of rows, so a series with
+  several rows per point can no longer pass as complete.
+- A value that is missing from a submitted point of such a series stays
+  `NA`. Previously it was overwritten with the value of the preceding
+  point when the series also had omitted points.
+
+### Miscellaneous
+
+- None.
+
 ## entsoeapi v1.3.4 (2026-12-25)
 
 ### New functionality
