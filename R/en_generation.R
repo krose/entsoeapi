@@ -45,7 +45,7 @@ globalVariables(
 gen_installed_capacity_per_pt <- function(
   eic = NULL,
   psr_type = NULL,
-  year = year(Sys.Date()),
+  year = lubridate::year(Sys.Date()),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
@@ -107,7 +107,7 @@ gen_installed_capacity_per_pt <- function(
 #'
 gen_installed_capacity_per_pu <- function(
   eic = NULL,
-  year = year(Sys.Date()),
+  year = lubridate::year(Sys.Date()),
   psr_type = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")

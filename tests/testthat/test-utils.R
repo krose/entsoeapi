@@ -1240,6 +1240,10 @@ testthat::test_that(
         "parent_market_document_mrid"
       )
     )
+    testthat::expect_identical(
+      object = tbl$doc_status,
+      expected = c("Active", "Available")
+    )
     testthat::expect_false(object = anyNA(tbl$created_date_time))
   }
 )
@@ -3273,5 +3277,230 @@ testthat::test_that(
       entsoeapi.cache_max_age = -1
     )
     testthat::expect_error(object = entsoeapi:::eic_cache())
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() accepts a start on 29 February with a year limit",
+  code = {
+    leap_day <- lubridate::ymd("2024-02-29", tz = "Europe/Brussels")
+    result <- entsoeapi:::check_period(
+      period_start = leap_day,
+      period_end = lubridate::ymd("2024-03-02", tz = "Europe/Brussels"),
+      period_length = "1 year"
+    )
+    testthat::expect_identical(
+      object = result,
+      expected = list(start = "202402282300", end = "202403012300")
+    )
+    testthat::expect_error(
+      object = entsoeapi:::check_period(
+        period_start = leap_day,
+        period_end = lubridate::ymd("2025-03-02", tz = "Europe/Brussels"),
+        period_length = "1 year"
+      ),
+      regexp = "1 year range limit should be applied"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() applies the limit to dates given as text",
+  code = {
+    for (limit in c("1 day", "1 year")) {
+      testthat::expect_identical(
+        object = suppressMessages(entsoeapi:::check_period(
+          period_start = "2024-01-01",
+          period_end = "2024-01-02 00:00:00",
+          period_length = limit
+        )),
+        expected = list(start = "202401010000", end = "202401020000")
+      )
+      testthat::expect_error(
+        object = suppressMessages(entsoeapi:::check_period(
+          period_start = "2024-01-01",
+          period_end = "2025-01-02",
+          period_length = limit
+        )),
+        regexp = "range limit should be applied"
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() allows the 25-hour day of the autumn clock change",
+  code = {
+    testthat::expect_identical(
+      object = entsoeapi:::check_period(
+        period_start = lubridate::ymd("2026-10-25", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd("2026-10-26", tz = "Europe/Brussels"),
+        period_length = "1 day"
+      ),
+      expected = list(start = "202610242200", end = "202610252300")
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "a server message with curly braces is reported, not evaluated",
+  code = {
+    evaluated <- FALSE
+    withr::local_options(entsoeapi.test_hook = \() evaluated <<- TRUE)
+    msg <- "bad {getOption('entsoeapi.test_hook')()} for {undefined_thing}"
+    responses <- list(
+      json = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "application/json"),
+        body = charToRaw(sprintf('{"message":"%s"}', msg))
+      ),
+      html = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "text/html"),
+        body = charToRaw(sprintf("<html><body>%s</body></html>", msg))
+      ),
+      xml = httr2::response(
+        status_code = 400L,
+        headers = list(`content-type` = "application/xml"),
+        body = charToRaw(sprintf(
+          "<A><Reason><code>999</code><text>%s</text></Reason></A>", msg
+        ))
+      )
+    )
+    for (resp in responses) {
+      httr2::local_mocked_responses(mock = \(req) resp)
+      # run_api_query() reports the message a second time
+      err <- testthat::expect_error(
+        object = suppressMessages(entsoeapi:::run_api_query(
+          query_string = "documentType=A44",
+          security_token = entsoeapi:::.test_token,
+          tidy_output = TRUE
+        ))
+      )
+      testthat::expect_match(
+        object = gsub(
+          pattern = "\\s+", replacement = " ", x = conditionMessage(err)
+        ),
+        regexp = msg,
+        fixed = TRUE
+      )
+    }
+    testthat::expect_false(object = evaluated)
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_definitions() translates the document status, not a message type",
+  code = {
+    result <- suppressMessages(entsoeapi:::add_definitions(
+      tbl = data.frame(doc_status_value = c("A05", "A09", "A13", NA))
+    ))
+    testthat::expect_identical(
+      object = result$doc_status,
+      expected = c("Active", "Cancelled", "Withdrawn", NA)
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "xml_to_table() dates every capacity level of an outage",
+  code = {
+    withr::local_options(entsoeapi.cache_dir = NULL)
+    doc <- xml2::read_xml(testthat::test_path("fixtures", "outage_levels.xml"))
+    for (tidy in c(TRUE, FALSE)) {
+      result <- suppressMessages(
+        entsoeapi:::xml_to_table(xml_content = doc, tidy_output = tidy)
+      )
+      testthat::expect_identical(
+        object = result$ts_available_period_point_quantity,
+        expected = c(135, 125, 95, 40)
+      )
+      testthat::expect_identical(
+        object = format(
+          x = result$ts_available_period_point_dt_start,
+          format = "%Y-%m-%d %H:%M",
+          tz = "UTC"
+        ),
+        expected = c(
+          "2026-12-14 23:00", "2026-12-14 23:15", "2026-12-15 01:45",
+          "2026-12-15 03:00"
+        )
+      )
+      testthat::expect_identical(
+        object = format(
+          x = result$ts_available_period_time_interval_end,
+          format = "%Y-%m-%d %H:%M",
+          tz = "UTC"
+        ),
+        expected = c(rep("2026-12-15 02:00", 3L), "2026-12-15 05:00")
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  desc = "add_available_period_starts() keeps the rows of an odd resolution",
+  code = {
+    tbl <- data.frame(
+      ts_available_period_time_interval_start = as.POSIXct("2026-01-01", "UTC"),
+      ts_available_period_time_interval_end = as.POSIXct("2026-01-02", "UTC"),
+      ts_available_period_resolution = c("PT60M", "PT7M", NA),
+      ts_available_period_point_position = c(2, 1, 1)
+    )
+    testthat::expect_warning(
+      object = result <- entsoeapi:::add_available_period_starts(tbl = tbl),
+      regexp = "PT7M"
+    )
+    testthat::expect_identical(
+      object = result$ts_available_period_point_dt_start,
+      expected = as.POSIXct(c("2026-01-01 01:00:00", NA, NA), tz = "UTC")
+    )
+    other <- data.frame(a = 1)
+    testthat::expect_identical(
+      object = entsoeapi:::add_available_period_starts(tbl = other),
+      expected = other
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "the default arguments of the query functions are usable",
+  code = {
+    queries <- character(0L)
+    testthat::local_mocked_bindings(
+      run_api_query = \(query_string, ...) {
+        queries <<- c(queries, query_string)
+        data.frame()
+      },
+      .package = "entsoeapi"
+    )
+    token <- entsoeapi:::.test_token
+    hu <- "10YHU-MAVIR----U"
+    at <- "10YAT-APG------L"
+    gen_installed_capacity_per_pt(eic = hu, security_token = token)
+    gen_installed_capacity_per_pu(eic = hu, security_token = token)
+    testthat::expect_match(
+      object = queries,
+      regexp = paste0("periodStart=", format(Sys.Date(), "%Y"), "01010000")
+    )
+    netted_volumes(eic = hu, security_token = token)
+    exchanged_volumes(eic = hu, process_type = "A51", security_token = token)
+    exchanged_volumes_per_border(
+      acquiring_eic = hu, connecting_eic = at, process_type = "A51",
+      security_token = token
+    )
+    netted_volumes_per_border(
+      acquiring_eic = hu, connecting_eic = at, process_type = "A63",
+      security_token = token
+    )
+    testthat::expect_length(object = queries, n = 6L)
   }
 )

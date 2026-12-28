@@ -7,6 +7,13 @@
 ## Changes
 
 - An expired entry of the persistent EIC cache (`options(entsoeapi.cache_dir = )`) is downloaded again at once. Previously the first calls after the expiry (one day by default) failed with errors such as "argument is of length zero" or "incorrect number of dimensions", and only a retry worked.
+- Outages: `outages_gen_units()`, `outages_prod_units()` and the other outage functions return when each capacity level starts, in the new column `ts_available_period_point_dt_start` (UTC), together with the start and the end of its period (`ts_available_period_time_interval_start`, `ts_available_period_time_interval_end`). Previously an outage with several capacity levels returned them without any time.
+- `doc_status` (also in `all_allocated_eic()`) is translated with the status codes (`status_types`): "A09" is "Cancelled" and "A05" is "Active". Previously the message type of the same code was shown, e.g. "Finalised schedule" for a cancelled outage.
+- A `period_start` on 29 February no longer fails with "missing value where TRUE/FALSE needed" in the functions with a one-year range limit.
+- `period_start` and `period_end` given as text work in the functions with a range limit, too. Previously they failed with "Incompatible classes".
+- `gen_installed_capacity_per_pt()` and `gen_installed_capacity_per_pu()` work without a `year`: the default is the current year, as documented. Previously the default always failed.
+- `netted_volumes()`, `exchanged_volumes()`, `netted_volumes_per_border()` and `exchanged_volumes_per_border()` query the previous day by default. The former default of seven days exceeded their one-day range limit.
+- A curly brace in an error message of the server is printed as it is. Previously the text between braces was evaluated as R code.
 
 ## Miscellaneous
 

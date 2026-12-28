@@ -1138,6 +1138,78 @@ tidy_or_not <- function(tbl, tidy_output = FALSE) {
 
 
 #' @title
+#' Escape curly braces for the cli message functions
+#'
+#' @description
+#' `cli_abort()` and its siblings treat their message as a glue template, so a
+#' `{...}` in a text that comes from outside (e.g. a server message) would be
+#' evaluated as R code. Doubled braces are printed literally.
+#'
+#' @param x Character vector or `NULL`.
+#'
+#' @return `x` with every curly brace doubled; `NULL` for `NULL`.
+#'
+#' @noRd
+escape_braces <- function(x) {
+  if (is.null(x)) return(NULL)
+  gsub(pattern = "([{}])", replacement = "\\1\\1", x = x)
+}
+
+
+#' @title
+#' Add the start time of each capacity level of an outage
+#'
+#' @description
+#' An outage document describes the remaining capacity as points of an
+#' `Available_Period`: each point holds from its own position until the next
+#' one, or until the end of the period. The position alone is of no use in the
+#' result table, so it is converted to a timestamp.
+#'
+#' @param tbl A data frame with snake_case column names.
+#'
+#' @return `tbl` with the extra `ts_available_period_point_dt_start` column
+#'   (POSIXct, UTC); unchanged when it has no available period columns. The
+#'   timestamp is `NA`, with a warning, when the resolution is not supported.
+#'
+#' @importFrom vctrs vec_group_loc
+#' @importFrom cli cli_warn
+#'
+#' @noRd
+add_available_period_starts <- function(tbl) {
+  prefix <- "ts_available_period_"
+  key_cols <- paste0(
+    prefix, c("time_interval_start", "time_interval_end", "resolution")
+  )
+  position_col <- paste0(prefix, "point_position")
+  if (!all(c(key_cols, position_col) %in% names(tbl))) return(tbl)
+
+  starts <- as.POSIXct(x = rep(x = NA_real_, nrow(tbl)), tz = "UTC")
+  groups <- vec_group_loc(tbl[key_cols])
+  for (i in seq_len(nrow(groups))) {
+    key <- groups$key[i, ]
+    if (anyNA(unlist(key))) next
+    loc <- groups$loc[[i]]
+    starts[loc] <- tryCatch(
+      expr = ts_point_starts(
+        start = key[[1L]],
+        end = key[[2L]],
+        resolution = key[[3L]],
+        position = tbl[[position_col]][loc]
+      ),
+      error = \(e) {
+        cli_warn(
+          "The capacity levels with resolution {key[[3L]]} are not dated."
+        )
+        as.POSIXct(x = NA_real_, tz = "UTC")
+      }
+    )
+  }
+  tbl[[paste0(prefix, "point_dt_start")]] <- starts
+  tbl
+}
+
+
+#' @title
 #' calculate offset URLs
 #'
 #' @param reason Character scalar. The reason text returned by the API that
@@ -1227,7 +1299,7 @@ read_zipped_xml <- function(temp_file_path) {
         xml_content
       })
   } else {
-    cli_abort(conditionMessage(unzipped_files$error))
+    cli_abort(escape_braces(conditionMessage(unzipped_files$error)))
   }
 }
 
@@ -1511,8 +1583,14 @@ handle_api_resp <- function(resp, query_string, security_token) {
     error_obj <- resp$error
 
     # retrieve content-type from response headers
-    if (isTRUE(error_obj$status == 503)) cli_abort(error_obj$message)
-    if (is.null(error_obj$resp)) cli_abort(error_obj$parent$message)
+    # the texts below come from the server: escape their braces, otherwise
+    # cli_abort() would evaluate a {...} in them as R code
+    if (isTRUE(error_obj$status == 503)) {
+      cli_abort(escape_braces(error_obj$message))
+    }
+    if (is.null(error_obj$resp)) {
+      cli_abort(escape_braces(error_obj$parent$message))
+    }
     rhct <- resp_content_type(resp = error_obj$resp)
     expt_html <- c("text/html")
     expt_xml <- c("text/xml", "application/xml")
@@ -1524,6 +1602,7 @@ handle_api_resp <- function(resp, query_string, security_token) {
       response_reason_text <- html_error_text(resp = error_obj$resp)
 
       sprintf("%s: %s", response_reason_code, response_reason_text) |>
+        escape_braces() |>
         cli_abort()
     }
 
@@ -1580,9 +1659,9 @@ handle_api_resp <- function(resp, query_string, security_token) {
           }
         }
 
-        cli_abort(paste(response_reason, collapse = "\n"))
+        cli_abort(escape_braces(paste(response_reason, collapse = "\n")))
       } else {
-        cli_abort(paste(response_reason, collapse = "\n"))
+        cli_abort(escape_braces(paste(response_reason, collapse = "\n")))
       }
     }
 
@@ -1593,12 +1672,13 @@ handle_api_resp <- function(resp, query_string, security_token) {
         sprintf(
           "%s: %s", resp_status(error_obj$resp), response_reason_text
         ) |>
+          escape_braces() |>
           cli_abort()
       }
     }
 
     # no readable reason in the body: report the HTTP status
-    cli_abort(http_status_text(resp = error_obj$resp))
+    cli_abort(escape_braces(http_status_text(resp = error_obj$resp)))
   }
 }
 
@@ -1695,7 +1775,7 @@ req_perform_safe <- safely(req_perform)
 #' @return A named list with elements `start` and `end`, each a character
 #'   scalar in the format accepted by the ENTSO-E API.
 #'
-#' @importFrom lubridate years days
+#' @importFrom lubridate years days %m+%
 #' @importFrom stringr str_to_lower str_remove str_detect
 #' @importFrom cli cli_abort
 #' @importFrom checkmate assert_character
@@ -1705,7 +1785,16 @@ check_period <- function(period_start, period_end, period_length = NULL) {
   if (sum(is.null(period_start), is.null(period_end)) > 0L) {
     cli_abort("the period should have both start and end")
   }
+  start <- url_posixct_format(period_start)
+  end <- url_posixct_format(period_end)
   if (!is.null(period_length)) {
+    # a date given as text is read as UTC, just like in the query string
+    if (is.character(period_start)) {
+      period_start <- as.POSIXct(x = start, format = "%Y%m%d%H%M", tz = "UTC")
+    }
+    if (is.character(period_end)) {
+      period_end <- as.POSIXct(x = end, format = "%Y%m%d%H%M", tz = "UTC")
+    }
     period_length <- str_to_lower(string = period_length) |>
       trimws()
     assert_character(
@@ -1719,15 +1808,13 @@ check_period <- function(period_start, period_end, period_length = NULL) {
         cli_abort("{period_nr} day{?s} range limit should be applied!")
       }
     } else {
-      if (period_end > period_start + years(x = period_nr)) {
+      # %m+%: one year after 29 February is 28 February, not NA
+      if (period_end > period_start %m+% years(x = period_nr)) {
         cli_abort("{period_nr} year{?s} range limit should be applied!")
       }
     }
   }
-  list(
-    start = url_posixct_format(period_start),
-    end = url_posixct_format(period_end)
-  )
+  list(start = start, end = end)
 }
 
 
@@ -1922,7 +2009,7 @@ get_eiccodes <- function(
     # return
     eiccodes
   } else {
-    cli_alert_danger(content$error$message)
+    cli_alert_danger(escape_braces(content$error$message))
     # return
     NULL
   }
@@ -1963,7 +2050,7 @@ get_all_allocated_eic <- function(
   # Access lazy-loaded datasets via :: to ensure they are found regardless of
   # whether the package is attached (e.g. during build_readme() callr subprocess
   # where only namespace-loading via :: occurs, not library()-attachment).
-  message_types <- entsoeapi::message_types
+  status_types <- entsoeapi::status_types
 
   # retrieve data XML from the public downloads site
   req <- paste0(pd_scheme, pd_domain) |>
@@ -2081,7 +2168,7 @@ get_all_allocated_eic <- function(
     # add eic_code_doc_status definitions to codes
     result_tbl <- left_join(
       x = result_tbl,
-      y = message_types |>
+      y = status_types |>
         subset(select = c("code", "title")) |>
         setNames(nm = c("doc_status_value", "doc_status")),
       by = "doc_status_value"
@@ -2574,7 +2661,7 @@ add_definitions <- function(tbl) {
   # pre-define lookup tables
   category_types <- entsoeapi::category_types
   direction_types <- entsoeapi::direction_types
-  message_types <- entsoeapi::message_types
+  status_types <- entsoeapi::status_types
   reason_code_types <- entsoeapi::reason_code_types
   object_aggregation_types <- entsoeapi::object_aggregation_types
 
@@ -2582,7 +2669,7 @@ add_definitions <- function(tbl) {
   def_specs <- list(
     list(
       col = "doc_status_value",
-      lookup = message_types,
+      lookup = status_types,
       def = "doc_status"
     ),
     list(
@@ -2784,6 +2871,9 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
   # rename columns to snakecase
   names(result_tbl) <- my_snakecase(tbl = result_tbl)
 
+  # date the capacity levels of an outage
+  result_tbl <- add_available_period_starts(tbl = result_tbl)
+
   # adjust the table according to tidy_output value
   result_tbl <- tidy_or_not(tbl = result_tbl, tidy_output = tidy_output)
 
@@ -2870,6 +2960,9 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "reserve_bid_period_time_interval_end",
     "ts_resolution", "bid_ts_resolution",
     "ts_available_period_resolution",
+    "ts_available_period_time_interval_start",
+    "ts_available_period_time_interval_end",
+    "ts_available_period_point_dt_start",
     "ts_time_interval_start",
     "ts_time_interval_end",
     "bid_ts_time_interval_start",
@@ -2976,7 +3069,7 @@ extract_response <- function(
   # extract the possible failure reason
   reason <- content$error
   if (!is.null(reason)) {
-    cli_abort(reason$message)
+    cli_abort(escape_braces(reason$message))
   }
 
   # single xml_document — convert directly

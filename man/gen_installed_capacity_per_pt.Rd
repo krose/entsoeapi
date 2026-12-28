@@ -7,7 +7,7 @@
 gen_installed_capacity_per_pt(
   eic = NULL,
   psr_type = NULL,
-  year = year(Sys.Date()),
+  year = lubridate::year(Sys.Date()),
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
