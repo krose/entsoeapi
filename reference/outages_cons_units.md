@@ -96,8 +96,19 @@ df <- entsoeapi::outages_cons_units(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A76&biddingZone_Domain=10YFI-1--------U&periodStart=202404092200&periodEnd=202404102200&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Mon, 28 Dec 2026 12:04:09 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 13s for retry backoff ■■■                             
+#> Waiting 13s for retry backoff ■■■■■■■■■■                      
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■              
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
+#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:21:28 GMT
+#> <- Date: Mon, 28 Dec 2026 12:04:40 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -123,7 +134,7 @@ dplyr::glimpse(df)
 #> $ process_type_def                   <chr> "Outage information"
 #> $ ts_business_type                   <chr> "A53"
 #> $ ts_business_type_def               <chr> "Planned maintenance"
-#> $ created_date_time                  <dttm> 2026-12-28 11:21:28
+#> $ created_date_time                  <dttm> 2026-12-28 12:04:40
 #> $ reason_code                        <chr> "A95"
 #> $ reason_text                        <chr> "  - Complementary information"
 #> $ revision_number                    <dbl> 1

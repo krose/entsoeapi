@@ -73,8 +73,19 @@ df <- entsoeapi::gen_wind_solar_forecasts(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A69&processType=A01&in_Domain=10YFR-RTE------C&periodStart=202001312300&periodEnd=202002292300&securityToken=<...>
+#> <- HTTP/1.1 599 status code 599
+#> <- Date: Mon, 28 Dec 2026 11:55:28 GMT
+#> <- Content-Type: application/json
+#> <- Content-Length: 206
+#> <- Connection: keep-alive
+#> <- 
+#> Waiting 12s for retry backoff ■■■                             
+#> Waiting 12s for retry backoff ■■■■■■■■■                       
+#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■               
+#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
+#> Waiting 12s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:12:39 GMT
+#> <- Date: Mon, 28 Dec 2026 11:56:10 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,7 +115,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Solar generation", "Solar generation", "Solar generation", "Solar generation"…
 #> $ ts_mkt_psr_type                 <chr> "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "…
 #> $ ts_mkt_psr_type_def             <chr> "Solar unspecified", "Solar unspecified", "Solar unspecified", "Solar unspecif…
-#> $ created_date_time               <dttm> 2026-12-28 11:12:39, 2026-12-28 11:12:39, 2026-12-28 11:12:39, 2026-12-28 11:…
+#> $ created_date_time               <dttm> 2026-12-28 11:56:10, 2026-12-28 11:56:10, 2026-12-28 11:56:10, 2026-12-28 11:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:…

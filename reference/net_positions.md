@@ -80,20 +80,8 @@ df <- entsoeapi::net_positions(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A25&businessType=B09&contract_MarketAgreement.Type=A01&in_Domain=10YCZ-CEPS-----N&out_Domain=10YCZ-CEPS-----N&periodStart=201512302300&periodEnd=201512312300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Mon, 28 Dec 2026 11:19:13 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 14s for retry backoff ■■■                             
-#> Waiting 14s for retry backoff ■■■■■■■■                        
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:19:49 GMT
+#> <- Date: Mon, 28 Dec 2026 12:01:40 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -122,7 +110,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_type_def           <chr> "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implicit", "Implici…
 #> $ ts_business_type              <chr> "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B0…
 #> $ ts_business_type_def          <chr> "Net position", "Net position", "Net position", "Net position", "Net position", …
-#> $ created_date_time             <dttm> 2026-12-28 11:19:49, 2026-12-28 11:19:49, 2026-12-28 11:19:49, 2026-12-28 11:19…
+#> $ created_date_time             <dttm> 2026-12-28 12:01:40, 2026-12-28 12:01:40, 2026-12-28 12:01:40, 2026-12-28 12:01…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2015-12-30 23:00:00, 2015-12-31 01:00:00, 2015-12-31 01:00:00, 2015-12-31 01:00:…

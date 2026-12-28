@@ -81,17 +81,19 @@ df <- entsoeapi::outages_offshore_grid(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A79&biddingZone_Domain=10Y1001A1001A82H&periodStart=202611272300&periodEnd=202612272300&securityToken=<...>
 #> <- HTTP/1.1 599 status code 599
-#> <- Date: Mon, 28 Dec 2026 11:22:19 GMT
+#> <- Date: Mon, 28 Dec 2026 12:05:50 GMT
 #> <- Content-Type: application/json
 #> <- Content-Length: 206
 #> <- Connection: keep-alive
 #> <- 
-#> Waiting 7s for retry backoff ■■■■■                           
-#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 7s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+#> Waiting 14s for retry backoff ■■■                             
+#> Waiting 14s for retry backoff ■■■■■■■                         
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■                   
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■            
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■      
+#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:22:47 GMT
+#> <- Date: Mon, 28 Dec 2026 12:06:25 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -101,23 +103,23 @@ df <- entsoeapi::outages_offshore_grid(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/006-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/007-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041058-202612051729.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/008-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041140-202612051737.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/009-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041144-202612051737.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/010-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041224-202612051737.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/011-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041225-202612051737.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/012-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/013-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/014-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/015-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/016-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151512-202612151522.xml has been read in
-#> ✔ /tmp/Rtmp0JDuyd/unzipped_192669f093cd/017-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151513-202612151522.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/001-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/002-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/003-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/004-UNAVAILABILITY_OF_OFFSHORE_GRID_202611280511-202611280623.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/005-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/006-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041057-202612051728.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/007-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041058-202612051729.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/008-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041140-202612051737.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/009-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041144-202612051737.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/010-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041224-202612051737.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/011-UNAVAILABILITY_OF_OFFSHORE_GRID_202612041225-202612051737.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/012-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/013-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612150137.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/014-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/015-UNAVAILABILITY_OF_OFFSHORE_GRID_202612150024-202612151419.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/016-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151512-202612151522.xml has been read in
+#> ✔ /tmp/RtmpilPTuQ/unzipped_192c4818625e/017-UNAVAILABILITY_OF_OFFSHORE_GRID_202612151513-202612151522.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

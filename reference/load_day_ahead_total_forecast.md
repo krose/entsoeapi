@@ -71,20 +71,8 @@ df <- entsoeapi::load_day_ahead_total_forecast(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A65&processType=A01&outBiddingZone_Domain=10Y1001A1001A83F&periodStart=202611272300&periodEnd=202612272300&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Mon, 28 Dec 2026 11:17:07 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <- 
-#> Waiting 13s for retry backoff ■■■                             
-#> Waiting 13s for retry backoff ■■■■■■■■                        
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   
-#> Waiting 13s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 11:17:39 GMT
+#> <- Date: Mon, 28 Dec 2026 11:59:28 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -112,7 +100,7 @@ dplyr::glimpse(df)
 #> $ ts_object_aggregation_def       <chr> "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area", "Area"…
 #> $ ts_business_type                <chr> "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "A04", "…
 #> $ ts_business_type_def            <chr> "Consumption", "Consumption", "Consumption", "Consumption", "Consumption", "Co…
-#> $ created_date_time               <dttm> 2026-12-28 11:17:39, 2026-12-28 11:17:39, 2026-12-28 11:17:39, 2026-12-28 11:…
+#> $ created_date_time               <dttm> 2026-12-28 11:59:28, 2026-12-28 11:59:28, 2026-12-28 11:59:28, 2026-12-28 11:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2026-11-27 23:00:00, 2026-11-27 23:00:00, 2026-11-27 23:00:00, 2026-11-27 23:…
 #> $ time_period_time_interval_end   <dttm> 2026-12-27 23:00:00, 2026-12-27 23:00:00, 2026-12-27 23:00:00, 2026-12-27 23:…
