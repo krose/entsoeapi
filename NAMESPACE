@@ -85,104 +85,126 @@ export(tie_line_eic)
 export(total_commercial_sched)
 export(total_nominated_capacity)
 export(use_of_transfer_capacity)
-importFrom(cachem,cache_disk)
-importFrom(cachem,cache_mem)
-importFrom(cachem,is.key_missing)
-importFrom(checkmate,assert_character)
-importFrom(checkmate,assert_choice)
-importFrom(checkmate,assert_count)
-importFrom(checkmate,assert_data_frame)
-importFrom(checkmate,assert_date)
-importFrom(checkmate,assert_flag)
-importFrom(checkmate,assert_integerish)
-importFrom(checkmate,assert_number)
-importFrom(checkmate,assert_string)
-importFrom(checkmate,test_string)
-importFrom(cli,cli_abort)
-importFrom(cli,cli_alert)
-importFrom(cli,cli_alert_danger)
-importFrom(cli,cli_alert_info)
-importFrom(cli,cli_alert_success)
-importFrom(cli,cli_alert_warning)
-importFrom(cli,cli_h1)
-importFrom(cli,cli_h2)
-importFrom(cli,cli_progress_bar)
-importFrom(cli,cli_progress_done)
-importFrom(cli,cli_progress_update)
-importFrom(cli,cli_text)
-importFrom(cli,cli_warn)
-importFrom(dplyr,across)
-importFrom(dplyr,all_of)
-importFrom(dplyr,any_of)
-importFrom(dplyr,arrange)
-importFrom(dplyr,bind_cols)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,case_when)
-importFrom(dplyr,lead)
-importFrom(dplyr,left_join)
-importFrom(dplyr,matches)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n_distinct)
-importFrom(dplyr,reframe)
-importFrom(dplyr,relocate)
-importFrom(dplyr,rename)
-importFrom(dplyr,rename_with)
-importFrom(dplyr,select)
-importFrom(httr2,req_headers)
-importFrom(httr2,req_perform)
-importFrom(httr2,req_perform_parallel)
-importFrom(httr2,req_progress)
-importFrom(httr2,req_retry)
-importFrom(httr2,req_throttle)
-importFrom(httr2,req_timeout)
-importFrom(httr2,req_url_path_append)
-importFrom(httr2,req_user_agent)
-importFrom(httr2,req_verbose)
-importFrom(httr2,request)
-importFrom(httr2,resp_body_html)
-importFrom(httr2,resp_body_json)
-importFrom(httr2,resp_body_raw)
-importFrom(httr2,resp_body_xml)
-importFrom(httr2,resp_content_type)
-importFrom(httr2,resp_status)
-importFrom(httr2,resp_status_desc)
-importFrom(lubridate,"%m+%")
-importFrom(lubridate,days)
-importFrom(lubridate,floor_date)
-importFrom(lubridate,parse_date_time)
-importFrom(lubridate,period)
-importFrom(lubridate,with_tz)
-importFrom(lubridate,year)
-importFrom(lubridate,years)
-importFrom(lubridate,ymd)
+importFrom(cachem,
+  cache_disk,
+  cache_mem,
+  is.key_missing
+)
+importFrom(checkmate,
+  assert_character,
+  assert_choice,
+  assert_count,
+  assert_data_frame,
+  assert_date,
+  assert_flag,
+  assert_integerish,
+  assert_number,
+  assert_string,
+  test_string
+)
+importFrom(cli,
+  cli_abort,
+  cli_alert,
+  cli_alert_danger,
+  cli_alert_info,
+  cli_alert_success,
+  cli_alert_warning,
+  cli_h1,
+  cli_h2,
+  cli_progress_bar,
+  cli_progress_done,
+  cli_progress_update,
+  cli_text,
+  cli_warn
+)
+importFrom(dplyr,
+  across,
+  all_of,
+  any_of,
+  arrange,
+  bind_cols,
+  bind_rows,
+  case_when,
+  lead,
+  left_join,
+  matches,
+  mutate,
+  n_distinct,
+  reframe,
+  relocate,
+  rename,
+  rename_with,
+  select
+)
+importFrom(httr2,
+  req_headers,
+  req_perform,
+  req_perform_parallel,
+  req_progress,
+  req_retry,
+  req_throttle,
+  req_timeout,
+  req_url_path_append,
+  req_user_agent,
+  req_verbose,
+  request,
+  resp_body_html,
+  resp_body_json,
+  resp_body_raw,
+  resp_body_xml,
+  resp_content_type,
+  resp_status,
+  resp_status_desc
+)
+importFrom(lubridate,
+  "%m+%",
+  days,
+  floor_date,
+  parse_date_time,
+  period,
+  with_tz,
+  year,
+  years,
+  ymd
+)
 importFrom(snakecase,to_snake_case)
-importFrom(stats,runif)
-importFrom(stats,setNames)
-importFrom(stringr,str_c)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_extract)
-importFrom(stringr,str_match)
-importFrom(stringr,str_match_all)
-importFrom(stringr,str_remove)
-importFrom(stringr,str_remove_all)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_replace_all)
-importFrom(stringr,str_split_1)
-importFrom(stringr,str_sub)
-importFrom(stringr,str_subset)
-importFrom(stringr,str_to_lower)
-importFrom(utils,read.table)
-importFrom(utils,unzip)
-importFrom(vctrs,vec_group_loc)
-importFrom(vctrs,vec_slice)
-importFrom(xml2,as_list)
-importFrom(xml2,as_xml_document)
-importFrom(xml2,read_html)
-importFrom(xml2,read_xml)
-importFrom(xml2,xml_children)
-importFrom(xml2,xml_contents)
-importFrom(xml2,xml_find_all)
-importFrom(xml2,xml_find_first)
-importFrom(xml2,xml_length)
-importFrom(xml2,xml_name)
-importFrom(xml2,xml_text)
+importFrom(stats,
+  runif,
+  setNames
+)
+importFrom(stringr,
+  str_c,
+  str_detect,
+  str_extract,
+  str_match,
+  str_match_all,
+  str_remove,
+  str_remove_all,
+  str_replace,
+  str_replace_all,
+  str_split_1,
+  str_sub,
+  str_subset,
+  str_to_lower
+)
+importFrom(utils,
+  read.table,
+  unzip
+)
+importFrom(vctrs,
+  vec_group_loc,
+  vec_slice
+)
+importFrom(xml2,
+  as_list,
+  as_xml_document,
+  read_html,
+  read_xml,
+  xml_children,
+  xml_contents,
+  xml_find_all,
+  xml_find_first,
+  xml_length,
+  xml_name,
+  xml_text
+)
