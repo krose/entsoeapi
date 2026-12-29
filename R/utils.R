@@ -2328,6 +2328,11 @@ snakecase_names <- function(nms) {
         "eic_code_eic_code_" = "eic_code_",
         "_names_name" = "_name",
         "ts_mkt_psr_type_voltage_psr_" = "",
+        "ts_mkt_psr_type_production_psr_" = "",
+        "ts_mkt_psr_type_nominal_ip_psr_" = "ts_registered_resource_",
+        "ts_mkt_psr_type_generating_unit_psr_(generating_unit_)?" =
+          "ts_generating_unit_",
+        "ts_implementation_date_and_or_time_date" = "ts_implementation_date",
         "_(wind|solar)_power_feedin" = "",
         "ts_period_" = "ts_",
         "_quantity_quantity" = "_quantity",
@@ -2441,6 +2446,11 @@ add_type_names <- function(tbl) {
       col = "ts_mkt_psr_type",
       lookup = asset_types,
       def = "ts_mkt_psr_type_def"
+    ),
+    list(
+      col = "ts_generating_unit_psr_type",
+      lookup = asset_types,
+      def = "ts_generating_unit_psr_type_def"
     ),
     list(
       col = "ts_asset_psr_type",
@@ -2981,6 +2991,12 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
       )
     )
 
+  # the start of validity of a master data record is a day without time
+  impl_date_col <- "TimeSeries.implementation_DateAndOrTime.date"
+  if (impl_date_col %in% names(result_tbl)) {
+    result_tbl[[impl_date_col]] <- as.Date(x = result_tbl[[impl_date_col]])
+  }
+
   # if 'TimeSeries.mRID' can be converted to numeric then convert it
   if ("TimeSeries.mRID" %in% names(result_tbl)) {
     ts_mrid_is_num <- str_detect(
@@ -3048,6 +3064,10 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_mkt_psr_type_psr_name",
     "ts_registered_resource_mrid",
     "ts_registered_resource_name",
+    "ts_registered_resource_location_name",
+    "ts_generating_unit_mrid",
+    "ts_generating_unit_name",
+    "ts_generating_unit_location_name",
     "ts_asset_location_name",
     "ts_asset_mrid", "ts_asset_name",
     "ts_production_mrid", "ts_production_name",
@@ -3072,6 +3092,7 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_original_market_product_type",
     "bid_ts_standard_market_product_type",
     "ts_mkt_psr_type", "ts_mkt_psr_type_def",
+    "ts_generating_unit_psr_type", "ts_generating_unit_psr_type_def",
     "ts_asset_psr_type", "ts_asset_psr_type_def",
     "ts_psr_type", "ts_psr_type_def",
     "ts_production_psr_type",
@@ -3095,7 +3116,10 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_time_interval_end",
     "bid_ts_time_interval_start",
     "bid_ts_time_interval_end",
+    "ts_implementation_date",
     "ts_mrid", "bid_ts_mrid", "bid_ts_auction_mrid",
+    "ts_registered_resource_nominal_p",
+    "ts_generating_unit_nominal_p",
     "ts_point", "bid_ts_point", "ts_point_dt_start",
     "bid_ts_point_dt_start",
     "ts_production_psr_nominal_p",

@@ -822,3 +822,140 @@ testthat::test_that(
     )
   }
 )
+
+
+testthat::test_that(
+  desc = "production_and_generation_units() validates inputs",
+  code = {
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = NULL,
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'eic' failed: Must be of type 'string', not 'NULL'"
+    )
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = "10YBE----------2",
+        implementation_date = "2026-13-01",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'implementation_date' failed"
+    )
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = "10YBE----------2",
+        implementation_date = "2026-01-01x",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'implementation_date' failed"
+    )
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = "10YBE----------2",
+        implementation_date = NULL,
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'implementation_date' failed"
+    )
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = "10YBE----------2",
+        psr_type = "X01",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'psr_type' failed"
+    )
+    testthat::expect_error(
+      object = production_and_generation_units(
+        eic = "10YBE----------2",
+        security_token = ""
+      ),
+      regexp = "should comply with the UUID v4 format"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "production_and_generation_units() asks for and parses the right data",
+  code = {
+    seen <- local_fixture_api(fixture = "production_and_generation_units.xml")
+    result <- production_and_generation_units(
+      eic = "10YBE----------2",
+      implementation_date = "2026-01-01",
+      psr_type = "B14",
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0(
+        "documentType=A95&businessType=B11&BiddingZone_Domain=10YBE----------2",
+        "&Implementation_DateAndOrTime=2026-01-01&psrType=B14"
+      ),
+      fixed = TRUE
+    )
+    # one row for each generation unit, with the data of its production unit
+    coo <- result[result$ts_registered_resource_mrid == "22WCOOXII000070C", ]
+    testthat::expect_identical(
+      object = sort(coo$ts_generating_unit_name),
+      expected = c("COO 4 T", "COO 5 T", "COO 6 T")
+    )
+    testthat::expect_equal(
+      object = coo$ts_generating_unit_nominal_p,
+      expected = rep(x = 230, times = 3L)
+    )
+    testthat::expect_equal(
+      object = coo$ts_registered_resource_nominal_p,
+      expected = rep(x = 690, times = 3L)
+    )
+    testthat::expect_identical(
+      object = unique(coo$ts_generating_unit_psr_type),
+      expected = "B10"
+    )
+    testthat::expect_identical(
+      object = unique(coo$high_voltage_limit),
+      expected = "380"
+    )
+    testthat::expect_false(object = anyNA(coo$ts_generating_unit_psr_type_def))
+    # a change of the master data is a new record with its start of validity
+    beringen <- result[
+      result$ts_registered_resource_mrid == "22WT-POWE000244W",
+    ]
+    testthat::expect_identical(
+      object = sort(beringen$ts_implementation_date),
+      expected = as.Date(x = c("2018-07-01", "2026-07-01"))
+    )
+    # today is the default and the type is optional
+    production_and_generation_units(
+      eic = "10YBE----------2",
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0("&Implementation_DateAndOrTime=", Sys.Date(), "$")
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "production_and_generation_units() works",
+  code = {
+    testthat::skip_if_not(
+      condition = nchar(Sys.getenv("ENTSOE_PAT")) > 0L,
+      message = "No ENTSOE_PAT environment variable set"
+    )
+    testthat::skip_if_not(
+      condition = there_is_provider(),
+      message = "The Entso-e API cannot be reached"
+    )
+    result <- production_and_generation_units(
+      eic = "10YBE----------2",
+      implementation_date = "2026-01-01"
+    )
+    testthat::expect_gt(object = nrow(result), expected = 1L)
+  }
+)

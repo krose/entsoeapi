@@ -20,6 +20,7 @@ EicCode
 EicLongName
 Entsoe
 FCR
+FRCE
 FRR
 GL
 HH
@@ -30,6 +31,7 @@ Initialised
 Interconnectors
 Intra
 Intraday
+kV
 LFA
 LFC
 LOCF

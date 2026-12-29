@@ -1318,3 +1318,113 @@ aggregated_bids <- function(
     tidy_output = tidy_output
   )
 }
+
+
+#' @title
+#' Get the Use of the Transfer Capacity (12.1.A)
+#'
+#' @description
+#' Explicit Allocations - Use of the Transfer Capacity.
+#' The capacity (MW) requested by the market participants, or the capacity
+#' allocated to them together with its price, in the explicit auctions of a
+#' border and direction.
+#'
+#' @param eic_in Energy Identification Code of the bidding zone
+#'               or control area (TSO)
+#' @param eic_out Energy Identification Code of the bidding zone
+#'                or control area (TSO)
+#' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                     One year range limit applies
+#' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                   One year range limit applies
+#' @param contract_type Contract market agreement type, valid values
+#'                      can be checked from contract_types table;
+#'                      "A01" = Daily
+#'                      "A02" = Weekly
+#'                      "A03" = Monthly
+#'                      "A04" = Yearly
+#'                      "A06" = Long Term
+#'                      "A07" = Intraday
+#'                      "A08" = Quarterly
+#'                      Defaults to "A01" (Daily)
+#' @param business_type "B05" = Capacity allocated (including price)
+#'                      "A43" = Capacity requested (without price)
+#'                      Defaults to "B05"
+#' @param auction_category Defaults to NULL (every category), otherwise
+#'                         "A01" = Base
+#'                         "A02" = Peak
+#'                         "A03" = Off peak
+#'                         "A04" = Hourly
+#' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
+#' @param security_token Security token for ENTSO-E transparency platform
+#'
+#' @family market endpoints
+#'
+#' @return A [tibble::tibble()] with the queried data.
+#'
+#' @importFrom lubridate ymd days
+#' @importFrom checkmate assert_choice
+#'
+#' @export
+#'
+#' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
+#' df <- entsoeapi::use_of_transfer_capacity(
+#'   eic_in = "10YBA-JPCC-----D",
+#'   eic_out = "10YHR-HEP------M",
+#'   contract_type = "A01",
+#'   business_type = "B05",
+#'   period_start = lubridate::ymd(x = "2026-12-10", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2026-12-11", tz = "Europe/Brussels"),
+#'   tidy_output = TRUE
+#' )
+#'
+#' dplyr::glimpse(df)
+#'
+use_of_transfer_capacity <- function(
+  eic_in = NULL,
+  eic_out = NULL,
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
+  contract_type = "A01",
+  business_type = "B05",
+  auction_category = NULL,
+  tidy_output = TRUE,
+  security_token = Sys.getenv("ENTSOE_PAT")
+) {
+  assert_eic(eic = eic_in, var_name = "eic_in")
+  assert_eic(eic = eic_out, var_name = "eic_out")
+  assert_choice(
+    x = contract_type,
+    choices = c("A01", "A02", "A03", "A04", "A06", "A07", "A08")
+  )
+  assert_choice(x = business_type, choices = c("B05", "A43"))
+  assert_choice(
+    x = auction_category,
+    choices = c("A01", "A02", "A03", "A04"),
+    null.ok = TRUE
+  )
+  check_sec_token(security_token = security_token)
+  period <- check_period(
+    period_start = period_start,
+    period_end = period_end,
+    period_length = "1 year"
+  )
+
+  # send GET request and return with the extracted response
+  run_api_query(
+    query_string = paste0(
+      "documentType=A25",
+      "&businessType=", business_type,
+      "&contract_MarketAgreement.Type=", contract_type,
+      "&in_Domain=", eic_in,
+      "&out_Domain=", eic_out,
+      if (!is.null(auction_category)) {
+        paste0("&Auction.Category=", auction_category)
+      },
+      "&periodStart=", period$start,
+      "&periodEnd=", period$end
+    ),
+    security_token = security_token,
+    tidy_output = tidy_output
+  )
+}

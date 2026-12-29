@@ -67,6 +67,7 @@ Other market endpoints:
 \code{\link[=implicit_offered_transfer_capacities]{implicit_offered_transfer_capacities()}},
 \code{\link[=implicit_offered_transfer_capacity]{implicit_offered_transfer_capacity()}},
 \code{\link[=intraday_prices]{intraday_prices()}},
-\code{\link[=total_nominated_capacity]{total_nominated_capacity()}}
+\code{\link[=total_nominated_capacity]{total_nominated_capacity()}},
+\code{\link[=use_of_transfer_capacity]{use_of_transfer_capacity()}}
 }
 \concept{market endpoints}

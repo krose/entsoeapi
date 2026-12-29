@@ -1,3 +1,21 @@
+# entsoeapi (development version)
+
+## New functionality
+
+- `use_of_transfer_capacity()`: capacity requested, or allocated with its price, in the explicit auctions of a border (12.1.A).
+- `commercial_sched_net_positions()`: net positions of the day-ahead and the total commercial schedules (12.1.F).
+- `rr_and_frr_capacity_outlook()`: forecasted FRR and RR capacity for each quarter (SO GL 188.3 & 189.2).
+- `criteria_application_results()`: quality measures of the frequency and of the frequency restoration control error (SO GL 185.4).
+- `production_and_generation_units()`: master data of the production units and their generation units, with type, location, installed capacity and start of validity.
+
+## Changes
+
+- None.
+
+## Miscellaneous
+
+- None.
+
 # entsoeapi v1.3.6 (2026-12-28)
 
 ## New functionality

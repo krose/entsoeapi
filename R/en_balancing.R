@@ -1628,3 +1628,170 @@ sharing_of_rr_and_frr_capacity <- function(
     tidy_output = tidy_output
   )
 }
+
+
+#' @title
+#' Get RR and FRR Capacity Outlook (SO GL 188.3 & 189.2)
+#'
+#' @description
+#' Forecasted capacity (MW) of Frequency Restoration Reserve (FRR) or
+#' Replacement Reserve (RR) for each quarter of the year, upward and downward.
+#'
+#' @param eic Energy Identification Code of the area domain
+#'            (load-frequency control block)
+#' @param process_type type of reserve
+#'                     "A56" FRR
+#'                     "A46" RR
+#' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                     One year range limit applies
+#' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                   One year range limit applies
+#' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
+#' @param security_token Security token for ENTSO-E transparency platform
+#'
+#' @family balancing endpoints
+#'
+#' @return A [tibble::tibble()] with the queried data.
+#'
+#' @seealso [rr_and_frr_actual_capacity()] for the actual capacity
+#'
+#' @importFrom checkmate assert_choice
+#' @importFrom lubridate ymd floor_date years
+#'
+#' @export
+#'
+#' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
+#' df <- entsoeapi::rr_and_frr_capacity_outlook(
+#'   eic = "10YAT-APG------L",
+#'   process_type = "A56",
+#'   period_start = lubridate::ymd(x = "2026-01-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2027-01-01", tz = "Europe/Brussels"),
+#'   tidy_output = TRUE
+#' )
+#'
+#' dplyr::glimpse(df)
+#'
+rr_and_frr_capacity_outlook <- function(
+  eic = NULL,
+  process_type = NULL,
+  period_start = ymd(
+    floor_date(x = Sys.Date(), unit = "year"), tz = "Europe/Brussels"
+  ),
+  period_end = period_start + years(x = 1L),
+  tidy_output = TRUE,
+  security_token = Sys.getenv("ENTSOE_PAT")
+) {
+  assert_eic(eic = eic)
+  assert_choice(x = process_type, choices = c("A56", "A46"))
+  check_sec_token(security_token = security_token)
+  period <- check_period(
+    period_start = period_start,
+    period_end = period_end,
+    period_length = "1 year"
+  )
+
+  # send GET request and return with the extracted response
+  run_api_query(
+    query_string = paste0(
+      "documentType=A26",
+      "&processType=", process_type,
+      "&businessType=C76",
+      "&Area_Domain=", eic,
+      "&periodStart=", period$start,
+      "&periodEnd=", period$end
+    ),
+    security_token = security_token,
+    tidy_output = tidy_output
+  )
+}
+
+
+#' @title
+#' Get Results of the Criteria Application Process (SO GL 185.4)
+#'
+#' @description
+#' Results of the Criteria Application Process - Measurements.
+#' Quality measures of the frequency of a synchronous area, or of the
+#' frequency restoration control error (FRCE) of a load-frequency control
+#' block: mean value, standard deviation, percentiles and the number or the
+#' duration of the larger deviations, for each month or quarter.
+#'
+#' @details
+#' `ts_business_type_def` names the measure and `ts_flow_direction_def` its
+#' direction. In the "Percentile" rows `ts_point_secondary_quantity` tells
+#' which percentile `ts_point_quantity` is, e.g. 5 or 95. The unit differs by
+#' measure, see `ts_quantity_measure_unit_name`; it is missing for counts.
+#'
+#' @param eic Energy Identification Code of the synchronous area
+#'            (`process_type` "A64") or of the load-frequency control block
+#'            (`process_type` "A65")
+#' @param process_type "A64" Criteria application for instantaneous frequency
+#'                     "A65" Criteria application for frequency restoration
+#'                     Defaults to "A65"
+#' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                     One year range limit applies
+#' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                   One year range limit applies
+#' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
+#' @param security_token Security token for ENTSO-E transparency platform
+#'
+#' @family balancing endpoints
+#'
+#' @return A [tibble::tibble()] with the queried data.
+#'
+#' @importFrom checkmate assert_choice
+#' @importFrom lubridate ymd
+#'
+#' @export
+#'
+#' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
+#' df1 <- entsoeapi::criteria_application_results(
+#'   eic = "10YCZ-CEPS-----N",
+#'   process_type = "A65",
+#'   period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels"),
+#'   tidy_output = TRUE
+#' )
+#'
+#' dplyr::glimpse(df1)
+#'
+#' df2 <- entsoeapi::criteria_application_results(
+#'   eic = "10YEU-CONT-SYNC0",
+#'   process_type = "A64",
+#'   period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels"),
+#'   tidy_output = TRUE
+#' )
+#'
+#' dplyr::glimpse(df2)
+#'
+criteria_application_results <- function(
+  eic = NULL,
+  process_type = "A65",
+  period_start = ymd(Sys.Date() - days(x = 365L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
+  tidy_output = TRUE,
+  security_token = Sys.getenv("ENTSOE_PAT")
+) {
+  assert_eic(eic = eic)
+  assert_choice(x = process_type, choices = c("A64", "A65"))
+  check_sec_token(security_token = security_token)
+  period <- check_period(
+    period_start = period_start,
+    period_end = period_end,
+    period_length = "1 year"
+  )
+
+  # send GET request and return with the extracted response
+  run_api_query(
+    query_string = paste0(
+      "documentType=A45",
+      "&processType=", process_type,
+      "&Area_Domain=", eic,
+      "&periodStart=", period$start,
+      "&periodEnd=", period$end
+    ),
+    security_token = security_token,
+    tidy_output = tidy_output
+  )
+}

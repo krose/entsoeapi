@@ -542,3 +542,93 @@ gen_wind_solar_forecasts <- function(
     tidy_output = tidy_output
   )
 }
+
+
+#' @title
+#' Get Production and Generation Units (Master Data)
+#'
+#' @description
+#' The production units (power plants) of an area and the generation units they
+#' consist of, with their type, location and installed capacity.
+#'
+#' @details
+#' The table has one row for each generation unit. The columns beginning with
+#' `ts_registered_resource_` describe the production unit, so they repeat for
+#' each of its generation units: do not add up
+#' `ts_registered_resource_nominal_p` over the rows. The capacities are in MW,
+#' `high_voltage_limit` is in kV.
+#'
+#' A change of the master data is a new record of the production unit, valid
+#' from its `ts_implementation_date` until the next record of the same unit.
+#' The records valid on `implementation_date` and all the later ones are
+#' returned, so a production unit can have several records, some of them
+#' starting in the future.
+#'
+#' @param eic Energy Identification Code of the bidding zone or control area
+#' @param implementation_date Date or YYYY-MM-DD format, the day from which
+#'                            the records are needed. Defaults to today.
+#' @param psr_type Defaults to NULL (every type), otherwise a generation type
+#'                 code from asset_types table, e.g. "B14" = Nuclear
+#' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
+#' @param security_token Security token for ENTSO-E transparency platform
+#'
+#' @family generation endpoints
+#'
+#' @return A [tibble::tibble()] with the queried data.
+#'
+#' @seealso [gen_installed_capacity_per_pu()] for the yearly installed
+#'   capacities
+#'
+#' @importFrom checkmate assert_choice assert_date
+#'
+#' @export
+#'
+#' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
+#' df <- entsoeapi::production_and_generation_units(
+#'   eic = "10YBE----------2",
+#'   implementation_date = "2026-01-01",
+#'   psr_type = "B14"
+#' )
+#'
+#' dplyr::glimpse(df)
+#'
+production_and_generation_units <- function( # nolint: object_length_linter
+  eic = NULL,
+  implementation_date = Sys.Date(),
+  psr_type = NULL,
+  tidy_output = TRUE,
+  security_token = Sys.getenv("ENTSOE_PAT")
+) {
+  assert_eic(eic = eic)
+  if (is.character(implementation_date)) {
+    # as.Date() alone would accept e.g. "2026-01-01x"
+    implementation_date <- as.Date(
+      x = ifelse(
+        test = grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", implementation_date),
+        yes = implementation_date,
+        no = NA_character_
+      ),
+      format = "%Y-%m-%d"
+    )
+  }
+  assert_date(x = implementation_date, any.missing = FALSE, len = 1L)
+  assert_choice(
+    x = psr_type,
+    choices = entsoeapi::asset_types$code,
+    null.ok = TRUE
+  )
+  check_sec_token(security_token = security_token)
+
+  # send GET request and return with the extracted response
+  run_api_query(
+    query_string = paste0(
+      "documentType=A95",
+      "&businessType=B11",
+      "&BiddingZone_Domain=", eic,
+      "&Implementation_DateAndOrTime=", format(implementation_date, "%Y-%m-%d"),
+      if (!is.null(psr_type)) paste0("&psrType=", psr_type)
+    ),
+    security_token = security_token,
+    tidy_output = tidy_output
+  )
+}
