@@ -8,7 +8,7 @@ rr_and_frr_capacity_outlook(
   eic = NULL,
   process_type = NULL,
   period_start = ymd(floor_date(x = Sys.Date(), unit = "year"), tz = "Europe/Brussels"),
-  period_end = period_start + years(x = 1L),
+  period_end = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 )
@@ -25,7 +25,9 @@ rr_and_frr_capacity_outlook(
 One year range limit applies}
 
 \item{period_end}{POSIXct or YYYY-MM-DD HH:MM:SS format
-One year range limit applies}
+One year range limit applies
+Defaults to NULL, which means one year after
+\code{period_start}.}
 
 \item{tidy_output}{Defaults to TRUE. If TRUE, then flatten nested tables.}
 

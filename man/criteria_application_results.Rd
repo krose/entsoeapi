@@ -47,6 +47,8 @@ duration of the larger deviations, for each month or quarter.
 direction. In the "Percentile" rows \code{ts_point_secondary_quantity} tells
 which percentile \code{ts_point_quantity} is, e.g. 5 or 95. The unit differs by
 measure, see \code{ts_quantity_measure_unit_name}; it is missing for counts.
+The descriptor rows, e.g. "Frequency and accuracy descriptor", have no
+quantity but a text, in \code{ts_point_reason_text}.
 }
 \examples{
 \dontshow{if (there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L) withAutoprint(\{ # examplesIf}

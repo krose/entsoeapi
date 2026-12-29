@@ -33,7 +33,9 @@ The production units (power plants) of an area and the generation units they
 consist of, with their type, location and installed capacity.
 }
 \details{
-The table has one row for each generation unit. The columns beginning with
+The table has one row for each generation unit. A production unit reported
+without generation units has one row, too, with missing values in the columns
+beginning with \code{ts_generating_unit_}. The columns beginning with
 \code{ts_registered_resource_} describe the production unit, so they repeat for
 each of its generation units: do not add up
 \code{ts_registered_resource_nominal_p} over the rows. The capacities are in MW,

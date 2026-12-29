@@ -2885,6 +2885,19 @@ add_definitions <- function(tbl) {
   )
   tbl <- rc_result$tbl
   affected_cols <- rc_result$cols
+  rc_result <- merge_reason_codes(
+    tbl = tbl, prefix = "ts_point_", affected_cols = affected_cols
+  )
+  tbl <- rc_result$tbl
+  affected_cols <- rc_result$cols
+  # few points have a reason: it is missing, not empty, for the others
+  point_reason_cols <- base::intersect(
+    x = c("ts_point_reason_code", "ts_point_reason_text"),
+    y = names(tbl)
+  )
+  for (pr_col in point_reason_cols) {
+    tbl[[pr_col]][!nzchar(tbl[[pr_col]])] <- NA_character_
+  }
 
   if (length(affected_cols) > 0L) {
     cli_alert_success("Additional definitions have been added!")
@@ -3125,6 +3138,7 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_production_psr_nominal_p",
     "ts_point_quantity", "bid_ts_point_quantity",
     "ts_point_secondary_quantity",
+    "ts_point_reason_code", "ts_point_reason_text",
     "ts_available_period_point_quantity",
     "ts_point_price", "ts_point_price_amount",
     "bid_ts_point_energy_price_amount",

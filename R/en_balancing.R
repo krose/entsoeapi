@@ -1646,6 +1646,8 @@ sharing_of_rr_and_frr_capacity <- function(
 #'                     One year range limit applies
 #' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
 #'                   One year range limit applies
+#'                   Defaults to NULL, which means one year after
+#'                   `period_start`.
 #' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
 #' @param security_token Security token for ENTSO-E transparency platform
 #'
@@ -1656,7 +1658,7 @@ sharing_of_rr_and_frr_capacity <- function(
 #' @seealso [rr_and_frr_actual_capacity()] for the actual capacity
 #'
 #' @importFrom checkmate assert_choice
-#' @importFrom lubridate ymd floor_date years
+#' @importFrom lubridate ymd floor_date years %m+%
 #'
 #' @export
 #'
@@ -1677,13 +1679,22 @@ rr_and_frr_capacity_outlook <- function(
   period_start = ymd(
     floor_date(x = Sys.Date(), unit = "year"), tz = "Europe/Brussels"
   ),
-  period_end = period_start + years(x = 1L),
+  period_end = NULL,
   tidy_output = TRUE,
   security_token = Sys.getenv("ENTSOE_PAT")
 ) {
   assert_eic(eic = eic)
   assert_choice(x = process_type, choices = c("A56", "A46"))
   check_sec_token(security_token = security_token)
+  if (is.null(period_end) && !is.null(period_start)) {
+    start <- url_posixct_format(x = period_start)
+    # a date given as text is read as UTC, just like in check_period()
+    if (is.character(period_start)) {
+      period_start <- as.POSIXct(x = start, format = "%Y%m%d%H%M", tz = "UTC")
+    }
+    # %m+%: one year after 29 February is 28 February, not NA
+    period_end <- period_start %m+% years(x = 1L)
+  }
   period <- check_period(
     period_start = period_start,
     period_end = period_end,
@@ -1721,6 +1732,8 @@ rr_and_frr_capacity_outlook <- function(
 #' direction. In the "Percentile" rows `ts_point_secondary_quantity` tells
 #' which percentile `ts_point_quantity` is, e.g. 5 or 95. The unit differs by
 #' measure, see `ts_quantity_measure_unit_name`; it is missing for counts.
+#' The descriptor rows, e.g. "Frequency and accuracy descriptor", have no
+#' quantity but a text, in `ts_point_reason_text`.
 #'
 #' @param eic Energy Identification Code of the synchronous area
 #'            (`process_type` "A64") or of the load-frequency control block

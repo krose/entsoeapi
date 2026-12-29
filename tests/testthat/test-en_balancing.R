@@ -3040,6 +3040,49 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "rr_and_frr_capacity_outlook() asks for one year by default",
+  code = {
+    seen <- local_fixture_api(fixture = "rr_and_frr_capacity_outlook.xml")
+    asked_period <- function(period_start) {
+      rr_and_frr_capacity_outlook(
+        eic = "10YAT-APG------L",
+        process_type = "A56",
+        period_start = period_start,
+        security_token = .test_token
+      ) |>
+        suppressMessages()
+      sub(pattern = ".*(periodStart=)", replacement = "\\1", x = seen$url) |>
+        sub(pattern = "&securityToken=.*", replacement = "")
+    }
+    # a start given as text is read as UTC
+    testthat::expect_identical(
+      object = asked_period(period_start = "2026-01-01 00:00:00"),
+      expected = "periodStart=202601010000&periodEnd=202701010000"
+    )
+    testthat::expect_identical(
+      object = asked_period(
+        period_start = lubridate::ymd(x = "2025-01-01", tz = "Europe/Brussels")
+      ),
+      expected = "periodStart=202412312300&periodEnd=202512312300"
+    )
+    # there is no 29 February one year later
+    testthat::expect_identical(
+      object = asked_period(period_start = "2024-02-29"),
+      expected = "periodStart=202402290000&periodEnd=202502280000"
+    )
+    testthat::expect_error(
+      object = asked_period(period_start = NULL),
+      regexp = "the period should have both start and end"
+    )
+    testthat::expect_error(
+      object = asked_period(period_start = as.Date("2026-01-01")),
+      regexp = "not in an acceptable timestamp format"
+    )
+  }
+)
+
+
+testthat::test_that(
   desc = "rr_and_frr_capacity_outlook() works",
   code = {
     testthat::skip_if_not(
@@ -3130,6 +3173,42 @@ testthat::test_that(
     )
     testthat::expect_true(
       object = all(is.na(result$ts_point_secondary_quantity[!is_percentile]))
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "criteria_application_results() keeps the text of the descriptors",
+  code = {
+    local_fixture_api(fixture = "criteria_application_frequency.xml")
+    result <- criteria_application_results(
+      eic = "10YEU-CONT-SYNC0",
+      process_type = "A64",
+      period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels"),
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    # three monthly values without, one descriptor with a reason
+    testthat::expect_identical(
+      object = result$ts_business_type,
+      expected = c("C67", "C67", "C67", "C80")
+    )
+    testthat::expect_identical(
+      object = result$ts_point_reason_code,
+      expected = c(NA, NA, NA, "A95")
+    )
+    testthat::expect_identical(
+      object = result$ts_point_reason_text,
+      expected = c(
+        NA, NA, NA,
+        "LFC Amprion (Load Frequency Control) - Complementary information"
+      )
+    )
+    testthat::expect_identical(
+      object = is.na(result$ts_point_quantity),
+      expected = c(FALSE, FALSE, FALSE, TRUE)
     )
   }
 )

@@ -552,7 +552,9 @@ gen_wind_solar_forecasts <- function(
 #' consist of, with their type, location and installed capacity.
 #'
 #' @details
-#' The table has one row for each generation unit. The columns beginning with
+#' The table has one row for each generation unit. A production unit reported
+#' without generation units has one row, too, with missing values in the columns
+#' beginning with `ts_generating_unit_`. The columns beginning with
 #' `ts_registered_resource_` describe the production unit, so they repeat for
 #' each of its generation units: do not add up
 #' `ts_registered_resource_nominal_p` over the rows. The capacities are in MW,
