@@ -80,7 +80,7 @@ df <- entsoeapi::imbalance_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A85&controlArea_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:33:02 GMT
+#> <- Date: Mon, 28 Dec 2026 23:56:46 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -90,7 +90,7 @@ df <- entsoeapi::imbalance_prices(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/RtmpEaekx4/unzipped_184d16369880/001-IMBALANCE_PRICES_R3_202312312300-202401012300.xml has been read in
+#> ✔ /tmp/Rtmp43fEq7/unzipped_1956d443468/001-IMBALANCE_PRICES_R3_202312312300-202401012300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -108,7 +108,7 @@ dplyr::glimpse(df)
 #> $ process_type_def                    <chr> "Realised", "Realised", "Realised", "Realised", "Realised", "Realised", "R…
 #> $ ts_business_type                    <chr> "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19", "A19…
 #> $ ts_business_type_def                <chr> "Balance energy deviation", "Balance energy deviation", "Balance energy de…
-#> $ created_date_time                   <dttm> 2026-12-28 23:33:02, 2026-12-28 23:33:02, 2026-12-28 23:33:02, 2026-12-28…
+#> $ created_date_time                   <dttm> 2026-12-28 23:56:46, 2026-12-28 23:56:46, 2026-12-28 23:56:46, 2026-12-28…
 #> $ revision_number                     <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
 #> $ ts_resolution                       <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "P…
 #> $ ts_time_interval_start              <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31…
