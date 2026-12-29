@@ -3353,6 +3353,15 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "escape_braces() returns NULL for NULL",
+  code = {
+    # gsub() alone would turn a missing message into character(0)
+    testthat::expect_null(object = escape_braces(x = NULL))
+  }
+)
+
+
+testthat::test_that(
   desc = "a server message with curly braces is reported, not evaluated",
   code = {
     evaluated <- FALSE
