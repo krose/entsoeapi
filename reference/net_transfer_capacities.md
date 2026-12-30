@@ -86,7 +86,7 @@ df <- entsoeapi::net_transfer_capacities(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A61&contract_MarketAgreement.Type=A02&in_Domain=10YCZ-CEPS-----N&out_Domain=10YSK-SEPS-----K&periodStart=202312312300&periodEnd=202401312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:18:55 GMT
+#> <- Date: Wed, 30 Dec 2026 22:49:38 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 987
 #> <- Connection: keep-alive
@@ -101,7 +101,7 @@ df <- entsoeapi::net_transfer_capacities(
 dplyr::glimpse(df)
 #> Rows: 1
 #> Columns: 3
-#> $ created_date_time <dttm> 2026-12-30 22:18:55
+#> $ created_date_time <dttm> 2026-12-30 22:49:38
 #> $ reason_code       <chr> "999"
 #> $ reason_text       <chr> "No matching data found for Data item FORECASTED_TRANSFER_CAPACITIES_EXPLICIT [11.1] (10YCZ…
 ```

@@ -38,7 +38,7 @@ consist of, with their type, location and installed capacity."><meta property="o
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Get Production and Generation Units (Master Data)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/R/en_generation.R" class="external-link"><code>R/en_generation.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.4.0/R/en_generation.R" class="external-link"><code>R/en_generation.R</code></a></small>
       <div class="d-none name"><code>production_and_generation_units.Rd</code></div>
     </div>
 
@@ -128,7 +128,7 @@ capacities</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> → https://web-api.tp.entsoe.eu/api?documentType=A95&amp;businessType=B11&amp;BiddingZone_Domain=10YBE----------2&amp;Implementation_DateAndOrTime=2026-01-01&amp;psrType=B14&amp;securityToken=&lt;...&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- HTTP/1.1 200 OK</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:21:48 GMT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:52:26 GMT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span>
@@ -150,11 +150,11 @@ capacities</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Columns: 24</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_bidding_zone_domain_mrid          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10YBE----------2"<span style="color: #949494;">, </span>"10YBE----------2"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_bidding_zone_domain_name          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Belgium"<span style="color: #949494;">, </span>"Belgium"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_mrid          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "22WTIHANG000242R"<span style="color: #949494;">, </span>"22WDOELX40000793"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_name          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "TIHANGE 3"<span style="color: #949494;">, </span>"DOEL 4"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_mrid          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "22WDOELX40000793"<span style="color: #949494;">, </span>"22WTIHANG000242R"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_name          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "DOEL 4"<span style="color: #949494;">, </span>"TIHANGE 3"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_location_name <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Belgium"<span style="color: #949494;">, </span>"Belgium"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_mrid              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "22WTIHANG150242R"<span style="color: #949494;">, </span>"22WDOELX41500793"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_name              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "TIHANGE 3"<span style="color: #949494;">, </span>"DOEL 4"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_mrid              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "22WDOELX41500793"<span style="color: #949494;">, </span>"22WTIHANG150242R"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_name              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "DOEL 4"<span style="color: #949494;">, </span>"TIHANGE 3"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_location_name     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Belgium"<span style="color: #949494;">, </span>"Belgium"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ type                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A95"<span style="color: #949494;">, </span>"A95"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ type_def                             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Configuration document"<span style="color: #949494;">, </span>"Configuration document"</span>
@@ -166,11 +166,11 @@ capacities</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_mkt_psr_type_def                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Nuclear unspecified"<span style="color: #949494;">, </span>"Nuclear unspecified"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_psr_type          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "B14"<span style="color: #949494;">, </span>"B14"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_psr_type_def      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Nuclear unspecified"<span style="color: #949494;">, </span>"Nuclear unspecified"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ created_date_time                    <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-30 22:21:48<span style="color: #949494;">, </span>2026-12-30 22:21:48</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ created_date_time                    <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-30 22:52:26<span style="color: #949494;">, </span>2026-12-30 22:52:26</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_implementation_date               <span style="color: #949494; font-style: italic;">&lt;date&gt;</span> 2024-12-01<span style="color: #949494;">, </span>2024-12-01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_mrid                              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "0124df59cd3845b3"<span style="color: #949494;">, </span>"073469d1e597494a"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_nominal_p     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1030<span style="color: #949494;">, </span>1026</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_nominal_p         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1030<span style="color: #949494;">, </span>1026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_mrid                              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "27b4a964c17c4b6e"<span style="color: #949494;">, </span>"5f5c710b13434b63"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_registered_resource_nominal_p     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1026<span style="color: #949494;">, </span>1030</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $ ts_generating_unit_nominal_p         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1026<span style="color: #949494;">, </span>1030</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $ high_voltage_limit                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "380"<span style="color: #949494;">, </span>"380"</span>
 </code></pre></div>
     </div>

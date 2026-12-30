@@ -89,7 +89,7 @@ df1 <- entsoeapi::rr_and_frr_actual_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&processType=A46&businessType=C78&Area_Domain=10YFR-RTE------C&periodStart=202312312300&periodEnd=202403312200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:22:16 GMT
+#> <- Date: Wed, 30 Dec 2026 22:53:12 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -117,7 +117,7 @@ dplyr::glimpse(df1)
 #> $ ts_flow_direction_def         <chr> "DOWN", "DOWN", "UP", "DOWN", "UP", "UP"
 #> $ ts_business_type              <chr> "C77", "C79", "C78", "C78", "C77", "C79"
 #> $ ts_business_type_def          <chr> "Minimum available capacity", "Maximum available capacity", "Average available c…
-#> $ created_date_time             <dttm> 2026-12-30 22:22:16, 2026-12-30 22:22:16, 2026-12-30 22:22:16, 2026-12-30 22:22:…
+#> $ created_date_time             <dttm> 2026-12-30 22:53:12, 2026-12-30 22:53:12, 2026-12-30 22:53:12, 2026-12-30 22:53:…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "P3M", "P3M", "P3M", "P3M", "P3M", "P3M"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…
@@ -138,7 +138,7 @@ df2 <- entsoeapi::rr_and_frr_actual_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&processType=A56&businessType=C78&Area_Domain=10YFR-RTE------C&periodStart=202312312300&periodEnd=202403312200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:22:27 GMT
+#> <- Date: Wed, 30 Dec 2026 22:53:29 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -166,7 +166,7 @@ dplyr::glimpse(df2)
 #> $ ts_flow_direction_def         <chr> "DOWN", "DOWN", "UP", "DOWN", "UP", "UP"
 #> $ ts_business_type              <chr> "C77", "C79", "C78", "C78", "C77", "C79"
 #> $ ts_business_type_def          <chr> "Minimum available capacity", "Maximum available capacity", "Average available c…
-#> $ created_date_time             <dttm> 2026-12-30 22:22:26, 2026-12-30 22:22:26, 2026-12-30 22:22:26, 2026-12-30 22:22:…
+#> $ created_date_time             <dttm> 2026-12-30 22:53:29, 2026-12-30 22:53:29, 2026-12-30 22:53:29, 2026-12-30 22:53:…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "P3M", "P3M", "P3M", "P3M", "P3M", "P3M"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:…

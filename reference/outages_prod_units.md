@@ -94,7 +94,7 @@ df <- entsoeapi::outages_prod_units(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612302300&periodEnd=202612312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:20:47 GMT
+#> <- Date: Wed, 30 Dec 2026 22:51:09 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,8 +104,8 @@ df <- entsoeapi::outages_prod_units(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmpg9xFTf/unzipped_1959420e3858/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701111600.xml has been read in
-#> ✔ /tmp/Rtmpg9xFTf/unzipped_1959420e3858/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612310600-202612311600.xml has been read in
+#> ✔ /tmp/RtmpZH7pTb/unzipped_1845188227d4/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701111600.xml has been read in
+#> ✔ /tmp/RtmpZH7pTb/unzipped_1845188227d4/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612310600-202612311600.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!

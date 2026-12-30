@@ -87,7 +87,7 @@ df <- entsoeapi::production_and_generation_units(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A95&businessType=B11&BiddingZone_Domain=10YBE----------2&Implementation_DateAndOrTime=2026-01-01&psrType=B14&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:21:48 GMT
+#> <- Date: Wed, 30 Dec 2026 22:52:26 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -109,11 +109,11 @@ dplyr::glimpse(df)
 #> Columns: 24
 #> $ ts_bidding_zone_domain_mrid          <chr> "10YBE----------2", "10YBE----------2"
 #> $ ts_bidding_zone_domain_name          <chr> "Belgium", "Belgium"
-#> $ ts_registered_resource_mrid          <chr> "22WTIHANG000242R", "22WDOELX40000793"
-#> $ ts_registered_resource_name          <chr> "TIHANGE 3", "DOEL 4"
+#> $ ts_registered_resource_mrid          <chr> "22WDOELX40000793", "22WTIHANG000242R"
+#> $ ts_registered_resource_name          <chr> "DOEL 4", "TIHANGE 3"
 #> $ ts_registered_resource_location_name <chr> "Belgium", "Belgium"
-#> $ ts_generating_unit_mrid              <chr> "22WTIHANG150242R", "22WDOELX41500793"
-#> $ ts_generating_unit_name              <chr> "TIHANGE 3", "DOEL 4"
+#> $ ts_generating_unit_mrid              <chr> "22WDOELX41500793", "22WTIHANG150242R"
+#> $ ts_generating_unit_name              <chr> "DOEL 4", "TIHANGE 3"
 #> $ ts_generating_unit_location_name     <chr> "Belgium", "Belgium"
 #> $ type                                 <chr> "A95", "A95"
 #> $ type_def                             <chr> "Configuration document", "Configuration document"
@@ -125,10 +125,10 @@ dplyr::glimpse(df)
 #> $ ts_mkt_psr_type_def                  <chr> "Nuclear unspecified", "Nuclear unspecified"
 #> $ ts_generating_unit_psr_type          <chr> "B14", "B14"
 #> $ ts_generating_unit_psr_type_def      <chr> "Nuclear unspecified", "Nuclear unspecified"
-#> $ created_date_time                    <dttm> 2026-12-30 22:21:48, 2026-12-30 22:21:48
+#> $ created_date_time                    <dttm> 2026-12-30 22:52:26, 2026-12-30 22:52:26
 #> $ ts_implementation_date               <date> 2024-12-01, 2024-12-01
-#> $ ts_mrid                              <chr> "0124df59cd3845b3", "073469d1e597494a"
-#> $ ts_registered_resource_nominal_p     <dbl> 1030, 1026
-#> $ ts_generating_unit_nominal_p         <dbl> 1030, 1026
+#> $ ts_mrid                              <chr> "27b4a964c17c4b6e", "5f5c710b13434b63"
+#> $ ts_registered_resource_nominal_p     <dbl> 1026, 1030
+#> $ ts_generating_unit_nominal_p         <dbl> 1026, 1030
 #> $ high_voltage_limit                   <chr> "380", "380"
 ```

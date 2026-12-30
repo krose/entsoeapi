@@ -95,7 +95,7 @@ df <- entsoeapi::rr_and_frr_capacity_outlook(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&processType=A56&businessType=C76&Area_Domain=10YAT-APG------L&periodStart=202512312300&periodEnd=202612312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:22:36 GMT
+#> <- Date: Wed, 30 Dec 2026 22:53:42 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -123,7 +123,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP", "UP", "UP", "UP", "DOWN", "DOWN", "DOWN", "DOWN"
 #> $ ts_business_type              <chr> "C76", "C76", "C76", "C76", "C76", "C76", "C76", "C76"
 #> $ ts_business_type_def          <chr> "Forecasted capacity", "Forecasted capacity", "Forecasted capacity", "Forecasted…
-#> $ created_date_time             <dttm> 2026-12-30 22:22:36, 2026-12-30 22:22:36, 2026-12-30 22:22:36, 2026-12-30 22:22:…
+#> $ created_date_time             <dttm> 2026-12-30 22:53:42, 2026-12-30 22:53:42, 2026-12-30 22:53:42, 2026-12-30 22:53:…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "P3M", "P3M", "P3M", "P3M", "P3M", "P3M", "P3M", "P3M"
 #> $ ts_time_interval_start        <dttm> 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31 23:00:00, 2025-12-31 23:00:…

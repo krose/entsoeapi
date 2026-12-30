@@ -82,7 +82,7 @@ df <- entsoeapi::shares_of_fcr_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=C23&area_Domain=10YCB-GERMANY--8&periodStart=202312312300&periodEnd=202412302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Wed, 30 Dec 2026 22:22:47 GMT
+#> <- Date: Wed, 30 Dec 2026 22:53:58 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1678
 #> <- Connection: keep-alive
@@ -109,7 +109,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP and DOWN"
 #> $ ts_business_type              <chr> "A25"
 #> $ ts_business_type_def          <chr> "General Capacity Information"
-#> $ created_date_time             <dttm> 2026-12-30 22:22:47
+#> $ created_date_time             <dttm> 2026-12-30 22:53:58
 #> $ revision_number               <dbl> 1
 #> $ ts_resolution                 <chr> "P1Y"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00
