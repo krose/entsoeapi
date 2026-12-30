@@ -1827,6 +1827,9 @@ req_perform_safe <- safely(req_perform)
 #' @title
 #' Validate and format a period_start/period_end pair
 #'
+#' @description
+#' The end must not be before the start. They can be equal.
+#'
 #' @param period_start POSIXct or character timestamp.
 #' @param period_end POSIXct or character timestamp.
 #' @param period_length n day(s) or n year(s) denoted as a text or NULL.
@@ -1848,6 +1851,11 @@ check_period <- function(period_start, period_end, period_length = NULL) {
   }
   start <- url_posixct_format(period_start)
   end <- url_posixct_format(period_end)
+  # both are UTC in YYYYmmddHHMM format; an equal start and end is a valid
+  # request, e.g. for the outages at a given moment
+  if (as.numeric(end) < as.numeric(start)) {
+    cli_abort("period_end should not be before period_start!")
+  }
   if (!is.null(period_length)) {
     # a date given as text is read as UTC, just like in the query string
     if (is.character(period_start)) {
@@ -2583,7 +2591,8 @@ get_resource_object_eic <- function() {
 warn_eic_names_missing <- function(file) {
   cli_warn(c(
     "The EIC names could not be added: {.file {file}} could not be downloaded.",
-    "i" = "The {.code *_name} columns are {.code NA}; the next query retries."
+    "i" = "The {.code *_name} columns are {.code NA}, except for the \\
+    names returned by the API itself; the next query retries."
   ))
   invisible(NULL)
 }
@@ -2597,9 +2606,10 @@ warn_eic_names_missing <- function(file) {
 #'
 #' @return The input tibble with additional `*_name` columns appended for
 #'   each matched EIC mRID column, or an empty `data.frame` when `tbl` is
-#'   `NULL`.
+#'   `NULL`. A `ts_registered_resource_name` returned by the API is kept where
+#'   the EIC file has no name for the code.
 #'
-#' @importFrom dplyr select any_of
+#' @importFrom dplyr select coalesce
 #' @importFrom cli cli_alert_success
 #' @importFrom stringr str_subset str_replace
 #'
@@ -2620,13 +2630,22 @@ add_eic_names <- function(tbl) {
       )
     }
     affected_cols <- c(affected_cols, "ts_registered_resource_mrid")
-    tbl <- tbl |>
-      select(!any_of("ts_registered_resource_name")) |>
-      merge(
-        y = resource_object_eic,
-        by = "ts_registered_resource_mrid",
-        all.x = TRUE
+    # some endpoints return the name, too: it fills the gaps of the EIC file
+    is_api_name <- names(tbl) == "ts_registered_resource_name"
+    names(tbl)[is_api_name] <- "api_resource_name"
+    tbl <- merge(
+      x = tbl,
+      y = resource_object_eic,
+      by = "ts_registered_resource_mrid",
+      all.x = TRUE
+    )
+    if (any(is_api_name)) {
+      tbl$ts_registered_resource_name <- coalesce(
+        tbl$ts_registered_resource_name,
+        tbl$api_resource_name
       )
+      tbl$api_resource_name <- NULL
+    }
   }
 
   # specification: eic_code column -> eic_name column

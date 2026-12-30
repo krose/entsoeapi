@@ -10,7 +10,8 @@
 
 ## Changes
 
-- None.
+- A `period_end` before the `period_start` is refused at once with a clear message. Previously the request was sent and the API refused it.
+- `ts_registered_resource_name` keeps the name returned by the API where the EIC file has no name for the code, or could not be downloaded. Previously the name was `NA`.
 
 ## Miscellaneous
 
