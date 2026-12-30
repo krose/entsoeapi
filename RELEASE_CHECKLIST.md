@@ -6,7 +6,7 @@
 -   [ ] All planned changes merged into `devel`
 -   [ ] `NEWS.md` updated — new version header, all changes documented
 -   [ ] Version bumped in `DESCRIPTION` (follow semver: major.minor.patch)
--   [ ] `RoxygenNote` in `DESCRIPTION` matches installed roxygen2 version
+-   [ ] `Config/roxygen2/version` in `DESCRIPTION` matches installed roxygen2 version
 -   [ ] Run `lintr::lint_package()` lint the scripts following general formatting rules
 
 ## 2. Documentation
