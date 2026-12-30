@@ -65,6 +65,7 @@ Other balancing endpoints:
 [`balancing_energy_bids()`](https://krose.github.io/entsoeapi/reference/balancing_energy_bids.md),
 [`changes_to_bid_availability()`](https://krose.github.io/entsoeapi/reference/changes_to_bid_availability.md),
 [`contracted_reserves()`](https://krose.github.io/entsoeapi/reference/contracted_reserves.md),
+[`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md),
 [`current_balancing_state()`](https://krose.github.io/entsoeapi/reference/current_balancing_state.md),
 [`elastic_demands()`](https://krose.github.io/entsoeapi/reference/elastic_demands.md),
 [`exchanged_volumes()`](https://krose.github.io/entsoeapi/reference/exchanged_volumes.md),
@@ -77,6 +78,7 @@ Other balancing endpoints:
 [`netted_volumes()`](https://krose.github.io/entsoeapi/reference/netted_volumes.md),
 [`netted_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/netted_volumes_per_border.md),
 [`rr_and_frr_actual_capacity()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.md),
+[`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md),
 [`shares_of_fcr_capacity()`](https://krose.github.io/entsoeapi/reference/shares_of_fcr_capacity.md),
 [`sharing_of_rr_and_frr_capacity()`](https://krose.github.io/entsoeapi/reference/sharing_of_rr_and_frr_capacity.md)
 
@@ -94,7 +96,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
 #> <- HTTP/1.1 400 Bad Request
-#> <- Date: Tue, 29 Dec 2026 00:04:34 GMT
+#> <- Date: Wed, 30 Dec 2026 22:21:11 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 920
 #> <- Connection: keep-alive
@@ -111,7 +113,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&offset=200&securityToken=<...>
 #> → https://web-api.tp.entsoe.eu/api?documentType=A15&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&offset=300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:04:53 GMT
+#> <- Date: Wed, 30 Dec 2026 22:21:25 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -121,7 +123,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:05:09 GMT
+#> <- Date: Wed, 30 Dec 2026 22:21:37 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -131,7 +133,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:05:11 GMT
+#> <- Date: Wed, 30 Dec 2026 22:21:37 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -141,7 +143,7 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:05:11 GMT
+#> <- Date: Wed, 30 Dec 2026 22:21:38 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -151,13 +153,13 @@ df <- entsoeapi::procured_balancing_capacity(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_19565ef0a319/001-PROCURED_BALANCING_CAPACITY_R3_202312312300-202401012300.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_195923a4731e/001-PROCURED_BALANCING_CAPACITY_R3_202312312300-202401012300.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_1956434f056a/001-PROCURED_BALANCING_CAPACITY_R3_202401010500-202401011800.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_19596b763a4b/001-PROCURED_BALANCING_CAPACITY_R3_202401010500-202401011800.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_19566cb3b973/001-PROCURED_BALANCING_CAPACITY_R3_202401011400-202401011800.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_19595042b5b2/001-PROCURED_BALANCING_CAPACITY_R3_202401011400-202401011800.xml has been read in
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_19566e7edaf2/001-PROCURED_BALANCING_CAPACITY_R3_202401011600-202401012300.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_19592e22b3d5/001-PROCURED_BALANCING_CAPACITY_R3_202401011600-202401012300.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -189,7 +191,7 @@ dplyr::glimpse(df)
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
 #> $ ts_mkt_psr_type                 <chr> "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "A03", "…
 #> $ ts_mkt_psr_type_def             <chr> "Resource Object", "Resource Object", "Resource Object", "Resource Object", "R…
-#> $ created_date_time               <dttm> 2026-12-29 00:04:53, 2026-12-29 00:04:53, 2026-12-29 00:04:53, 2026-12-29 00:…
+#> $ created_date_time               <dttm> 2026-12-30 22:21:25, 2026-12-30 22:21:25, 2026-12-30 22:21:25, 2026-12-30 22:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M…
 #> $ ts_time_interval_start          <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:…

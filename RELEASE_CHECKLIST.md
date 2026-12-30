@@ -11,7 +11,8 @@ All planned changes merged into `devel`
 
 Version bumped in `DESCRIPTION` (follow semver: major.minor.patch)
 
-`RoxygenNote` in `DESCRIPTION` matches installed roxygen2 version
+`Config/roxygen2/version` in `DESCRIPTION` matches installed roxygen2
+version
 
 Run `lintr::lint_package()` lint the scripts following general
 formatting rules

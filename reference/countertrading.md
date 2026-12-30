@@ -53,6 +53,7 @@ with the queried data.
 ## See also
 
 Other transmission endpoints:
+[`commercial_sched_net_positions()`](https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.md),
 [`costs_of_congestion_management()`](https://krose.github.io/entsoeapi/reference/costs_of_congestion_management.md),
 [`cross_border_physical_flows()`](https://krose.github.io/entsoeapi/reference/cross_border_physical_flows.md),
 [`day_ahead_commercial_sched()`](https://krose.github.io/entsoeapi/reference/day_ahead_commercial_sched.md),
@@ -79,7 +80,7 @@ df <- entsoeapi::countertrading(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A91&in_Domain=10Y1001A1001A82H&out_Domain=10YDK-1--------W&periodStart=202408312200&periodEnd=202409302200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:50:03 GMT
+#> <- Date: Wed, 30 Dec 2026 22:08:12 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -109,7 +110,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "UP", "U…
 #> $ ts_business_type              <chr> "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B03", "B0…
 #> $ ts_business_type_def          <chr> "Counter trade", "Counter trade", "Counter trade", "Counter trade", "Counter tra…
-#> $ created_date_time             <dttm> 2026-12-28 23:50:03, 2026-12-28 23:50:03, 2026-12-28 23:50:03, 2026-12-28 23:50…
+#> $ created_date_time             <dttm> 2026-12-30 22:08:12, 2026-12-30 22:08:12, 2026-12-30 22:08:12, 2026-12-30 22:08…
 #> $ ts_reason_code                <chr> "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B24", "B2…
 #> $ ts_reason_text                <chr> "Load flow overload", "Load flow overload", "Load flow overload", "Load flow ove…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1

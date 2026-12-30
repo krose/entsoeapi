@@ -1,5 +1,36 @@
 # Changelog
 
+## entsoeapi v1.4.0 (2026-12-30)
+
+### New functionality
+
+- [`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md):
+  capacity requested, or allocated with its price, in the explicit
+  auctions of a border (12.1.A).
+- [`commercial_sched_net_positions()`](https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.md):
+  net positions of the day-ahead and the total commercial schedules
+  (12.1.F).
+- [`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md):
+  forecasted FRR and RR capacity for each quarter (SO GL 188.3 & 189.2).
+- [`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md):
+  quality measures of the frequency and of the frequency restoration
+  control error (SO GL 185.4).
+- [`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md):
+  master data of the production units and their generation units, with
+  type, location, installed capacity and start of validity.
+
+### Changes
+
+- A `period_end` before the `period_start` is refused at once with a
+  clear message. Previously the request was sent and the API refused it.
+- `ts_registered_resource_name` keeps the name returned by the API where
+  the EIC file has no name for the code, or could not be downloaded.
+  Previously the name was `NA`.
+
+### Miscellaneous
+
+- None.
+
 ## entsoeapi v1.3.6 (2026-12-28)
 
 ### New functionality

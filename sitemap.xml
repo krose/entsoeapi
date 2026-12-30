@@ -39,6 +39,7 @@
 <url><loc>https://krose.github.io/entsoeapi/reference/changes_to_bid_availability.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/classification_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/coding_scheme_types.html</loc></url>
+<url><loc>https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/congestion_income.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/connection_category_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/continuous_offered_transfer_capacities.html</loc></url>
@@ -48,6 +49,7 @@
 <url><loc>https://krose.github.io/entsoeapi/reference/coordinate_system_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/costs_of_congestion_management.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/countertrading.html</loc></url>
+<url><loc>https://krose.github.io/entsoeapi/reference/criteria_application_results.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/cross_border_physical_flows.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/currency_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/current_balancing_state.html</loc></url>
@@ -119,6 +121,7 @@
 <url><loc>https://krose.github.io/entsoeapi/reference/price_direction_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/process_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.html</loc></url>
+<url><loc>https://krose.github.io/entsoeapi/reference/production_and_generation_units.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/quality_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/reason_code_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/redispatching_cross_border.html</loc></url>
@@ -127,6 +130,7 @@
 <url><loc>https://krose.github.io/entsoeapi/reference/rights_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/role_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.html</loc></url>
+<url><loc>https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/settlement_method_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/shares_of_fcr_capacity.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/sharing_of_rr_and_frr_capacity.html</loc></url>
@@ -143,5 +147,6 @@
 <url><loc>https://krose.github.io/entsoeapi/reference/unit_multiplier.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/unit_of_measure_types.html</loc></url>
 <url><loc>https://krose.github.io/entsoeapi/reference/unit_symbol_types.html</loc></url>
+<url><loc>https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.html</loc></url>
 </urlset>
 

@@ -67,7 +67,8 @@ Other market endpoints:
 [`implicit_offered_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/implicit_offered_transfer_capacity.md),
 [`intraday_prices()`](https://krose.github.io/entsoeapi/reference/intraday_prices.md),
 [`net_positions()`](https://krose.github.io/entsoeapi/reference/net_positions.md),
-[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md)
+[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md),
+[`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md)
 
 ## Examples
 
@@ -83,7 +84,7 @@ df <- entsoeapi::aggregated_bids(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A24&processType=A51&area_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:47:41 GMT
+#> <- Date: Wed, 30 Dec 2026 22:03:37 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -112,7 +113,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "A14", "…
 #> $ ts_business_type_def            <chr> "Aggregated energy data", "Aggregated energy data", "Aggregated energy data", …
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-28 23:47:41, 2026-12-28 23:47:41, 2026-12-28 23:47:41, 2026-12-28 23:…
+#> $ created_date_time               <dttm> 2026-12-30 22:03:37, 2026-12-30 22:03:37, 2026-12-30 22:03:37, 2026-12-30 22:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M", "PT15M…
 #> $ ts_time_interval_start          <dttm> 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:00:00, 2023-12-31 23:…

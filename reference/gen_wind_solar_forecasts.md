@@ -58,7 +58,8 @@ Other generation endpoints:
 [`gen_installed_capacity_per_pu()`](https://krose.github.io/entsoeapi/reference/gen_installed_capacity_per_pu.md),
 [`gen_per_gen_unit()`](https://krose.github.io/entsoeapi/reference/gen_per_gen_unit.md),
 [`gen_per_prod_type()`](https://krose.github.io/entsoeapi/reference/gen_per_prod_type.md),
-[`gen_storage_mean_filling_rate()`](https://krose.github.io/entsoeapi/reference/gen_storage_mean_filling_rate.md)
+[`gen_storage_mean_filling_rate()`](https://krose.github.io/entsoeapi/reference/gen_storage_mean_filling_rate.md),
+[`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md)
 
 ## Examples
 
@@ -74,7 +75,7 @@ df <- entsoeapi::gen_wind_solar_forecasts(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A69&processType=A01&in_Domain=10YFR-RTE------C&periodStart=202001312300&periodEnd=202002292300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:56:19 GMT
+#> <- Date: Wed, 30 Dec 2026 22:15:04 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -104,7 +105,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Solar generation", "Solar generation", "Solar generation", "Solar generation"…
 #> $ ts_mkt_psr_type                 <chr> "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "B16", "…
 #> $ ts_mkt_psr_type_def             <chr> "Solar unspecified", "Solar unspecified", "Solar unspecified", "Solar unspecif…
-#> $ created_date_time               <dttm> 2026-12-28 23:56:19, 2026-12-28 23:56:19, 2026-12-28 23:56:19, 2026-12-28 23:…
+#> $ created_date_time               <dttm> 2026-12-30 22:15:04, 2026-12-30 22:15:04, 2026-12-30 22:15:04, 2026-12-30 22:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:00:00, 2020-01-31 23:…
 #> $ time_period_time_interval_end   <dttm> 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:00:00, 2020-02-29 23:…

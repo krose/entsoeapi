@@ -52,6 +52,7 @@ Other balancing endpoints:
 [`balancing_energy_bids()`](https://krose.github.io/entsoeapi/reference/balancing_energy_bids.md),
 [`changes_to_bid_availability()`](https://krose.github.io/entsoeapi/reference/changes_to_bid_availability.md),
 [`contracted_reserves()`](https://krose.github.io/entsoeapi/reference/contracted_reserves.md),
+[`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md),
 [`current_balancing_state()`](https://krose.github.io/entsoeapi/reference/current_balancing_state.md),
 [`elastic_demands()`](https://krose.github.io/entsoeapi/reference/elastic_demands.md),
 [`exchanged_volumes()`](https://krose.github.io/entsoeapi/reference/exchanged_volumes.md),
@@ -64,6 +65,7 @@ Other balancing endpoints:
 [`netted_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/netted_volumes_per_border.md),
 [`procured_balancing_capacity()`](https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.md),
 [`rr_and_frr_actual_capacity()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.md),
+[`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md),
 [`shares_of_fcr_capacity()`](https://krose.github.io/entsoeapi/reference/shares_of_fcr_capacity.md),
 [`sharing_of_rr_and_frr_capacity()`](https://krose.github.io/entsoeapi/reference/sharing_of_rr_and_frr_capacity.md)
 
@@ -80,7 +82,7 @@ df <- entsoeapi::fcr_total_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=A25&area_Domain=10YEU-CONT-SYNC0&periodStart=202312312300&periodEnd=202412302300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:53:36 GMT
+#> <- Date: Wed, 30 Dec 2026 22:12:08 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1679
 #> <- Connection: keep-alive
@@ -107,7 +109,7 @@ dplyr::glimpse(df)
 #> $ ts_flow_direction_def         <chr> "UP and DOWN"
 #> $ ts_business_type              <chr> "A25"
 #> $ ts_business_type_def          <chr> "General Capacity Information"
-#> $ created_date_time             <dttm> 2026-12-28 23:53:36
+#> $ created_date_time             <dttm> 2026-12-30 22:12:08
 #> $ revision_number               <dbl> 1
 #> $ ts_resolution                 <chr> "P1Y"
 #> $ ts_time_interval_start        <dttm> 2023-12-31 23:00:00

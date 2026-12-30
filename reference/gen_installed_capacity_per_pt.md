@@ -54,7 +54,8 @@ Other generation endpoints:
 [`gen_per_gen_unit()`](https://krose.github.io/entsoeapi/reference/gen_per_gen_unit.md),
 [`gen_per_prod_type()`](https://krose.github.io/entsoeapi/reference/gen_per_prod_type.md),
 [`gen_storage_mean_filling_rate()`](https://krose.github.io/entsoeapi/reference/gen_storage_mean_filling_rate.md),
-[`gen_wind_solar_forecasts()`](https://krose.github.io/entsoeapi/reference/gen_wind_solar_forecasts.md)
+[`gen_wind_solar_forecasts()`](https://krose.github.io/entsoeapi/reference/gen_wind_solar_forecasts.md),
+[`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md)
 
 ## Examples
 
@@ -68,7 +69,7 @@ df <- entsoeapi::gen_installed_capacity_per_pt(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A68&processType=A33&in_Domain=10YFR-RTE------C&psrType=B05&periodStart=202001010000&periodEnd=202101010000&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:54:57 GMT
+#> <- Date: Wed, 30 Dec 2026 22:13:36 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1692
 #> <- Connection: keep-alive
@@ -97,7 +98,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def            <chr> "Installed generation"
 #> $ ts_mkt_psr_type                 <chr> "B05"
 #> $ ts_mkt_psr_type_def             <chr> "Fossil Hard coal"
-#> $ created_date_time               <dttm> 2026-12-28 23:54:57
+#> $ created_date_time               <dttm> 2026-12-30 22:13:35
 #> $ revision_number                 <dbl> 1
 #> $ time_period_time_interval_start <dttm> 2019-12-31 23:00:00
 #> $ time_period_time_interval_end   <dttm> 2020-12-31 23:00:00

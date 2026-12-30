@@ -60,7 +60,8 @@ Other market endpoints:
 [`implicit_offered_transfer_capacities()`](https://krose.github.io/entsoeapi/reference/implicit_offered_transfer_capacities.md),
 [`implicit_offered_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/implicit_offered_transfer_capacity.md),
 [`net_positions()`](https://krose.github.io/entsoeapi/reference/net_positions.md),
-[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md)
+[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md),
+[`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md)
 
 ## Examples
 
@@ -75,7 +76,7 @@ df <- entsoeapi::intraday_prices(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A44&contract_MarketAgreement.Type=A07&in_Domain=10YCZ-CEPS-----N&out_Domain=10YCZ-CEPS-----N&periodStart=202312312300&periodEnd=202401312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:58:41 GMT
+#> <- Date: Wed, 30 Dec 2026 22:17:10 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 963
 #> <- Connection: keep-alive
@@ -90,7 +91,7 @@ df <- entsoeapi::intraday_prices(
 dplyr::glimpse(df)
 #> Rows: 1
 #> Columns: 3
-#> $ created_date_time <dttm> 2026-12-28 23:58:41
+#> $ created_date_time <dttm> 2026-12-30 22:17:10
 #> $ reason_code       <chr> "999"
 #> $ reason_text       <chr> "No matching data found for Data item ENERGY_PRICES [12.1.D] (10YCZ-CEPS-----N, 10YCZ-CEPS-…
 ```

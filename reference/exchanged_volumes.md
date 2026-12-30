@@ -62,6 +62,7 @@ Other balancing endpoints:
 [`balancing_energy_bids()`](https://krose.github.io/entsoeapi/reference/balancing_energy_bids.md),
 [`changes_to_bid_availability()`](https://krose.github.io/entsoeapi/reference/changes_to_bid_availability.md),
 [`contracted_reserves()`](https://krose.github.io/entsoeapi/reference/contracted_reserves.md),
+[`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md),
 [`current_balancing_state()`](https://krose.github.io/entsoeapi/reference/current_balancing_state.md),
 [`elastic_demands()`](https://krose.github.io/entsoeapi/reference/elastic_demands.md),
 [`exchanged_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/exchanged_volumes_per_border.md),
@@ -74,6 +75,7 @@ Other balancing endpoints:
 [`netted_volumes_per_border()`](https://krose.github.io/entsoeapi/reference/netted_volumes_per_border.md),
 [`procured_balancing_capacity()`](https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.md),
 [`rr_and_frr_actual_capacity()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.md),
+[`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md),
 [`shares_of_fcr_capacity()`](https://krose.github.io/entsoeapi/reference/shares_of_fcr_capacity.md),
 [`sharing_of_rr_and_frr_capacity()`](https://krose.github.io/entsoeapi/reference/sharing_of_rr_and_frr_capacity.md)
 
@@ -93,7 +95,7 @@ df <- entsoeapi::exchanged_volumes(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=B17&processType=A51&Acquiring_domain=10YCZ-CEPS-----N&Connecting_Domain=10YCZ-CEPS-----N&periodStart=202208152200&periodEnd=202208160000&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:52:37 GMT
+#> <- Date: Wed, 30 Dec 2026 22:11:28 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -103,7 +105,7 @@ df <- entsoeapi::exchanged_volumes(
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_1956953e06b/001-NETTED_AND_EXCHANGED_VOLUMES_202208152200-202208160000.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_19591fcdf1e4/001-NETTED_AND_EXCHANGED_VOLUMES_202208152200-202208160000.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -126,7 +128,7 @@ dplyr::glimpse(df)
 #> $ ts_business_type                <chr> "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "B09", "…
 #> $ ts_business_type_def            <chr> "Net position", "Net position", "Net position", "Net position", "Net position"…
 #> $ ts_standard_market_product_type <chr> "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "A01", "…
-#> $ created_date_time               <dttm> 2026-12-28 23:52:37, 2026-12-28 23:52:37, 2026-12-28 23:52:37, 2026-12-28 23:…
+#> $ created_date_time               <dttm> 2026-12-30 22:11:28, 2026-12-30 22:11:28, 2026-12-30 22:11:28, 2026-12-30 22:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ ts_resolution                   <chr> "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S", "PT4S"…
 #> $ ts_time_interval_start          <dttm> 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:00:00, 2022-08-15 22:…

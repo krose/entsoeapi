@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Getting Started with entsoeapi</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.6/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
     </div>
 
@@ -154,6 +154,14 @@ running a batch of queries:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">ENTSO-E Transparency Platform News</span> <span style="color: #00BBBB;">──────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── <span style="font-weight: bold;">Additional Price Data Correction under TR Articles 17.1.G and 17.1.F</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Wed, 30 Dec 2026 11:03:45 GMT</span></span>
+<span><span class="co">#&gt; Dear Transparency Platform Users,PSE announces that an additional publication of corrected price values will be carried</span></span>
+<span><span class="co">#&gt; out in accordance with TR Articles 17.1.G and 17.1.F.The corrected price values cover the period from 1 December 2026</span></span>
+<span><span class="co">#&gt; to 14 December 2026.We sincerely apologize for any inconvenience this may have caused and appreciate your</span></span>
+<span><span class="co">#&gt; understanding.Transparency Platform team on behalf of PSE</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Elia technical issues for Imbalance Prices &amp; Total Imbalance Volumes data on 28/12/2026</span> ──</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Mon, 28 Dec 2026 14:10:21 GMT</span></span>
@@ -170,14 +178,7 @@ running a batch of queries:</p>
 <span><span class="co">#&gt; 15.1.A, B, C &amp; D) data for Spain published since 15/12/2026 may be partially or completely incorrect.REE are</span></span>
 <span><span class="co">#&gt; investigating the issue and working to restore accurate data publication as soon as possible.In the meantime, users are</span></span>
 <span><span class="co">#&gt; advised to take this limitation into account when consulting the affected data.REE apologize for any inconvenience</span></span>
-<span><span class="co">#&gt; caused.Kind regards,ENTSO-E Transparency Platform team on behalf of REE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">[Denmark] Update on Aggregated Generation per Type [16.1.B&amp;C]</span> ──</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Mon, 21 Dec 2026 13:46:35 GMT</span></span>
-<span><span class="co">#&gt; Dear Transparency Platform users, Energinet is aware of the missing publication of Aggregated Generation per Type</span></span>
-<span><span class="co">#&gt; [16.1.B&amp;C] data on the ENTSO-E Transparency Platform and is working to resolve the issue and restore data</span></span>
-<span><span class="co">#&gt; publication.Kind regards,Transparency Platform team on behalf of Energinet</span></span></code></pre></div>
+<span><span class="co">#&gt; caused.Kind regards,ENTSO-E Transparency Platform team on behalf of REE</span></span></code></pre></div>
 <p>The result is returned invisibly as a tibble, so you can also capture
 and filter it:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -289,7 +290,7 @@ endpoint:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; → https://web-api.tp.entsoe.eu/api?documentType=A44&amp;in_Domain=10Y1001A1001A82H&amp;out_Domain=10Y1001A1001A82H&amp;periodStart=202512312300&amp;periodEnd=202601072300&amp;contract_MarketAgreement.type=A01&amp;securityToken=&lt;...&gt;</span></span>
 <span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Tue, 29 Dec 2026 00:12:11 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:26:03 GMT</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>
@@ -330,7 +331,7 @@ point:</p>
 <span><span class="co">#&gt; $ ts_auction_type_def                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"I…</span></span>
 <span><span class="co">#&gt; $ ts_business_type                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62…</span></span>
 <span><span class="co">#&gt; $ ts_business_type_def                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spo…</span></span>
-<span><span class="co">#&gt; $ created_date_time                   <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-29 00:12:11<span style="color: #949494;">, </span>2026-12-29 00:12:11<span style="color: #949494;">, </span>2026-12-29 00:12:11<span style="color: #949494;">, </span>2026-12-29…</span></span>
+<span><span class="co">#&gt; $ created_date_time                   <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-30 22:26:03<span style="color: #949494;">, </span>2026-12-30 22:26:03<span style="color: #949494;">, </span>2026-12-30 22:26:03<span style="color: #949494;">, </span>2026-12-30…</span></span>
 <span><span class="co">#&gt; $ revision_number                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">,</span>…</span></span>
 <span><span class="co">#&gt; $ ts_resolution                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"P…</span></span>
 <span><span class="co">#&gt; $ ts_time_interval_start              <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2025-12-31 23:00:00<span style="color: #949494;">, </span>2025-12-31 23:00:00<span style="color: #949494;">, </span>2025-12-31 23:00:00<span style="color: #949494;">, </span>2025-12-31…</span></span>
@@ -393,7 +394,7 @@ differently:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; → https://web-api.tp.entsoe.eu/api?documentType=A44&amp;in_Domain=10Y1001A1001A82H&amp;out_Domain=10Y1001A1001A82H&amp;periodStart=202512312300&amp;periodEnd=202601072300&amp;contract_MarketAgreement.type=A01&amp;securityToken=&lt;...&gt;</span></span>
 <span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Tue, 29 Dec 2026 00:12:30 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:26:15 GMT</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>
@@ -422,7 +423,7 @@ differently:</p>
 <span><span class="co">#&gt; $ ts_auction_type_def                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"Implicit"<span style="color: #949494;">, </span>"I…</span></span>
 <span><span class="co">#&gt; $ ts_business_type                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62"<span style="color: #949494;">, </span>"A62…</span></span>
 <span><span class="co">#&gt; $ ts_business_type_def                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spot price"<span style="color: #949494;">, </span>"Spo…</span></span>
-<span><span class="co">#&gt; $ created_date_time                   <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-29 00:12:30<span style="color: #949494;">, </span>2026-12-29 00:12:30<span style="color: #949494;">, </span>2026-12-29 00:12:30<span style="color: #949494;">, </span>2026-12-29…</span></span>
+<span><span class="co">#&gt; $ created_date_time                   <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2026-12-30 22:26:15<span style="color: #949494;">, </span>2026-12-30 22:26:15<span style="color: #949494;">, </span>2026-12-30 22:26:15<span style="color: #949494;">, </span>2026-12-30…</span></span>
 <span><span class="co">#&gt; $ revision_number                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1</span></span>
 <span><span class="co">#&gt; $ ts_resolution                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"PT15M"<span style="color: #949494;">, </span>"P…</span></span>
 <span><span class="co">#&gt; $ ts_time_interval_start              <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span> 2025-12-31 23:00:00<span style="color: #949494;">, </span>2025-12-31 23:00:00<span style="color: #949494;">, </span>2026-01-01 23:00:00<span style="color: #949494;">, </span>2026-01-01 …</span></span>
@@ -479,7 +480,7 @@ package handles this transparently through automatic pagination:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; → https://web-api.tp.entsoe.eu/api?documentType=A44&amp;in_Domain=10Y1001A1001A82H&amp;out_Domain=10Y1001A1001A82H&amp;periodStart=202312312300&amp;periodEnd=202412302300&amp;contract_MarketAgreement.type=A01&amp;securityToken=&lt;...&gt;</span></span>
 <span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Tue, 29 Dec 2026 00:12:56 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:26:29 GMT</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>

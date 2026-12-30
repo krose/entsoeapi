@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,9 +36,35 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.6/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/krose/entsoeapi/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.0" id="entsoeapi-v140-2026-12-30">entsoeapi v1.4.0 (2026-12-30)<a class="anchor" aria-label="anchor" href="#entsoeapi-v140-2026-12-30"></a></h2>
+<div class="section level3">
+<h3 id="new-functionality-1-4-0">New functionality<a class="anchor" aria-label="anchor" href="#new-functionality-1-4-0"></a></h3>
+<ul><li>
+<code><a href="../reference/use_of_transfer_capacity.html">use_of_transfer_capacity()</a></code>: capacity requested, or allocated with its price, in the explicit auctions of a border (12.1.A).</li>
+<li>
+<code><a href="../reference/commercial_sched_net_positions.html">commercial_sched_net_positions()</a></code>: net positions of the day-ahead and the total commercial schedules (12.1.F).</li>
+<li>
+<code><a href="../reference/rr_and_frr_capacity_outlook.html">rr_and_frr_capacity_outlook()</a></code>: forecasted FRR and RR capacity for each quarter (SO GL 188.3 &amp; 189.2).</li>
+<li>
+<code><a href="../reference/criteria_application_results.html">criteria_application_results()</a></code>: quality measures of the frequency and of the frequency restoration control error (SO GL 185.4).</li>
+<li>
+<code><a href="../reference/production_and_generation_units.html">production_and_generation_units()</a></code>: master data of the production units and their generation units, with type, location, installed capacity and start of validity.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-1-4-0">Changes<a class="anchor" aria-label="anchor" href="#changes-1-4-0"></a></h3>
+<ul><li>A <code>period_end</code> before the <code>period_start</code> is refused at once with a clear message. Previously the request was sent and the API refused it.</li>
+<li>
+<code>ts_registered_resource_name</code> keeps the name returned by the API where the EIC file has no name for the code, or could not be downloaded. Previously the name was <code>NA</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="miscellaneous-1-4-0">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous-1-4-0"></a></h3>
+<ul><li>None.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.6" id="entsoeapi-v136-2026-12-28">entsoeapi v1.3.6 (2026-12-28)<a class="anchor" aria-label="anchor" href="#entsoeapi-v136-2026-12-28"></a></h2>
 <div class="section level3">

@@ -92,20 +92,20 @@ df <- entsoeapi::outages_prod_units(
 )
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612292300&periodEnd=202612302300&securityToken=<...>
+#> → https://web-api.tp.entsoe.eu/api?documentType=A77&biddingZone_Domain=10YFR-RTE------C&periodStart=202612302300&periodEnd=202612312300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:03:55 GMT
+#> <- Date: Wed, 30 Dec 2026 22:20:47 GMT
 #> <- Content-Type: application/zip
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
-#> <- Content-Disposition: attachment; filename="Unavailability_of_production_and_generation_units_202612230900-202701051600.zip"
+#> <- Content-Disposition: attachment; filename="Unavailability_of_production_and_generation_units_202612230900-202701111600.zip"
 #> <- Strict-Transport-Security: max-age=31536000
 #> <- Vary: accept-encoding
 #> <- X-Content-Type-Options: nosniff
 #> <- 
 #> ✔ response has arrived
-#> ✔ /tmp/Rtmp43fEq7/unzipped_19567a765f52/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701051600.xml has been read in
-#> ✔ /tmp/Rtmp43fEq7/unzipped_19567a765f52/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612300600-202612301600.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_1959420e3858/001-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612230900-202701111600.xml has been read in
+#> ✔ /tmp/Rtmpg9xFTf/unzipped_1959420e3858/002-UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS_202612310600-202612311600.xml has been read in
 #> ✔ Additional type names have been added!
 #> ✔ Additional eic names have been added!
 #> ✔ Additional definitions have been added!
@@ -129,16 +129,16 @@ dplyr::glimpse(df)
 #> $ ts_business_type_def                    <chr> "Planned maintenance", "Planned maintenance"
 #> $ ts_production_psr_type                  <chr> "B11", "B11"
 #> $ ts_production_psr_type_def              <chr> "Hydro Run-of-river head installation", "Hydro Run-of-river head insta…
-#> $ created_date_time                       <dttm> 2026-12-21 15:16:01, 2025-11-25 10:09:27
+#> $ created_date_time                       <dttm> 2026-12-30 17:03:00, 2025-11-25 10:10:25
 #> $ reason_code                             <chr> "B19", "B19"
 #> $ reason_text                             <chr> "Foreseen maintenance", "L'indisponibilité prévue n'aura pas lieu du 3…
-#> $ revision_number                         <dbl> 1, 2
-#> $ unavailability_time_interval_start      <dttm> 2026-12-23 09:00:00, 2026-12-30 06:00:00
-#> $ unavailability_time_interval_end        <dttm> 2027-01-05 16:00:00, 2026-12-30 16:00:00
+#> $ revision_number                         <dbl> 2, 2
+#> $ unavailability_time_interval_start      <dttm> 2026-12-23 09:00:00, 2026-12-31 06:00:00
+#> $ unavailability_time_interval_end        <dttm> 2027-01-11 16:00:00, 2026-12-31 16:00:00
 #> $ ts_available_period_resolution          <chr> "PT1M", "PT1M"
-#> $ ts_available_period_time_interval_start <dttm> 2026-12-23 09:00:00, 2026-12-30 06:00:00
-#> $ ts_available_period_time_interval_end   <dttm> 2027-01-05 16:00:00, 2026-12-30 16:00:00
-#> $ ts_available_period_point_dt_start      <dttm> 2026-12-23 09:00:00, 2026-12-30 06:00:00
+#> $ ts_available_period_time_interval_start <dttm> 2026-12-23 09:00:00, 2026-12-31 06:00:00
+#> $ ts_available_period_time_interval_end   <dttm> 2027-01-11 16:00:00, 2026-12-31 16:00:00
+#> $ ts_available_period_point_dt_start      <dttm> 2026-12-23 09:00:00, 2026-12-31 06:00:00
 #> $ ts_mrid                                 <dbl> 1, 1
 #> $ ts_production_psr_nominal_p             <dbl> 104, 150
 #> $ ts_available_period_point_quantity      <dbl> 0, 0

@@ -34,6 +34,14 @@ entsoeapi::get_news()
 #> 
 #> ── ENTSO-E Transparency Platform News ──────────────────────────────────────────────────────────────────────────────────
 #> 
+#> ── Additional Price Data Correction under TR Articles 17.1.G and 17.1.F ──
+#> 
+#> ℹ Wed, 30 Dec 2026 11:03:45 GMT
+#> Dear Transparency Platform Users,PSE announces that an additional publication of corrected price values will be carried
+#> out in accordance with TR Articles 17.1.G and 17.1.F.The corrected price values cover the period from 1 December 2026
+#> to 14 December 2026.We sincerely apologize for any inconvenience this may have caused and appreciate your
+#> understanding.Transparency Platform team on behalf of PSE
+#> 
 #> ── Elia technical issues for Imbalance Prices & Total Imbalance Volumes data on 28/12/2026 ──
 #> 
 #> ℹ Mon, 28 Dec 2026 14:10:21 GMT
@@ -67,15 +75,4 @@ entsoeapi::get_news()
 #> production units) for preventive reasons.As a result, the publications of data items 15.1.ABCD and 16.1.A are suspended
 #> from 10.12.2026 until further notice.CEPS will provide updates on how the situation develops.Kind regards,Transparency
 #> Platform team on behalf of CEPS
-#> 
-#> ── Regeneration of File Library Extracts for allocation Data Items ──
-#> 
-#> ℹ Mon, 14 Dec 2026 10:01:04 GMT
-#> Dear Transparency Platform users,Please be informed that since 11 December 2026, File Library extracts for the
-#> following data items are being regenerated to resolve issues related to duplicate publications:Auction Revenue
-#> [12.1.A]Energy Prices [12.1.D]Flow-based Allocations [11.1.B]Flow-based Allocations - Congestion Income
-#> [12.1.E]Implicit Allocations - Congestion Income [12.1.E]Offered Transfer Capacities Continuous [11.1]Offered Transfer
-#> Capacities Explicit [11.1]Offered Transfer Capacities Implicit [11.1]Total Capacity Already Allocated [12.1.C]Transfer
-#> Capacities Allocated with Third Countries [12.1.H]Use of Transfer Capacity [12.1.A]As part of this correction, new
-#> instance codes have been generated.Kind regards,Transparency Platform team
 ```

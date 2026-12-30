@@ -58,6 +58,8 @@
 - [`coding_scheme_types`](https://krose.github.io/entsoeapi/reference/coding_scheme_types.md)
   : List coding scheme types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
+- [`commercial_sched_net_positions()`](https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.md)
+  : Get Net Positions of the Commercial Schedules (12.1.F)
 - [`congestion_income()`](https://krose.github.io/entsoeapi/reference/congestion_income.md)
   : Get Implicit and Flow-based Allocations — Congestion Income (12.1.E)
 - [`connection_category_types`](https://krose.github.io/entsoeapi/reference/connection_category_types.md)
@@ -79,6 +81,8 @@
   : Get Costs of Congestion Management (13.1.C)
 - [`countertrading()`](https://krose.github.io/entsoeapi/reference/countertrading.md)
   : title Get Countertrading (13.1.B)
+- [`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md)
+  : Get Results of the Criteria Application Process (SO GL 185.4)
 - [`cross_border_physical_flows()`](https://krose.github.io/entsoeapi/reference/cross_border_physical_flows.md)
   : Get Cross-Border Physical Flows (12.1.G)
 - [`currency_types`](https://krose.github.io/entsoeapi/reference/currency_types.md)
@@ -241,6 +245,8 @@
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
 - [`procured_balancing_capacity()`](https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.md)
   : Get Procured Balancing Capacity (GL EB 12.3.F)
+- [`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md)
+  : Get Production and Generation Units (Master Data)
 - [`quality_types`](https://krose.github.io/entsoeapi/reference/quality_types.md)
   : List quality types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
@@ -261,6 +267,8 @@
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
 - [`rr_and_frr_actual_capacity()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.md)
   : Get RR and FRR Actual Capacity (SO GL 188.4 & 189.3)
+- [`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md)
+  : Get RR and FRR Capacity Outlook (SO GL 188.3 & 189.2)
 - [`settlement_method_types`](https://krose.github.io/entsoeapi/reference/settlement_method_types.md)
   : List settlement method types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
@@ -301,3 +309,5 @@
 - [`unit_symbol_types`](https://krose.github.io/entsoeapi/reference/unit_symbol_types.md)
   : List unit symbol types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
+- [`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md)
+  : Get the Use of the Transfer Capacity (12.1.A)

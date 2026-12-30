@@ -70,6 +70,7 @@ with the queried data.
 ## See also
 
 Other transmission endpoints:
+[`commercial_sched_net_positions()`](https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.md),
 [`costs_of_congestion_management()`](https://krose.github.io/entsoeapi/reference/costs_of_congestion_management.md),
 [`countertrading()`](https://krose.github.io/entsoeapi/reference/countertrading.md),
 [`cross_border_physical_flows()`](https://krose.github.io/entsoeapi/reference/cross_border_physical_flows.md),

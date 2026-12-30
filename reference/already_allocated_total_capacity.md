@@ -79,7 +79,8 @@ Other market endpoints:
 [`implicit_offered_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/implicit_offered_transfer_capacity.md),
 [`intraday_prices()`](https://krose.github.io/entsoeapi/reference/intraday_prices.md),
 [`net_positions()`](https://krose.github.io/entsoeapi/reference/net_positions.md),
-[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md)
+[`total_nominated_capacity()`](https://krose.github.io/entsoeapi/reference/total_nominated_capacity.md),
+[`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md)
 
 ## Examples
 
@@ -95,7 +96,7 @@ df <- entsoeapi::already_allocated_total_capacity(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A26&businessType=A29&contract_MarketAgreement.Type=A01&auction.Category=A04&in_Domain=10YDE-VE-------2&out_Domain=10YCZ-CEPS-----N&periodStart=202501312300&periodEnd=202502012300&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Mon, 28 Dec 2026 23:48:52 GMT
+#> <- Date: Wed, 30 Dec 2026 22:05:02 GMT
 #> <- Content-Type: text/xml
 #> <- Content-Length: 1581
 #> <- Connection: keep-alive
@@ -126,7 +127,7 @@ dplyr::glimpse(df)
 #> $ ts_auction_category_def       <chr> "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", "Base", …
 #> $ ts_business_type              <chr> "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A29", "A2…
 #> $ ts_business_type_def          <chr> "Already allocated capacity (AAC)", "Already allocated capacity (AAC)", "Already…
-#> $ created_date_time             <dttm> 2026-12-28 23:48:52, 2026-12-28 23:48:52, 2026-12-28 23:48:52, 2026-12-28 23:48…
+#> $ created_date_time             <dttm> 2026-12-30 22:05:01, 2026-12-30 22:05:01, 2026-12-30 22:05:01, 2026-12-30 22:05…
 #> $ revision_number               <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 #> $ ts_resolution                 <chr> "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M", "PT60M",…
 #> $ ts_time_interval_start        <dttm> 2025-01-31 23:00:00, 2025-01-31 23:00:00, 2025-01-31 23:00:00, 2025-01-31 23:00:…

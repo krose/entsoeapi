@@ -34,6 +34,7 @@ The entsoeapi package provides several functions for generation data:
 | [`gen_per_prod_type()`](https://krose.github.io/entsoeapi/reference/gen_per_prod_type.md) | Generation by production type | Main analysis function |
 | [`gen_installed_capacity_per_pt()`](https://krose.github.io/entsoeapi/reference/gen_installed_capacity_per_pt.md) | Installed capacity by type | Capacity analysis |
 | [`gen_installed_capacity_per_pu()`](https://krose.github.io/entsoeapi/reference/gen_installed_capacity_per_pu.md) | Capacity per production unit | Detailed analysis |
+| [`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md) | Master data of the production and generation units | Detailed analysis |
 | [`gen_per_gen_unit()`](https://krose.github.io/entsoeapi/reference/gen_per_gen_unit.md) | Generation per unit | Unit-level data |
 | [`gen_day_ahead_forecast()`](https://krose.github.io/entsoeapi/reference/gen_day_ahead_forecast.md) | Day-ahead forecasts | Forecasting |
 | [`gen_wind_solar_forecasts()`](https://krose.github.io/entsoeapi/reference/gen_wind_solar_forecasts.md) | Wind/solar forecasts | Renewable forecasting |
@@ -183,7 +184,7 @@ de_generation <- gen_per_prod_type(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202405312200&periodEnd=202406072200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:10:04 GMT
+#> <- Date: Wed, 30 Dec 2026 22:24:45 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -230,7 +231,7 @@ glimpse(de_generation)
 #> $ ts_business_type_def            <chr> "Production", "Production", "Production", "Production", "Production", "Product…
 #> $ ts_mkt_psr_type                 <chr> "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "B01", "…
 #> $ ts_mkt_psr_type_def             <chr> "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "Biomass", "…
-#> $ created_date_time               <dttm> 2026-12-29 00:10:04, 2026-12-29 00:10:04, 2026-12-29 00:10:04, 2026-12-29 00:…
+#> $ created_date_time               <dttm> 2026-12-30 22:24:45, 2026-12-30 22:24:45, 2026-12-30 22:24:45, 2026-12-30 22:…
 #> $ revision_number                 <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 #> $ time_period_time_interval_start <dttm> 2024-05-31 22:00:00, 2024-05-31 22:00:00, 2024-05-31 22:00:00, 2024-05-31 22:…
 #> $ time_period_time_interval_end   <dttm> 2024-06-07 22:00:00, 2024-06-07 22:00:00, 2024-06-07 22:00:00, 2024-06-07 22:…
@@ -537,18 +538,8 @@ week1 <- gen_per_prod_type(
 #> 
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202405312200&periodEnd=202406072200&securityToken=<...>
-#> <- HTTP/1.1 599 status code 599
-#> <- Date: Tue, 29 Dec 2026 00:10:12 GMT
-#> <- Content-Type: application/json
-#> <- Content-Length: 206
-#> <- Connection: keep-alive
-#> <-
-#> Waiting 6s for retry backoff ■■■■■■                          
-#> Waiting 6s for retry backoff ■■■■■■■■■                       
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■       
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:10:39 GMT
+#> <- Date: Wed, 30 Dec 2026 22:24:58 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive
@@ -574,7 +565,7 @@ week2 <- gen_per_prod_type(
 #> ── API call ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> → https://web-api.tp.entsoe.eu/api?documentType=A75&processType=A16&in_Domain=10Y1001A1001A83F&periodStart=202406142200&periodEnd=202406212200&securityToken=<...>
 #> <- HTTP/1.1 200 OK
-#> <- Date: Tue, 29 Dec 2026 00:11:01 GMT
+#> <- Date: Wed, 30 Dec 2026 22:25:07 GMT
 #> <- Content-Type: text/xml
 #> <- Transfer-Encoding: chunked
 #> <- Connection: keep-alive

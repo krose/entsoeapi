@@ -35,30 +35,30 @@ eic_all <- entsoeapi::all_allocated_eic()
 #> ── public download ─────────────────────────────────────────────────────────────────────────────────────────────────────
 #> ℹ downloading all_allocated_eic table ...
 #> <- HTTP/1.1 200 OK
-#> <- Content-Length: 50535047
+#> <- Content-Length: 50538480
 #> <- Content-Type: application/octet-stream
-#> <- Content-MD5: TsUdf/vEGMAlLFB2ybLkJQ==
-#> <- Last-Modified: Mon, 28 Dec 2026 01:15:23 GMT
-#> <- ETag: 0x8DF64800C7C42B2
+#> <- Content-MD5: /b80fXTja+FZ5jj2qcepPA==
+#> <- Last-Modified: Wed, 30 Dec 2026 01:15:24 GMT
+#> <- ETag: 0x8DF661261D29D28
 #> <- Vary: Origin
 #> <- Server: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0
-#> <- x-ms-request-id: 0bef7996-c01e-00db-1625-97add7000000
+#> <- x-ms-request-id: 4b9d5e57-701e-0058-19a9-98b3b5000000
 #> <- x-ms-version: 2009-09-19
 #> <- x-ms-lease-status: unlocked
 #> <- x-ms-blob-type: BlockBlob
-#> <- Date: Mon, 28 Dec 2026 23:47:40 GMT
+#> <- Date: Wed, 30 Dec 2026 22:03:38 GMT
 #> <- 
 #> ✔ response has arrived
-#> converting ■■■■■                             13% | ETA:  7s
-#> converting ■■■■■■■■■■■■■■                    43% | ETA:  5s
-#> converting ■■■■■■■■■■■■■■■■■■■■■■■■          78% | ETA:  2s
+#> converting ■■■■■                             12% | ETA:  8s
+#> converting ■■■■■■■■■■■■                      36% | ETA:  5s
+#> converting ■■■■■■■■■■■■■■■■■■■■■■■           73% | ETA:  2s
 #> converting ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 
 dplyr::glimpse(eic_all)
-#> Rows: 79,678
+#> Rows: 79,683
 #> Columns: 16
 #> $ revision_number                              <chr> "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", …
-#> $ created_date_time                            <chr> "2026-12-28T01:15:15Z", "2026-12-28T01:15:15Z", "2026-12-28T01:15…
+#> $ created_date_time                            <chr> "2026-12-30T01:15:16Z", "2026-12-30T01:15:16Z", "2026-12-30T01:15…
 #> $ eic_code                                     <chr> "10T-1001-10010AS", "10T1001A1001A012", "10T1001A1001A020", "10T1…
 #> $ doc_status_value                             <chr> "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A05", "A…
 #> $ doc_status                                   <chr> "Active", "Active", "Active", "Active", "Active", "Active", "Acti…

@@ -112,8 +112,9 @@ Every public function follows the same four-step structure:
   weighted-modulo-37 checksum of the first 15 characters (see below).
 - Security token: non-empty string (sourced from
   `Sys.getenv("ENTSOE_PAT")`)
-- Time ranges: difference between `period_end` and `period_start` must
-  not exceed 365 days
+- Time ranges: `period_end` must not be before `period_start`, and the
+  range must not exceed the limit of the endpoint (one year for most of
+  them)
 - Categorical parameters (e.g., `business_type`, `process_type`):
   validated against allowed values via
   [`checkmate::assert_choice()`](https://mllg.github.io/checkmate/reference/checkChoice.html)

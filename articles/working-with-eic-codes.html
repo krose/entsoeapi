@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">entsoeapi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Working with EIC Codes</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/v1.3.6/vignettes/working-with-eic-codes.Rmd" class="external-link"><code>vignettes/working-with-eic-codes.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/krose/entsoeapi/blob/main/vignettes/working-with-eic-codes.Rmd" class="external-link"><code>vignettes/working-with-eic-codes.Rmd</code></a></small>
       <div class="d-none name"><code>working-with-eic-codes.Rmd</code></div>
     </div>
 
@@ -258,7 +258,7 @@ organized by entity type:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Market Participants</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total parties: {nrow(parties)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total parties: 15670</span></span>
+<span><span class="co">#&gt; Total parties: 15672</span></span>
 <span></span>
 <span><span class="co"># Find German TSOs</span></span>
 <span><span class="va">parties</span> <span class="op">|&gt;</span></span>
@@ -363,7 +363,7 @@ organized by entity type:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Tie Lines (Interconnectors)</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total interconnectors: {nrow(tie_lines)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total interconnectors: 13376</span></span>
+<span><span class="co">#&gt; Total interconnectors: 13382</span></span>
 <span></span>
 <span><span class="co"># Find German interconnectors</span></span>
 <span><span class="va">tie_lines</span> <span class="op">|&gt;</span></span>
@@ -427,7 +427,7 @@ organized by entity type:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Power Resources</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total resources: {nrow(resources)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total resources: 38754</span></span>
+<span><span class="co">#&gt; Total resources: 38755</span></span>
 <span></span>
 <span><span class="co"># Find German power plants</span></span>
 <span><span class="va">resources</span> <span class="op">|&gt;</span></span>
@@ -529,7 +529,7 @@ organized by entity type:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">All Approved EICs</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="fu"><a href="https://cli.r-lib.org/reference/cli_text.html" class="external-link">cli_text</a></span><span class="op">(</span><span class="st">"Total EICs: {nrow(all_eic)}"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Total EICs: 76271</span></span>
+<span><span class="co">#&gt; Total EICs: 76280</span></span>
 <span></span>
 <span><span class="co"># Count by type</span></span>
 <span><span class="va">all_eic</span> <span class="op">|&gt;</span></span>
@@ -539,9 +539,9 @@ organized by entity type:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span>sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; |type |     n|   pct|</span></span>
 <span><span class="co">#&gt; |:----|-----:|-----:|</span></span>
-<span><span class="co">#&gt; |W    | 38754| 50.81|</span></span>
-<span><span class="co">#&gt; |X    | 15670| 20.55|</span></span>
-<span><span class="co">#&gt; |T    | 13376| 17.54|</span></span>
+<span><span class="co">#&gt; |W    | 38755| 50.81|</span></span>
+<span><span class="co">#&gt; |X    | 15672| 20.55|</span></span>
+<span><span class="co">#&gt; |T    | 13382| 17.54|</span></span>
 <span><span class="co">#&gt; |A    |  2937|  3.85|</span></span>
 <span><span class="co">#&gt; |Z    |  2553|  3.35|</span></span>
 <span><span class="co">#&gt; |Y    |  1847|  2.42|</span></span>
@@ -622,7 +622,7 @@ characteristics:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> pulling A_eicCodes.csv file from cache</span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">approved_eic</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 76,271</span></span>
+<span><span class="co">#&gt; Rows: 76,280</span></span>
 <span><span class="co">#&gt; Columns: 11</span></span>
 <span><span class="co">#&gt; $ eic_code                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "26X00000001515-Y"<span style="color: #949494;">, </span>"26X00000105734-O"<span style="color: #949494;">, </span>"26X00000105740-W"<span style="color: #949494;">, </span>"10X1001A1001A…</span></span>
 <span><span class="co">#&gt; $ eic_display_name                    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "LA_220"<span style="color: #949494;">, </span>"IT-GEO____SPA"<span style="color: #949494;">, </span>"IT-BETA_ENERGYS"<span style="color: #949494;">, </span>"ELIA"<span style="color: #949494;">, </span>"ENERGINET-DK"<span style="color: #949494;">, </span>"FIN…</span></span>
@@ -658,29 +658,29 @@ characteristics:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">public download</span> <span style="color: #00BBBB;">─────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> downloading all_allocated_eic table ...</span></span>
 <span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Length</span>: 50535047</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Length</span>: 50538480</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: application/octet-stream</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-MD5</span>: TsUdf/vEGMAlLFB2ybLkJQ==</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Last-Modified</span>: Mon, 28 Dec 2026 01:15:23 GMT</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">ETag</span>: 0x8DF64800C7C42B2</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-MD5</span>: /b80fXTja+FZ5jj2qcepPA==</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Last-Modified</span>: Wed, 30 Dec 2026 01:15:24 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">ETag</span>: 0x8DF661261D29D28</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Vary</span>: Origin</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Server</span>: Windows-Azure-Blob/1.0 Microsoft-HTTPAPI/2.0</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-request-id</span>: dcf297e1-d01e-0051-3629-97f666000000</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-request-id</span>: d509f1af-701e-0005-08ac-98b931000000</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-version</span>: 2009-09-19</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-lease-status</span>: unlocked</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">x-ms-blob-type</span>: BlockBlob</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Tue, 29 Dec 2026 00:14:22 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:27:36 GMT</span></span>
 <span><span class="co">#&gt; &lt;-</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> response has arrived</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■                           </span>  12% | ETA:  7s</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  4s</span></span>
-<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■   </span>  94% | ETA:  0s</span></span>
+<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■                           </span>  15% | ETA:  6s</span></span>
+<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■                  </span>  44% | ETA:  4s</span></span>
+<span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■     </span>  88% | ETA:  1s</span></span>
 <span><span class="co">#&gt; converting <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span></span>
 <span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">allocated_eic</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 79,678</span></span>
+<span><span class="co">#&gt; Rows: 79,683</span></span>
 <span><span class="co">#&gt; Columns: 16</span></span>
 <span><span class="co">#&gt; $ revision_number                              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>"1"<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ created_date_time                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "2026-12-28T01:15:15Z"<span style="color: #949494;">, </span>"2026-12-28T01:15:15Z"<span style="color: #949494;">, </span>"2026-12-28T01:15…</span></span>
+<span><span class="co">#&gt; $ created_date_time                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "2026-12-30T01:15:16Z"<span style="color: #949494;">, </span>"2026-12-30T01:15:16Z"<span style="color: #949494;">, </span>"2026-12-30T01:15…</span></span>
 <span><span class="co">#&gt; $ eic_code                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10T-1001-10010AS"<span style="color: #949494;">, </span>"10T1001A1001A012"<span style="color: #949494;">, </span>"10T1001A1001A020"<span style="color: #949494;">, </span>"10T1…</span></span>
 <span><span class="co">#&gt; $ doc_status_value                             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A05"<span style="color: #949494;">, </span>"A…</span></span>
 <span><span class="co">#&gt; $ doc_status                                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Active"<span style="color: #949494;">, </span>"Acti…</span></span>
@@ -709,7 +709,7 @@ characteristics:</p>
 <span><span class="co">#&gt; |                                             |                      |</span></span>
 <span><span class="co">#&gt; |:--------------------------------------------|:---------------------|</span></span>
 <span><span class="co">#&gt; |revision_number                              |1                     |</span></span>
-<span><span class="co">#&gt; |created_date_time                            |2026-12-28T01:15:15Z  |</span></span>
+<span><span class="co">#&gt; |created_date_time                            |2026-12-30T01:15:16Z  |</span></span>
 <span><span class="co">#&gt; |eic_code                                     |50WG00000001997X      |</span></span>
 <span><span class="co">#&gt; |doc_status_value                             |A05                   |</span></span>
 <span><span class="co">#&gt; |doc_status                                   |Active                |</span></span>
@@ -916,7 +916,7 @@ characteristics:</p>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">API call</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt; → https://web-api.tp.entsoe.eu/api?documentType=A44&amp;in_Domain=10YES-REE------0&amp;out_Domain=10YES-REE------0&amp;periodStart=202512312300&amp;periodEnd=202601032300&amp;contract_MarketAgreement.type=A07&amp;securityToken=&lt;...&gt;</span></span>
 <span><span class="co">#&gt; &lt;- HTTP/1.1 200 OK</span></span>
-<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Tue, 29 Dec 2026 00:14:55 GMT</span></span>
+<span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Date</span>: Wed, 30 Dec 2026 22:28:07 GMT</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Content-Type</span>: text/xml</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Transfer-Encoding</span>: chunked</span></span>
 <span><span class="co">#&gt; &lt;- <span style="font-weight: bold;">Connection</span>: keep-alive</span></span>

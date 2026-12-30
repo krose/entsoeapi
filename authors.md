@@ -9,16 +9,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/krose/entsoeapi/blob/v1.3.6/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/krose/entsoeapi/blob/main/DESCRIPTION)
 
 Rose K, Budai S (2026). *entsoeapi: Client for the 'ENTSO-E'
-Transparency Platform API*. R package version 1.3.6,
+Transparency Platform API*. R package version 1.4.0,
 <https://github.com/krose/entsoeapi/>.
 
     @Manual{,
       title = {entsoeapi: Client for the 'ENTSO-E' Transparency Platform API},
       author = {Kenneth Rose and Sándor Budai},
       year = {2026},
-      note = {R package version 1.3.6},
+      note = {R package version 1.4.0},
       url = {https://github.com/krose/entsoeapi/},
     }

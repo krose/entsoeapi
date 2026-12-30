@@ -33,6 +33,7 @@ The package helps with
     - continuous_offered_transfer_capacities (11.1)
     - flow_based_allocations (11.1.B)
     - auction_revenue (12.1.A)
+    - use_of_transfer_capacity (12.1.A)
     - total_nominated_capacity (12.1.B)
     - already_allocated_total_capacity (12.1.C)
     - day_ahead_prices (12.1.D)
@@ -53,6 +54,7 @@ The package helps with
     - gen_wind_solar_forecasts (14.1.D)
     - gen_per_gen_unit (16.1.A)
     - gen_per_prod_type (16.1.B&C)
+    - production_and_generation_units (master data)
     - the gen_storage_mean_filling_rate (16.1.D)
   - TRANSMISSION
     - expansion_and_dismantling_project (9.1) (no data available on the
@@ -61,6 +63,7 @@ The package helps with
     - forecasted_transfer_capacities (11.1.A)
     - day_ahead_commercial_sched (12.1.F)
     - total_commercial_sched (12.1.F)
+    - commercial_sched_net_positions (12.1.F)
     - cross_border_physical_flows (12.1.G)
     - redispatching_internal (13.1.A)
     - redispatching_cross_border (13.1.A)
@@ -101,6 +104,8 @@ The package helps with
     - financial_expenses_and_income (17.1.I)
     - fcr_total_capacity (187.2)
     - rr_and_frr_actual_capacity (188.4 & 189.3)
+    - rr_and_frr_capacity_outlook (188.3 & 189.2)
+    - criteria_application_results (185.4)
     - shares_of_fcr_capacity (187.2)
     - sharing_of_rr_and_frr_capacity (SO GL 190.1) (no data available on
       the ENTSO-E API yet, as of 24 March 2026)
@@ -418,6 +423,8 @@ contributing to this project, you agree to abide by its terms.
 - [`coding_scheme_types`](https://krose.github.io/entsoeapi/reference/coding_scheme_types.md)
   : List coding scheme types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
+- [`commercial_sched_net_positions()`](https://krose.github.io/entsoeapi/reference/commercial_sched_net_positions.md)
+  : Get Net Positions of the Commercial Schedules (12.1.F)
 - [`congestion_income()`](https://krose.github.io/entsoeapi/reference/congestion_income.md)
   : Get Implicit and Flow-based Allocations — Congestion Income (12.1.E)
 - [`connection_category_types`](https://krose.github.io/entsoeapi/reference/connection_category_types.md)
@@ -439,6 +446,8 @@ contributing to this project, you agree to abide by its terms.
   : Get Costs of Congestion Management (13.1.C)
 - [`countertrading()`](https://krose.github.io/entsoeapi/reference/countertrading.md)
   : title Get Countertrading (13.1.B)
+- [`criteria_application_results()`](https://krose.github.io/entsoeapi/reference/criteria_application_results.md)
+  : Get Results of the Criteria Application Process (SO GL 185.4)
 - [`cross_border_physical_flows()`](https://krose.github.io/entsoeapi/reference/cross_border_physical_flows.md)
   : Get Cross-Border Physical Flows (12.1.G)
 - [`currency_types`](https://krose.github.io/entsoeapi/reference/currency_types.md)
@@ -601,6 +610,8 @@ contributing to this project, you agree to abide by its terms.
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
 - [`procured_balancing_capacity()`](https://krose.github.io/entsoeapi/reference/procured_balancing_capacity.md)
   : Get Procured Balancing Capacity (GL EB 12.3.F)
+- [`production_and_generation_units()`](https://krose.github.io/entsoeapi/reference/production_and_generation_units.md)
+  : Get Production and Generation Units (Master Data)
 - [`quality_types`](https://krose.github.io/entsoeapi/reference/quality_types.md)
   : List quality types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
@@ -621,6 +632,8 @@ contributing to this project, you agree to abide by its terms.
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
 - [`rr_and_frr_actual_capacity()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_actual_capacity.md)
   : Get RR and FRR Actual Capacity (SO GL 188.4 & 189.3)
+- [`rr_and_frr_capacity_outlook()`](https://krose.github.io/entsoeapi/reference/rr_and_frr_capacity_outlook.md)
+  : Get RR and FRR Capacity Outlook (SO GL 188.3 & 189.2)
 - [`settlement_method_types`](https://krose.github.io/entsoeapi/reference/settlement_method_types.md)
   : List settlement method types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
@@ -661,6 +674,8 @@ contributing to this project, you agree to abide by its terms.
 - [`unit_symbol_types`](https://krose.github.io/entsoeapi/reference/unit_symbol_types.md)
   : List unit symbol types based on
   'https://www.entsoe.eu/Documents/EDI/Library/CodelistV94.zip'
+- [`use_of_transfer_capacity()`](https://krose.github.io/entsoeapi/reference/use_of_transfer_capacity.md)
+  : Get the Use of the Transfer Capacity (12.1.A)
 
 # Articles
 
