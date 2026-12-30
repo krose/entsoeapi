@@ -1827,6 +1827,9 @@ req_perform_safe <- safely(req_perform)
 #' @title
 #' Validate and format a period_start/period_end pair
 #'
+#' @description
+#' The end must not be before the start. They can be equal.
+#'
 #' @param period_start POSIXct or character timestamp.
 #' @param period_end POSIXct or character timestamp.
 #' @param period_length n day(s) or n year(s) denoted as a text or NULL.
@@ -1848,6 +1851,11 @@ check_period <- function(period_start, period_end, period_length = NULL) {
   }
   start <- url_posixct_format(period_start)
   end <- url_posixct_format(period_end)
+  # both are UTC in YYYYmmddHHMM format; an equal start and end is a valid
+  # request, e.g. for the outages at a given moment
+  if (as.numeric(end) < as.numeric(start)) {
+    cli_abort("period_end should not be before period_start!")
+  }
   if (!is.null(period_length)) {
     # a date given as text is read as UTC, just like in the query string
     if (is.character(period_start)) {
@@ -2328,6 +2336,11 @@ snakecase_names <- function(nms) {
         "eic_code_eic_code_" = "eic_code_",
         "_names_name" = "_name",
         "ts_mkt_psr_type_voltage_psr_" = "",
+        "ts_mkt_psr_type_production_psr_" = "",
+        "ts_mkt_psr_type_nominal_ip_psr_" = "ts_registered_resource_",
+        "ts_mkt_psr_type_generating_unit_psr_(generating_unit_)?" =
+          "ts_generating_unit_",
+        "ts_implementation_date_and_or_time_date" = "ts_implementation_date",
         "_(wind|solar)_power_feedin" = "",
         "ts_period_" = "ts_",
         "_quantity_quantity" = "_quantity",
@@ -2441,6 +2454,11 @@ add_type_names <- function(tbl) {
       col = "ts_mkt_psr_type",
       lookup = asset_types,
       def = "ts_mkt_psr_type_def"
+    ),
+    list(
+      col = "ts_generating_unit_psr_type",
+      lookup = asset_types,
+      def = "ts_generating_unit_psr_type_def"
     ),
     list(
       col = "ts_asset_psr_type",
@@ -2573,7 +2591,8 @@ get_resource_object_eic <- function() {
 warn_eic_names_missing <- function(file) {
   cli_warn(c(
     "The EIC names could not be added: {.file {file}} could not be downloaded.",
-    "i" = "The {.code *_name} columns are {.code NA}; the next query retries."
+    "i" = "The {.code *_name} columns are {.code NA}, except for the \\
+    names returned by the API itself; the next query retries."
   ))
   invisible(NULL)
 }
@@ -2587,9 +2606,10 @@ warn_eic_names_missing <- function(file) {
 #'
 #' @return The input tibble with additional `*_name` columns appended for
 #'   each matched EIC mRID column, or an empty `data.frame` when `tbl` is
-#'   `NULL`.
+#'   `NULL`. A `ts_registered_resource_name` returned by the API is kept where
+#'   the EIC file has no name for the code.
 #'
-#' @importFrom dplyr select any_of
+#' @importFrom dplyr select coalesce
 #' @importFrom cli cli_alert_success
 #' @importFrom stringr str_subset str_replace
 #'
@@ -2610,13 +2630,22 @@ add_eic_names <- function(tbl) {
       )
     }
     affected_cols <- c(affected_cols, "ts_registered_resource_mrid")
-    tbl <- tbl |>
-      select(!any_of("ts_registered_resource_name")) |>
-      merge(
-        y = resource_object_eic,
-        by = "ts_registered_resource_mrid",
-        all.x = TRUE
+    # some endpoints return the name, too: it fills the gaps of the EIC file
+    is_api_name <- names(tbl) == "ts_registered_resource_name"
+    names(tbl)[is_api_name] <- "api_resource_name"
+    tbl <- merge(
+      x = tbl,
+      y = resource_object_eic,
+      by = "ts_registered_resource_mrid",
+      all.x = TRUE
+    )
+    if (any(is_api_name)) {
+      tbl$ts_registered_resource_name <- coalesce(
+        tbl$ts_registered_resource_name,
+        tbl$api_resource_name
       )
+      tbl$api_resource_name <- NULL
+    }
   }
 
   # specification: eic_code column -> eic_name column
@@ -2875,6 +2904,19 @@ add_definitions <- function(tbl) {
   )
   tbl <- rc_result$tbl
   affected_cols <- rc_result$cols
+  rc_result <- merge_reason_codes(
+    tbl = tbl, prefix = "ts_point_", affected_cols = affected_cols
+  )
+  tbl <- rc_result$tbl
+  affected_cols <- rc_result$cols
+  # few points have a reason: it is missing, not empty, for the others
+  point_reason_cols <- base::intersect(
+    x = c("ts_point_reason_code", "ts_point_reason_text"),
+    y = names(tbl)
+  )
+  for (pr_col in point_reason_cols) {
+    tbl[[pr_col]][!nzchar(tbl[[pr_col]])] <- NA_character_
+  }
 
   if (length(affected_cols) > 0L) {
     cli_alert_success("Additional definitions have been added!")
@@ -2981,6 +3023,12 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
       )
     )
 
+  # the start of validity of a master data record is a day without time
+  impl_date_col <- "TimeSeries.implementation_DateAndOrTime.date"
+  if (impl_date_col %in% names(result_tbl)) {
+    result_tbl[[impl_date_col]] <- as.Date(x = result_tbl[[impl_date_col]])
+  }
+
   # if 'TimeSeries.mRID' can be converted to numeric then convert it
   if ("TimeSeries.mRID" %in% names(result_tbl)) {
     ts_mrid_is_num <- str_detect(
@@ -3048,6 +3096,10 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_mkt_psr_type_psr_name",
     "ts_registered_resource_mrid",
     "ts_registered_resource_name",
+    "ts_registered_resource_location_name",
+    "ts_generating_unit_mrid",
+    "ts_generating_unit_name",
+    "ts_generating_unit_location_name",
     "ts_asset_location_name",
     "ts_asset_mrid", "ts_asset_name",
     "ts_production_mrid", "ts_production_name",
@@ -3072,6 +3124,7 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_original_market_product_type",
     "bid_ts_standard_market_product_type",
     "ts_mkt_psr_type", "ts_mkt_psr_type_def",
+    "ts_generating_unit_psr_type", "ts_generating_unit_psr_type_def",
     "ts_asset_psr_type", "ts_asset_psr_type_def",
     "ts_psr_type", "ts_psr_type_def",
     "ts_production_psr_type",
@@ -3095,12 +3148,16 @@ xml_to_table <- function(xml_content, tidy_output = FALSE) {
     "ts_time_interval_end",
     "bid_ts_time_interval_start",
     "bid_ts_time_interval_end",
+    "ts_implementation_date",
     "ts_mrid", "bid_ts_mrid", "bid_ts_auction_mrid",
+    "ts_registered_resource_nominal_p",
+    "ts_generating_unit_nominal_p",
     "ts_point", "bid_ts_point", "ts_point_dt_start",
     "bid_ts_point_dt_start",
     "ts_production_psr_nominal_p",
     "ts_point_quantity", "bid_ts_point_quantity",
     "ts_point_secondary_quantity",
+    "ts_point_reason_code", "ts_point_reason_text",
     "ts_available_period_point_quantity",
     "ts_point_price", "ts_point_price_amount",
     "bid_ts_point_energy_price_amount",

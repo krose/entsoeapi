@@ -53,6 +53,7 @@ dplyr::glimpse(df)
 }
 \seealso{
 Other transmission endpoints:
+\code{\link[=commercial_sched_net_positions]{commercial_sched_net_positions()}},
 \code{\link[=costs_of_congestion_management]{costs_of_congestion_management()}},
 \code{\link[=cross_border_physical_flows]{cross_border_physical_flows()}},
 \code{\link[=day_ahead_commercial_sched]{day_ahead_commercial_sched()}},

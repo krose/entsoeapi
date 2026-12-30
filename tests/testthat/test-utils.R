@@ -944,6 +944,47 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "add_eic_names() keeps the API's resource names without an EIC name",
+  code = {
+    tbl <- data.frame(
+      ts_registered_resource_mrid = c("22WCOOXII000070C", "22WDOELX40000793"),
+      ts_registered_resource_name = c("COO II T", "DOEL 4"),
+      ts_point_quantity = c(1, 2)
+    )
+    # the EIC file has a name for one of the codes only
+    testthat::local_mocked_bindings(
+      get_resource_object_eic = \(...) {
+        data.frame(
+          ts_registered_resource_mrid = "22WDOELX40000793",
+          ts_registered_resource_name = "Doel 4 (EIC)"
+        )
+      },
+      .package = "entsoeapi"
+    )
+    result <- add_eic_names(tbl = tbl)
+    testthat::expect_identical(
+      object = result$ts_registered_resource_name,
+      expected = c("COO II T", "Doel 4 (EIC)")
+    )
+    testthat::expect_setequal(object = names(result), expected = names(tbl))
+    # the EIC file could not be downloaded
+    testthat::local_mocked_bindings(
+      get_resource_object_eic = \(...) NULL,
+      .package = "entsoeapi"
+    )
+    testthat::expect_warning(
+      object = result <- add_eic_names(tbl = tbl),
+      regexp = "W_eicCodes.csv"
+    )
+    testthat::expect_identical(
+      object = result$ts_registered_resource_name,
+      expected = c("COO II T", "DOEL 4")
+    )
+  }
+)
+
+
+testthat::test_that(
   desc = "add_eic_names() retries the download after a failure",
   code = {
     m$reset()
@@ -2308,6 +2349,55 @@ testthat::test_that(
 
 
 testthat::test_that(
+  desc = "check_period() aborts when the end is before the start",
+  code = {
+    for (period_length in list(NULL, "1 day", "1 year")) {
+      testthat::expect_error(
+        object = entsoeapi:::check_period(
+          period_start = lubridate::ymd("2025-12-11", tz = "Europe/Brussels"),
+          period_end = lubridate::ymd("2025-12-10", tz = "Europe/Brussels"),
+          period_length = period_length
+        ),
+        regexp = "period_end should not be before period_start"
+      )
+    }
+    testthat::expect_error(
+      object = suppressMessages(entsoeapi:::check_period(
+        period_start = "2025-12-11",
+        period_end = "2025-12-10"
+      )),
+      regexp = "period_end should not be before period_start"
+    )
+    # the same clock time is an earlier moment further to the east
+    testthat::expect_error(
+      object = entsoeapi:::check_period(
+        period_start = lubridate::ymd("2025-12-10", tz = "UTC"),
+        period_end = lubridate::ymd("2025-12-10", tz = "Europe/Brussels")
+      ),
+      regexp = "period_end should not be before period_start"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "check_period() accepts an equal start and end",
+  code = {
+    # the API returns the outages at a given moment for such a request
+    moment <- lubridate::ymd_hm("2025-12-10 12:00", tz = "UTC")
+    testthat::expect_identical(
+      object = entsoeapi:::check_period(
+        period_start = moment,
+        period_end = moment,
+        period_length = "1 year"
+      ),
+      expected = list(start = "202512101200", end = "202512101200")
+    )
+  }
+)
+
+
+testthat::test_that(
   desc = "check_period() aborts on invalid period_length pattern",
   code = {
     testthat::expect_error(
@@ -3348,6 +3438,15 @@ testthat::test_that(
       ),
       expected = list(start = "202610242200", end = "202610252300")
     )
+  }
+)
+
+
+testthat::test_that(
+  desc = "escape_braces() returns NULL for NULL",
+  code = {
+    # gsub() alone would turn a missing message into character(0)
+    testthat::expect_null(object = escape_braces(x = NULL))
   }
 )
 

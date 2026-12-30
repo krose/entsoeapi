@@ -1345,3 +1345,114 @@ testthat::test_that(
     )
   }
 )
+
+
+testthat::test_that(
+  desc = "commercial_sched_net_positions() validates inputs",
+  code = {
+    testthat::expect_error(
+      object = commercial_sched_net_positions(
+        eic = NULL,
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'eic' failed: Must be of type 'string', not 'NULL'"
+    )
+    testthat::expect_error(
+      object = commercial_sched_net_positions(
+        eic = "10YAT-APG------L",
+        contract_type = "A02",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'contract_type' failed"
+    )
+    testthat::expect_error(
+      object = commercial_sched_net_positions(
+        eic = "10YAT-APG------L",
+        period_start = lubridate::ymd(x = "2025-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-06-01", tz = "Europe/Brussels"),
+        security_token = .test_token
+      ),
+      regexp = "1 year range limit should be applied!"
+    )
+    testthat::expect_error(
+      object = commercial_sched_net_positions(
+        eic = "10YAT-APG------L",
+        security_token = ""
+      ),
+      regexp = "should comply with the UUID v4 format"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "commercial_sched_net_positions() asks for and parses the right data",
+  code = {
+    seen <- local_fixture_api(fixture = "commercial_sched_net_positions.xml")
+    result <- commercial_sched_net_positions(
+      eic = "10YAT-APG------L",
+      period_start = lubridate::ymd(x = "2026-12-10", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-12-11", tz = "Europe/Brussels"),
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    # the area is sent as both domains, without a contract type
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0(
+        "documentType=A09&businessType=B09",
+        "&in_Domain=10YAT-APG------L&out_Domain=10YAT-APG------L&periodStart="
+      ),
+      fixed = TRUE
+    )
+    # one day of quarter-hours for the day-ahead and the total schedules
+    testthat::expect_identical(
+      object = as.vector(table(result$market_agreement_type)),
+      expected = c(96L, 96L)
+    )
+    # the area is always one of the two domains, never both
+    testthat::expect_identical(
+      object = unique(
+        (result$ts_in_domain_mrid == "10YAT-APG------L") +
+          (result$ts_out_domain_mrid == "10YAT-APG------L")
+      ),
+      expected = 1L
+    )
+    commercial_sched_net_positions(
+      eic = "10YAT-APG------L",
+      period_start = lubridate::ymd(x = "2026-12-10", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-12-11", tz = "Europe/Brussels"),
+      contract_type = "A05",
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0(
+        "businessType=B09&contract_MarketAgreement.Type=A05&in_Domain="
+      ),
+      fixed = TRUE
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "commercial_sched_net_positions() works",
+  code = {
+    testthat::skip_if_not(
+      condition = nchar(Sys.getenv("ENTSOE_PAT")) > 0L,
+      message = "No ENTSOE_PAT environment variable set"
+    )
+    testthat::skip_if_not(
+      condition = there_is_provider(),
+      message = "The Entso-e API cannot be reached"
+    )
+    result <- commercial_sched_net_positions(
+      eic = "10YAT-APG------L",
+      period_start = lubridate::ymd(x = "2026-12-10", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-12-11", tz = "Europe/Brussels")
+    )
+    testthat::expect_gt(object = nrow(result), expected = 1L)
+  }
+)

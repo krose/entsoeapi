@@ -73,6 +73,7 @@ Other balancing endpoints:
 \code{\link[=balancing_border_cap_limit]{balancing_border_cap_limit()}},
 \code{\link[=balancing_energy_bids]{balancing_energy_bids()}},
 \code{\link[=changes_to_bid_availability]{changes_to_bid_availability()}},
+\code{\link[=criteria_application_results]{criteria_application_results()}},
 \code{\link[=current_balancing_state]{current_balancing_state()}},
 \code{\link[=elastic_demands]{elastic_demands()}},
 \code{\link[=exchanged_volumes]{exchanged_volumes()}},
@@ -86,6 +87,7 @@ Other balancing endpoints:
 \code{\link[=netted_volumes_per_border]{netted_volumes_per_border()}},
 \code{\link[=procured_balancing_capacity]{procured_balancing_capacity()}},
 \code{\link[=rr_and_frr_actual_capacity]{rr_and_frr_actual_capacity()}},
+\code{\link[=rr_and_frr_capacity_outlook]{rr_and_frr_capacity_outlook()}},
 \code{\link[=shares_of_fcr_capacity]{shares_of_fcr_capacity()}},
 \code{\link[=sharing_of_rr_and_frr_capacity]{sharing_of_rr_and_frr_capacity()}}
 }

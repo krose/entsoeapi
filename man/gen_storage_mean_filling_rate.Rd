@@ -55,6 +55,7 @@ Other generation endpoints:
 \code{\link[=gen_installed_capacity_per_pu]{gen_installed_capacity_per_pu()}},
 \code{\link[=gen_per_gen_unit]{gen_per_gen_unit()}},
 \code{\link[=gen_per_prod_type]{gen_per_prod_type()}},
-\code{\link[=gen_wind_solar_forecasts]{gen_wind_solar_forecasts()}}
+\code{\link[=gen_wind_solar_forecasts]{gen_wind_solar_forecasts()}},
+\code{\link[=production_and_generation_units]{production_and_generation_units()}}
 }
 \concept{generation endpoints}

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-6:configurationdocument:3:2">
+  <mRID>568143c284684f54991d93e09a219089</mRID>
+  <type>A95</type>
+  <process.processType>A39</process.processType>
+  <sender_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</sender_MarketParticipant.mRID>
+  <sender_MarketParticipant.marketRole.type>A32</sender_MarketParticipant.marketRole.type>
+  <receiver_MarketParticipant.mRID codingScheme="A01">10X1001A1001A450</receiver_MarketParticipant.mRID>
+  <receiver_MarketParticipant.marketRole.type>A32</receiver_MarketParticipant.marketRole.type>
+  <createdDateTime>2026-12-29T14:42:14Z</createdDateTime>
+  <TimeSeries>
+    <mRID>4489c3f2825447a7</mRID>
+    <businessType>B11</businessType>
+    <implementation_DateAndOrTime.date>2018-07-01</implementation_DateAndOrTime.date>
+    <biddingZone_Domain.mRID codingScheme="A01">10YBE----------2</biddingZone_Domain.mRID>
+    <RegisteredResource>
+      <mRID codingScheme="A01">22WCOOXII000070C</mRID>
+      <name>COO II T</name>
+      <location.name>Belgium</location.name>
+    </RegisteredResource>
+    <ControlArea_Domain>
+      <mRID codingScheme="A01">10YBE----------2</mRID>
+    </ControlArea_Domain>
+    <Provider_MarketParticipant>
+      <mRID codingScheme="A01">10X1001A1001A094</mRID>
+    </Provider_MarketParticipant>
+    <MktPSRType>
+      <psrType>B10</psrType>
+      <production_PowerSystemResources.highVoltageLimit unit="KVT">380</production_PowerSystemResources.highVoltageLimit>
+      <nominalIP_PowerSystemResources.nominalP unit="MAW">690</nominalIP_PowerSystemResources.nominalP>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WCOOX4X0000588</mRID>
+        <name>COO 4 T</name>
+        <nominalP unit="MAW">230</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B10</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WCOOX5X000061A</mRID>
+        <name>COO 5 T</name>
+        <nominalP unit="MAW">230</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B10</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WCOOX6X000064W</mRID>
+        <name>COO 6 T</name>
+        <nominalP unit="MAW">230</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B10</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+    </MktPSRType>
+  </TimeSeries>
+  <TimeSeries>
+    <mRID>b508536ca8374e05</mRID>
+    <businessType>B11</businessType>
+    <implementation_DateAndOrTime.date>2024-12-01</implementation_DateAndOrTime.date>
+    <biddingZone_Domain.mRID codingScheme="A01">10YBE----------2</biddingZone_Domain.mRID>
+    <RegisteredResource>
+      <mRID codingScheme="A01">22WDOELX40000793</mRID>
+      <name>DOEL 4</name>
+      <location.name>Belgium</location.name>
+    </RegisteredResource>
+    <ControlArea_Domain>
+      <mRID codingScheme="A01">10YBE----------2</mRID>
+    </ControlArea_Domain>
+    <Provider_MarketParticipant>
+      <mRID codingScheme="A01">10X1001A1001A094</mRID>
+    </Provider_MarketParticipant>
+    <MktPSRType>
+      <psrType>B14</psrType>
+      <production_PowerSystemResources.highVoltageLimit unit="KVT">380</production_PowerSystemResources.highVoltageLimit>
+      <nominalIP_PowerSystemResources.nominalP unit="MAW">1026</nominalIP_PowerSystemResources.nominalP>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WDOELX41500793</mRID>
+        <name>DOEL 4</name>
+        <nominalP unit="MAW">1026</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B14</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+    </MktPSRType>
+  </TimeSeries>
+  <TimeSeries>
+    <mRID>5bafb8cf001346c6</mRID>
+    <businessType>B11</businessType>
+    <implementation_DateAndOrTime.date>2026-07-01</implementation_DateAndOrTime.date>
+    <biddingZone_Domain.mRID codingScheme="A01">10YBE----------2</biddingZone_Domain.mRID>
+    <RegisteredResource>
+      <mRID codingScheme="A01">22WT-POWE000244W</mRID>
+      <name>T-power Beringen</name>
+      <location.name>Belgium</location.name>
+    </RegisteredResource>
+    <ControlArea_Domain>
+      <mRID codingScheme="A01">10YBE----------2</mRID>
+    </ControlArea_Domain>
+    <Provider_MarketParticipant>
+      <mRID codingScheme="A01">10X1001A1001A094</mRID>
+    </Provider_MarketParticipant>
+    <MktPSRType>
+      <psrType>B04</psrType>
+      <production_PowerSystemResources.highVoltageLimit unit="KVT">150</production_PowerSystemResources.highVoltageLimit>
+      <nominalIP_PowerSystemResources.nominalP unit="MAW">439.9</nominalIP_PowerSystemResources.nominalP>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WT-POWE150244W</mRID>
+        <name>T-power Beringen</name>
+        <nominalP unit="MAW">439.9</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B04</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+    </MktPSRType>
+  </TimeSeries>
+  <TimeSeries>
+    <mRID>be4e6cc435a64775</mRID>
+    <businessType>B11</businessType>
+    <implementation_DateAndOrTime.date>2018-07-01</implementation_DateAndOrTime.date>
+    <biddingZone_Domain.mRID codingScheme="A01">10YBE----------2</biddingZone_Domain.mRID>
+    <RegisteredResource>
+      <mRID codingScheme="A01">22WT-POWE000244W</mRID>
+      <name>T-power Beringen</name>
+      <location.name>Belgium</location.name>
+    </RegisteredResource>
+    <ControlArea_Domain>
+      <mRID codingScheme="A01">10YBE----------2</mRID>
+    </ControlArea_Domain>
+    <Provider_MarketParticipant>
+      <mRID codingScheme="A01">11XEEX--MIA----J</mRID>
+    </Provider_MarketParticipant>
+    <MktPSRType>
+      <psrType>B04</psrType>
+      <production_PowerSystemResources.highVoltageLimit unit="KVT">150</production_PowerSystemResources.highVoltageLimit>
+      <nominalIP_PowerSystemResources.nominalP unit="MAW">422</nominalIP_PowerSystemResources.nominalP>
+      <GeneratingUnit_PowerSystemResources>
+        <mRID codingScheme="A01">22WT-POWE150244W</mRID>
+        <name>T-power Beringen</name>
+        <nominalP unit="MAW">422</nominalP>
+        <generatingUnit_Location.name>Belgium</generatingUnit_Location.name>
+        <generatingUnit_PSRType.psrType>B04</generatingUnit_PSRType.psrType>
+      </GeneratingUnit_PowerSystemResources>
+    </MktPSRType>
+  </TimeSeries>
+</Configuration_MarketDocument>

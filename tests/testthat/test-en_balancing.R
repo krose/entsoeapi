@@ -2947,3 +2947,297 @@ testthat::test_that(
     )
   }
 )
+
+
+testthat::test_that(
+  desc = "rr_and_frr_capacity_outlook() validates inputs",
+  code = {
+    testthat::expect_error(
+      object = rr_and_frr_capacity_outlook(
+        eic = NULL,
+        process_type = "A56",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'eic' failed: Must be of type 'string', not 'NULL'"
+    )
+    testthat::expect_error(
+      object = rr_and_frr_capacity_outlook(
+        eic = "10YAT-APG------L",
+        process_type = "A51",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'process_type' failed"
+    )
+    testthat::expect_error(
+      object = rr_and_frr_capacity_outlook(
+        eic = "10YAT-APG------L",
+        process_type = "A56",
+        period_start = lubridate::ymd(x = "2025-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-06-01", tz = "Europe/Brussels"),
+        security_token = .test_token
+      ),
+      regexp = "1 year range limit should be applied!"
+    )
+    testthat::expect_error(
+      object = rr_and_frr_capacity_outlook(
+        eic = "10YAT-APG------L",
+        process_type = "A56",
+        security_token = ""
+      ),
+      regexp = "should comply with the UUID v4 format"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "rr_and_frr_capacity_outlook() asks for and parses the right data",
+  code = {
+    seen <- local_fixture_api(fixture = "rr_and_frr_capacity_outlook.xml")
+    result <- rr_and_frr_capacity_outlook(
+      eic = "10YAT-APG------L",
+      process_type = "A56",
+      period_start = lubridate::ymd(x = "2026-01-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2027-01-01", tz = "Europe/Brussels"),
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0(
+        "documentType=A26&processType=A56&businessType=C76",
+        "&Area_Domain=10YAT-APG------L&periodStart=202512312300"
+      ),
+      fixed = TRUE
+    )
+    # four quarters upward and downward
+    testthat::expect_identical(
+      object = result$ts_flow_direction,
+      expected = rep(x = c("A01", "A02"), each = 4L)
+    )
+    testthat::expect_equal(
+      object = result$ts_point_quantity,
+      expected = rep(x = c(480, 420), each = 4L)
+    )
+    # the current calendar year is the default period
+    rr_and_frr_capacity_outlook(
+      eic = "10YAT-APG------L",
+      process_type = "A46",
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    this_year <- as.integer(format(x = Sys.Date(), format = "%Y"))
+    testthat::expect_match(
+      object = seen$url,
+      regexp = sprintf(
+        "processType=A46.*periodStart=%d12312300&periodEnd=%d12312300",
+        this_year - 1L,
+        this_year
+      )
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "rr_and_frr_capacity_outlook() asks for one year by default",
+  code = {
+    seen <- local_fixture_api(fixture = "rr_and_frr_capacity_outlook.xml")
+    asked_period <- function(period_start) {
+      rr_and_frr_capacity_outlook(
+        eic = "10YAT-APG------L",
+        process_type = "A56",
+        period_start = period_start,
+        security_token = .test_token
+      ) |>
+        suppressMessages()
+      sub(pattern = ".*(periodStart=)", replacement = "\\1", x = seen$url) |>
+        sub(pattern = "&securityToken=.*", replacement = "")
+    }
+    # a start given as text is read as UTC
+    testthat::expect_identical(
+      object = asked_period(period_start = "2026-01-01 00:00:00"),
+      expected = "periodStart=202601010000&periodEnd=202701010000"
+    )
+    testthat::expect_identical(
+      object = asked_period(
+        period_start = lubridate::ymd(x = "2025-01-01", tz = "Europe/Brussels")
+      ),
+      expected = "periodStart=202412312300&periodEnd=202512312300"
+    )
+    # there is no 29 February one year later
+    testthat::expect_identical(
+      object = asked_period(period_start = "2024-02-29"),
+      expected = "periodStart=202402290000&periodEnd=202502280000"
+    )
+    testthat::expect_error(
+      object = asked_period(period_start = NULL),
+      regexp = "the period should have both start and end"
+    )
+    testthat::expect_error(
+      object = asked_period(period_start = as.Date("2026-01-01")),
+      regexp = "not in an acceptable timestamp format"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "rr_and_frr_capacity_outlook() works",
+  code = {
+    testthat::skip_if_not(
+      condition = nchar(Sys.getenv("ENTSOE_PAT")) > 0L,
+      message = "No ENTSOE_PAT environment variable set"
+    )
+    testthat::skip_if_not(
+      condition = there_is_provider(),
+      message = "The Entso-e API cannot be reached"
+    )
+    result <- rr_and_frr_capacity_outlook(
+      eic = "10YAT-APG------L",
+      process_type = "A56",
+      period_start = lubridate::ymd(x = "2026-01-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2027-01-01", tz = "Europe/Brussels")
+    )
+    testthat::expect_gt(object = nrow(result), expected = 1L)
+  }
+)
+
+
+testthat::test_that(
+  desc = "criteria_application_results() validates inputs",
+  code = {
+    testthat::expect_error(
+      object = criteria_application_results(
+        eic = NULL,
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'eic' failed: Must be of type 'string', not 'NULL'"
+    )
+    testthat::expect_error(
+      object = criteria_application_results(
+        eic = "10YCZ-CEPS-----N",
+        process_type = "A63",
+        security_token = .test_token
+      ),
+      regexp = "Assertion on 'process_type' failed"
+    )
+    testthat::expect_error(
+      object = criteria_application_results(
+        eic = "10YCZ-CEPS-----N",
+        period_start = lubridate::ymd(x = "2025-01-01", tz = "Europe/Brussels"),
+        period_end = lubridate::ymd(x = "2026-06-01", tz = "Europe/Brussels"),
+        security_token = .test_token
+      ),
+      regexp = "1 year range limit should be applied!"
+    )
+    testthat::expect_error(
+      object = criteria_application_results(
+        eic = "10YCZ-CEPS-----N",
+        security_token = ""
+      ),
+      regexp = "should comply with the UUID v4 format"
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "criteria_application_results() asks for and parses the right data",
+  code = {
+    seen <- local_fixture_api(fixture = "criteria_application_results.xml")
+    result <- criteria_application_results(
+      eic = "10YCZ-CEPS-----N",
+      period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels"),
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    testthat::expect_match(
+      object = seen$url,
+      regexp = paste0(
+        "documentType=A45&processType=A65",
+        "&Area_Domain=10YCZ-CEPS-----N&periodStart="
+      ),
+      fixed = TRUE
+    )
+    testthat::expect_identical(
+      object = nrow(result),
+      expected = 42L
+    )
+    # the percentile rows, and only those, tell which percentile they are
+    is_percentile <- result$ts_business_type == "C68"
+    testthat::expect_equal(
+      object = sort(unique(result$ts_point_secondary_quantity[is_percentile])),
+      expected = c(1, 5, 10, 90, 95, 99)
+    )
+    testthat::expect_true(
+      object = all(is.na(result$ts_point_secondary_quantity[!is_percentile]))
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "criteria_application_results() keeps the text of the descriptors",
+  code = {
+    local_fixture_api(fixture = "criteria_application_frequency.xml")
+    result <- criteria_application_results(
+      eic = "10YEU-CONT-SYNC0",
+      process_type = "A64",
+      period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels"),
+      security_token = .test_token
+    ) |>
+      suppressMessages()
+    # three monthly values without, one descriptor with a reason
+    testthat::expect_identical(
+      object = result$ts_business_type,
+      expected = c("C67", "C67", "C67", "C80")
+    )
+    testthat::expect_identical(
+      object = result$ts_point_reason_code,
+      expected = c(NA, NA, NA, "A95")
+    )
+    testthat::expect_identical(
+      object = result$ts_point_reason_text,
+      expected = c(
+        NA, NA, NA,
+        "LFC Amprion (Load Frequency Control) - Complementary information"
+      )
+    )
+    testthat::expect_identical(
+      object = is.na(result$ts_point_quantity),
+      expected = c(FALSE, FALSE, FALSE, TRUE)
+    )
+  }
+)
+
+
+testthat::test_that(
+  desc = "criteria_application_results() works",
+  code = {
+    testthat::skip_if_not(
+      condition = nchar(Sys.getenv("ENTSOE_PAT")) > 0L,
+      message = "No ENTSOE_PAT environment variable set"
+    )
+    testthat::skip_if_not(
+      condition = there_is_provider(),
+      message = "The Entso-e API cannot be reached"
+    )
+    result <- criteria_application_results(
+      eic = "10YCZ-CEPS-----N",
+      process_type = "A65",
+      period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels")
+    )
+    testthat::expect_gt(object = nrow(result), expected = 1L)
+    result <- criteria_application_results(
+      eic = "10YEU-CONT-SYNC0",
+      process_type = "A64",
+      period_start = lubridate::ymd(x = "2026-04-01", tz = "Europe/Brussels"),
+      period_end = lubridate::ymd(x = "2026-07-01", tz = "Europe/Brussels")
+    )
+    testthat::expect_gt(object = nrow(result), expected = 1L)
+  }
+)

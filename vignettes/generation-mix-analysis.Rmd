@@ -58,6 +58,7 @@ The entsoeapi package provides several functions for generation data:
 | `gen_per_prod_type()` | Generation by production type | Main analysis function |
 | `gen_installed_capacity_per_pt()` | Installed capacity by type | Capacity analysis |
 | `gen_installed_capacity_per_pu()` | Capacity per production unit | Detailed analysis |
+| `production_and_generation_units()` | Master data of the production and generation units | Detailed analysis |
 | `gen_per_gen_unit()` | Generation per unit | Unit-level data |
 | `gen_day_ahead_forecast()` | Day-ahead forecasts | Forecasting |
 | `gen_wind_solar_forecasts()` | Wind/solar forecasts | Renewable forecasting |

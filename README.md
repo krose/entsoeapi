@@ -45,6 +45,7 @@ The package helps with
     - continuous_offered_transfer_capacities (11.1)
     - flow_based_allocations (11.1.B)
     - auction_revenue (12.1.A)
+    - use_of_transfer_capacity (12.1.A)
     - total_nominated_capacity (12.1.B)
     - already_allocated_total_capacity (12.1.C)
     - day_ahead_prices (12.1.D)
@@ -65,6 +66,7 @@ The package helps with
     - gen_wind_solar_forecasts (14.1.D)
     - gen_per_gen_unit (16.1.A)
     - gen_per_prod_type (16.1.B&C)
+    - production_and_generation_units (master data)
     - the gen_storage_mean_filling_rate (16.1.D)
   - TRANSMISSION
     - expansion_and_dismantling_project (9.1) (no data available on the
@@ -73,6 +75,7 @@ The package helps with
     - forecasted_transfer_capacities (11.1.A)
     - day_ahead_commercial_sched (12.1.F)
     - total_commercial_sched (12.1.F)
+    - commercial_sched_net_positions (12.1.F)
     - cross_border_physical_flows (12.1.G)
     - redispatching_internal (13.1.A)
     - redispatching_cross_border (13.1.A)
@@ -113,6 +116,8 @@ The package helps with
     - financial_expenses_and_income (17.1.I)
     - fcr_total_capacity (187.2)
     - rr_and_frr_actual_capacity (188.4 & 189.3)
+    - rr_and_frr_capacity_outlook (188.3 & 189.2)
+    - criteria_application_results (185.4)
     - shares_of_fcr_capacity (187.2)
     - sharing_of_rr_and_frr_capacity (SO GL 190.1) (no data available on
       the ENTSO-E API yet, as of 24 March 2026)

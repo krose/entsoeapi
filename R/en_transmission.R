@@ -837,3 +837,95 @@ net_transfer_capacities <- function(
     tidy_output = tidy_output
   )
 }
+
+
+#' @title
+#' Get Net Positions of the Commercial Schedules (12.1.F)
+#'
+#' @description
+#' Commercial Schedules - Net Positions.
+#' The net position (MW) of an area according to its day-ahead or total
+#' commercial schedules.
+#'
+#' @details
+#' The quantities are never negative, the direction is given by the domains:
+#' the area is in `ts_in_domain_mrid` when it is a net importer and in
+#' `ts_out_domain_mrid` when it is a net exporter. The other domain is the
+#' region the net position refers to.
+#'
+#' Without a `contract_type` the day-ahead and the total schedules are
+#' returned together. The total contains the day-ahead one, so do not add
+#' them; `market_agreement_type` tells them apart.
+#'
+#' @param eic Energy Identification Code of the control area,
+#'            bidding zone or country
+#' @param period_start POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                     One year range limit applies
+#' @param period_end POSIXct or YYYY-MM-DD HH:MM:SS format
+#'                   One year range limit applies
+#' @param contract_type Defaults to NULL (both types), otherwise
+#'                      "A01" = Day-ahead commercial schedules
+#'                      "A05" = Total commercial schedules
+#' @param tidy_output Defaults to TRUE. If TRUE, then flatten nested tables.
+#' @param security_token Security token for ENTSO-E transparency platform
+#'
+#' @family transmission endpoints
+#'
+#' @return A [tibble::tibble()] with the queried data.
+#'
+#' @seealso [net_positions()] for the net positions of the implicit auctions
+#'
+#' @importFrom lubridate ymd days
+#' @importFrom checkmate assert_choice
+#'
+#' @export
+#'
+#' @examplesIf there_is_provider() && nchar(Sys.getenv("ENTSOE_PAT")) > 0L
+#' df <- entsoeapi::commercial_sched_net_positions(
+#'   eic = "10YAT-APG------L",
+#'   contract_type = "A01",
+#'   period_start = lubridate::ymd(x = "2026-12-10", tz = "Europe/Brussels"),
+#'   period_end = lubridate::ymd(x = "2026-12-11", tz = "Europe/Brussels"),
+#'   tidy_output = TRUE
+#' )
+#'
+#' dplyr::glimpse(df)
+#'
+commercial_sched_net_positions <- function( # nolint: object_length_linter
+  eic = NULL,
+  period_start = ymd(Sys.Date() - days(x = 1L), tz = "Europe/Brussels"),
+  period_end = ymd(Sys.Date(), tz = "Europe/Brussels"),
+  contract_type = NULL,
+  tidy_output = TRUE,
+  security_token = Sys.getenv("ENTSOE_PAT")
+) {
+  assert_eic(eic = eic)
+  assert_choice(
+    x = contract_type,
+    choices = c("A01", "A05"),
+    null.ok = TRUE
+  )
+  check_sec_token(security_token = security_token)
+  period <- check_period(
+    period_start = period_start,
+    period_end = period_end,
+    period_length = "1 year"
+  )
+
+  # send GET request and return with the extracted response
+  run_api_query(
+    query_string = paste0(
+      "documentType=A09",
+      "&businessType=B09",
+      if (!is.null(contract_type)) {
+        paste0("&contract_MarketAgreement.Type=", contract_type)
+      },
+      "&in_Domain=", eic,
+      "&out_Domain=", eic,
+      "&periodStart=", period$start,
+      "&periodEnd=", period$end
+    ),
+    security_token = security_token,
+    tidy_output = tidy_output
+  )
+}
